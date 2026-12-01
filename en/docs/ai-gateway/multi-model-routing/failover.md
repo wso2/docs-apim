@@ -59,7 +59,7 @@ The Model Failover policy decides whether to fail over based on the **HTTP statu
 |---|---|
 | `2xx` | The gateway returns the response to the client without triggering failover. |
 | `400`, `405`, `422` | The gateway returns the response to the client as is. These codes indicate an invalid client request, so the gateway skips failover. |
-| Any other HTTP status code (for example, `401`, `403`, `404`, `429`, `500`, `502`, `503`, `504`) | The gateway marks the current model–endpoint pair as failed and suspends it. The gateway then resends the request to the next model in the configured fallback order. |
+| Any status code outside `2xx`, except `400`, `405`, and `422` | The gateway marks the current model–endpoint pair as failed and suspends it. The gateway then resends the request to the next model in the configured fallback order. |
 
 !!! note
     Model failover works only when the AI service **returns an HTTP response**. Transport-level failures, such as refused connections, unknown hosts, DNS resolution failures, and TLS handshake errors, bypass model failover. The API's fault sequence handles these requests, and the client receives a gateway error. Make sure all configured endpoint URLs are reachable, and use endpoint-level timeout and suspension settings to handle network failures.
