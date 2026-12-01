@@ -51,7 +51,7 @@ You can configure failover for your AI API by attaching the **Model Failover** p
 
 7. For more information on how to work with API Policies, refer to the [API Policies]({{base_path}}/api-design-manage/design/api-policies/overview/) section.
 
-## How failover is triggered
+## How Failover is Triggered
 
 The Model Failover policy decides whether to fail over based on the **HTTP status code returned by the AI service**.
 
@@ -59,7 +59,7 @@ The Model Failover policy decides whether to fail over based on the **HTTP statu
 |---|---|
 | `2xx` | The gateway returns the response to the client without triggering failover. |
 | `400`, `405`, `422` | The gateway returns the response to the client as is. These codes indicate an invalid client request, so the gateway skips failover. |
-| Any other HTTP status code (for example, `401`, `403`, `404`, `429`, `500`, `502`, `503`, `504`) | The gateway marks the current model–endpoint pair as failed and suspends it. The gateway then resends the request to the next model in the configured fallback order. |
+| Any status code outside `2xx`, except `400`, `405`, and `422` | The gateway marks the current model–endpoint pair as failed and suspends it. The gateway then resends the request to the next model in the configured fallback order. |
 
 !!! note
     Model failover works only when the AI service **returns an HTTP response**. Transport-level failures, such as refused connections, unknown hosts, DNS resolution failures, and TLS handshake errors, bypass model failover. The API's fault sequence handles these requests, and the client receives a gateway error. Make sure all configured endpoint URLs are reachable, and use endpoint-level timeout and suspension settings to handle network failures.
@@ -67,18 +67,18 @@ The Model Failover policy decides whether to fail over based on the **HTTP statu
 !!! tip
     An invalid or expired API key can cause the AI service to return a `401` or `403` response. Either response triggers failover and suspends the model–endpoint pair.
 
-### Suspension of failed models
+### Suspension of Failed Models
 
 - The gateway suspends a failed model–endpoint pair for the configured **Suspend Duration**. During that time, the gateway sends requests to the first fallback model whose pair is not suspended.
 - The gateway also skips suspended fallback models until their suspension ends.
 - If you leave **Suspend Duration** unset, the gateway does not track failures across requests and tries the target model first on every request.
 - Each gateway node keeps suspension state in memory for each API.
 
-### Token exhaustion
+### Token Exhaustion
 
 If the AI service provider is configured with a header that reports the remaining token count, a successful (`2xx`) response with a count of **zero or less** causes the gateway to suspend the model–endpoint pair for the configured duration. The gateway still returns that response to the client.
 
-### When all models fail
+### When All Models Fail
 
 If the target model and all fallback models fail or are suspended, the gateway returns the following response:
 
@@ -86,7 +86,7 @@ If the target model and all fallback models fail or are suspended, the gateway r
 
     {"code": "900808", "message": "No active endpoints available. Please try again later."}
 
-### Default configurations
+### Default Configurations
 
 If you leave **Request Timeout** unset in the policy, the gateway uses the default timeout of 30 seconds. You can change the default timeout and the maximum number of fallback models in `<APIM_HOME>/repository/conf/deployment.toml`.
 
