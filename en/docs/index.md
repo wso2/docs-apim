@@ -351,6 +351,10 @@ template: templates/single-column.html
     ]
 ] %}
 
+<div class="ai-recommendation-banner">
+    We recommend the <strong>Choreo AI Gateway</strong>, with <strong>Choreo AI & Agent Control Plane</strong> as its control plane, for all new AI APIs and MCP Servers. See <a href="https://choreolabs.com/documentation/ai-agent-management/ai-gateway/latest/overview/">Get started with Choreo AI Gateway</a>.
+</div>
+
 <div class="homePage">
     <div class="description-section">
         <div class="leftContent">
