@@ -62,7 +62,7 @@ The Model Failover policy decides whether to fail over based on the **HTTP statu
 | Any status code outside `2xx`, except `400`, `405`, and `422` | The gateway marks the current model–endpoint pair as failed and suspends it. The gateway then resends the request to the next model in the configured fallback order. |
 
 !!! note
-    Model failover works only when the AI service **returns an HTTP response**. Transport-level failures, such as refused connections, unknown hosts, DNS resolution failures, and TLS handshake errors, bypass model failover. The API's fault sequence handles these requests, and the client receives a gateway error. Make sure all configured endpoint URLs are reachable, and use endpoint-level timeout and suspension settings to handle network failures.
+    In addition to HTTP error responses, Model Failover can also fail over on **transport-level failures**, such as request timeouts, refused connections, unknown hosts, DNS resolution failures, and TLS handshake errors. See <a href="#failover-on-timeouts-and-connection-failures">Failover on timeouts and connection failures</a> for how this is configured and how it behaves.
 
 !!! tip
     An invalid or expired API key can cause the AI service to return a `401` or `403` response. Either response triggers failover and suspends the model–endpoint pair.
@@ -93,3 +93,21 @@ If you leave **Request Timeout** unset in the policy, the gateway uses the defau
     [apim.ai.failover_configurations]
     default_request_timeout = 30
     failover_endpoints_limit = 10
+
+### Failover on timeouts and connection failures
+
+By default, Model Failover also reacts to **transport-level failures** on the configured endpoint, such as a request timeout, a refused connection, an unresolvable host, or a TLS handshake error. This is controlled by the `enable_fault_failover` property, added to the same `[apim.ai.failover_configurations]` table in `<APIM_HOME>/repository/conf/deployment.toml` shown above:
+
+    enable_fault_failover = true
+
+`enable_fault_failover` defaults to `true`. Set it to `false` to restore the earlier behavior, where only HTTP error responses trigger failover and transport-level failures are handled by the API's fault sequence instead.
+
+!!! note
+    After changing `enable_fault_failover`, redeploy the API's revision so that the gateway picks up the updated fault handling for the Model Failover policy.
+
+By default:
+
+- If the request to the current model–endpoint pair times out, the connection is refused, or any other transport-level error occurs **before** the AI service sends a response, the gateway treats this as a failure, marks the model–endpoint pair as failed (subject to **Suspend Duration**, as described in [Suspension of failed models](#suspension-of-failed-models)), and retries the request against the next configured model in the fallback order, applying the configured request timeout again for each retry.
+- If the transport-level failure occurs **after** the AI service has already started sending a response, the gateway does not retry the request. This avoids sending a duplicate request to a model that may have already processed (and been billed for) the original one.
+- Each retry sends a fresh copy of the request headers to the next model–endpoint pair; credentials or headers are not carried over from a previous attempt.
+- If every model–endpoint pair fails or is suspended, the client receives the same `503` response described in [When all models fail](#when-all-models-fail).
