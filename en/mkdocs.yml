@@ -97,6 +97,7 @@ nav:
             - Create an API Using a Service: design/create-api/create-an-api-using-a-service.md
             #- Build APIs in Integration Studio: design/create-api/api-integration-studio.md
             - AI APIs: design/create-api/create-ai-api/create-an-ai-api.md
+            - Choreo AI Gateway: ai-gateway/choreo-ai-gateway.md
         - Create API Revisions: design/create-api/create-api-revisions.md
         - Add Custom Properties to APIs: design/create-api/adding-custom-properties-to-apis.md
         - Change the Thumbnail of an API: design/create-api/change-api-thumbnail.md
@@ -357,6 +358,7 @@ nav:
             - DevOps APIs:
                 - DevOps API v0: reference/product-apis/devops-apis/devops-v0/devops-v0.md
             - Advanced Configurations: reference/product-apis/advanced-configurations.md
+        - Choreo AI Gateway: ai-gateway/choreo-ai-gateway.md
         - Product Configurations:
             - Understand the New Configuration Model: reference/understanding-the-new-configuration-model.md
             - API-M Config Catalog: reference/config-catalog.md
