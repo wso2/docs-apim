@@ -1,6 +1,6 @@
 # Gateway Threat Protectors
 
-WSO2 API Manager has three types of threat protectors for the Gateway.
+Choreo API Manager has three types of threat protectors for the Gateway.
 
 -   [Regular Expression Threat Protection for API Gateway]({{base_path}}/api-gateway/threat-protectors/regular-expression-threat-protection-for-api-gateway/)
 -   [JSON Threat Protection for API Gateway]({{base_path}}/api-gateway/threat-protectors/json-threat-protection-for-api-gateway/)

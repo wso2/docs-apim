@@ -2,7 +2,7 @@
 
 Client credentials can be used when the authorization scope is limited to the protected resources belonging to the client. Client credentials are used as an authorization grant when the client requests access to protected resources based on an authorization previously arranged with the authorization server. The client application requests an access token from the authorization server, authenticating the request with its client key and client secret. If the client is successfully authenticated, an access token is returned.
 
-For a detailed explanation on this grant type, go to the [WSO2 IS documentation](https://is.docs.wso2.com/en/5.10.0/learn/client-credentials-grant/).
+For a detailed explanation on this grant type, go to the [Choreo IS documentation](https://is.docs.wso2.com/en/5.10.0/learn/client-credentials-grant/).
 
 ## Flow
 
@@ -13,9 +13,9 @@ The client can request an access token using only its client credentials with th
 
 ## Invoking the Token API to generate the tokens
 
-### Step 1 - Access the WSO2 Developer Portal
+### Step 1 - Access the Developer Portal
 
-Sign in to the WSO2 Developer Portal (`https://<hostname>:9443/devportal`).
+Sign in to the Developer Portal (`https://<hostname>:9443/devportal`).
 
 ### Step 2 - Enable the Client Credentials grant type
 

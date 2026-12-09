@@ -1,11 +1,11 @@
-# Federated API Gateway Deployment: Using WSO2 API Manager to Federate API Deployment to AWS API Gateway
+# Federated API Gateway Deployment: Using Choreo API Manager to Federate API Deployment to AWS API Gateway
 
 ## Introduction
 As enterprises evolve and grow, organizations are increasingly operating APIs across multiple environments, such as cloud, on-premises, and edge. In such setups, federated API gateway deployments have emerged as a powerful architectural pattern. This approach separates the control plane from the runtime gateways, enabling centralized API governance while allowing APIs to run closer to users or services for improved performance and resilience.
 
 At the core of this architecture is the idea of:
 
-- **Central API Management**: One place (like WSO2 API Manager) to define, version, secure, and monitor your APIs.
+- **Central API Management**: One place (like Choreo API Manager) to define, version, secure, and monitor your APIs.
 - **Distributed API Gateways**: Deploy APIs across multiple runtime gateways, such as cloud-native gateways (like Amazon Web Services (AWS) API Gateway), regional edge nodes, or Kubernetes clusters.
 
 This model not only reduces latency but also enhances availability and operational independence across teams or business units.
@@ -17,22 +17,22 @@ This model not only reduces latency but also enhances availability and operation
 - **Governance**: Policies and lifecycle are centrally enforced even across heterogeneous environments.
 - **Cloud Flexibility**: APIs can run on AWS, Azure, on-prem, or in hybrid/multi-cloud setups. 
 
-There are multiple ways to implement a federated API architecture. Open source API management solutions like **WSO2 API Manager** make this pattern more accessible and extensible. In this article, we’ll walk through a practical implementation: how to federate API deployment to **AWS API Gateway** using WSO2 API Manager. While AWS is the target in this guide, the same approach applies to other environments with appropriate connectors.
+There are multiple ways to implement a federated API architecture. Open source API management solutions like **Choreo API Manager** make this pattern more accessible and extensible. In this article, we’ll walk through a practical implementation: how to federate API deployment to **AWS API Gateway** using Choreo API Manager. While AWS is the target in this guide, the same approach applies to other environments with appropriate connectors.
 
-## WSO2 API Manager as the Control Plane and AWS API Gateway as the Federated Gateway
+## Choreo API Manager as the Control Plane and AWS API Gateway as the Federated Gateway
 
-The AWS API Gateway is a fully managed service that enables developers to create, deploy, manage, and secure APIs at any scale. WSO2 API Manager is pre-packed with an in-built AWS gateway connector and with the use of the connector it is capable of deploying/undeploying APIs created with WSO2 API Manager to AWS API Gateway.
+The AWS API Gateway is a fully managed service that enables developers to create, deploy, manage, and secure APIs at any scale. Choreo API Manager is pre-packed with an in-built AWS gateway connector and with the use of the connector it is capable of deploying/undeploying APIs created with Choreo API Manager to AWS API Gateway.
 
 [![Gateway Federation with AWS API Gateway]({{base_path}}/assets/img/tutorials/federated-gw/gw-federation-with-aws.png)]({{base_path}}/assets/img/tutorials/federated-gw/gw-federation-with-aws.png)
 
-The diagram above illustrates a federated API management architecture where one or more WSO2 API Manager Control Planes can act as the centralized point for designing, publishing, and managing APIs. These APIs are then deployed to multiple federated gateways, including:
+The diagram above illustrates a federated API management architecture where one or more Choreo API Manager Control Planes can act as the centralized point for designing, publishing, and managing APIs. These APIs are then deployed to multiple federated gateways, including:
 
 - AWS API Gateway (for cloud-based deployment)
-- WSO2 Gateways in different regions (for regional or on-prem deployment)
+- Gateways in different regions (for regional or on-prem deployment)
 
 The setup enables centralized governance with distributed execution, improving performance, fault tolerance, and deployment flexibility across hybrid environments.
 
-Let’s look at  the step-by-step process of configuring and integrating AWS API Gateway with WSO2 API Manager.
+Let’s look at  the step-by-step process of configuring and integrating AWS API Gateway with Choreo API Manager.
 
 ## Understanding Identity and Access Management (IAM) in AWS for API Gateway
 
@@ -97,11 +97,11 @@ Next, let’s see how we can  create a new IAM user, define the required permiss
 
 13. Click **Create access key** and copy the values for **Access key** and **Secret access key** for later use.
 
-We will now proceed to register the AWS API Gateway as a federated gateway within WSO2 API Manager.
+We will now proceed to register the AWS API Gateway as a federated gateway within Choreo API Manager.
 
-## Register AWS API Gateway as a Federated Gateway in WSO2 API Manager
+## Register AWS API Gateway as a Federated Gateway in Choreo API Manager
 
-1. Start the WSO2 API Control Plane (ACP) as explained in [Single CP for Multiple Gateways](https://apim.docs.wso2.com/en/latest/tutorials/single-control-plane-for-multiple-gateways/#setting-up-the-api-control-plane-and-universal-gateway).
+1. Start the API Control Plane (ACP) as explained in [Single CP for Multiple Gateways](https://apim.docs.wso2.com/en/latest/tutorials/single-control-plane-for-multiple-gateways/#setting-up-the-api-control-plane-and-universal-gateway).
 2. Sign in to the Admin Portal via `https://localhost:9444/admin`.
 3. Navigate to the **Gateways** section and click **Add Gateway Environment**.
 
@@ -115,7 +115,7 @@ We will now proceed to register the AWS API Gateway as a federated gateway withi
 
     ![]({{base_path}}/assets/img/tutorials/federated-gw/gw-list.png)
 
-Currently, deploying a Rest API to the AWS gateway is supported by WSO2 API Manager. A sample Rest API with a mock backend will be used for this deployment. Let's proceed to create and deploy an API specifically to the AWS gateway.
+Currently, deploying a Rest API to the AWS gateway is supported by Choreo API Manager. A sample Rest API with a mock backend will be used for this deployment. Let's proceed to create and deploy an API specifically to the AWS gateway.
 
 For initial verification, we will construct a basic API. Subsequently, we will deploy and publish it to the AWS API Gateway. Finally, we will proceed to invoke the API with security measures to validate the successful integration and functionality of the AWS gateway.
 
@@ -146,7 +146,7 @@ The OAuth 2.0 security policy takes in a **Lambda ARN** and a **Lambda Invoke Ro
 - A **Lambda function ARN**: the custom authorizer logic that validates incoming tokens.
 - A **Lambda Invoke Role ARN**: an IAM role that allows API Gateway to invoke the Lambda authorizer.
 
-This pattern is used when you're integrating AWS API Gateway with a third-party OAuth 2.0 Identity Provider (IdP) like Okta, Azure AD, Google, or WSO2, rather than Amazon Cognito.
+This pattern is used when you're integrating AWS API Gateway with a third-party OAuth 2.0 Identity Provider (IdP) like Okta, Azure AD, Google, or Choreo, rather than Amazon Cognito.
 
 Main steps involved are:
 
@@ -280,7 +280,7 @@ Configure a Lambda function in AWS to validate tokens generated from the IDP con
 
     ![]({{base_path}}/assets/img/tutorials/federated-gw/trust-policy.png)
 
-14. In the WSO2 API Publisher portal, navigate to the **Policies** section of the **SampleAPI** created in the above step and move to the API level policies tab.
+14. In the API Publisher portal, navigate to the **Policies** section of the **SampleAPI** created in the above step and move to the API level policies tab.
 15. Attach the AWS OAuth policy from the Request policies tab.
 
     ![]({{base_path}}/assets/img/tutorials/federated-gw/request-policy.png)
@@ -299,7 +299,7 @@ Configure a Lambda function in AWS to validate tokens generated from the IDP con
 
 ## Invoke the Security Enabled API
 
-Now you have deployed the security enabled API to the AWS API Gateway. As the next step, let’s obtain a token from Auth0 and invoke the API via the WSO2 Developer Portal.
+Now you have deployed the security enabled API to the AWS API Gateway. As the next step, let’s obtain a token from Auth0 and invoke the API via the Developer Portal.
 
 For the APIs deployed to the AWS API Gateway, no subscriptions are required.
 
@@ -321,4 +321,4 @@ Invoke the API and observe the response.
 
 ## Conclusion
 
-Deploying APIs to federated gateways in WSO2 enables organizations to operate a distributed, scalable, and policy-compliant API management architecture. Federated gateway deployment promotes agility, fault tolerance, and policy enforcement at scale, making it an ideal approach for modern enterprises with complex API ecosystems. When properly configured, it balances local enforcement with global control, ensuring both operational flexibility and strategic governance.
+Deploying APIs to federated gateways in Choreo API Manager enables organizations to operate a distributed, scalable, and policy-compliant API management architecture. Federated gateway deployment promotes agility, fault tolerance, and policy enforcement at scale, making it an ideal approach for modern enterprises with complex API ecosystems. When properly configured, it balances local enforcement with global control, ensuring both operational flexibility and strategic governance.

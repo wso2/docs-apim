@@ -1,4 +1,4 @@
-# WSO2 MCP Server Management Guidelines
+# MCP Server Management Guidelines
 
 A guide detailing best practices for creating robust, scalable, and secure MCP Servers, ensuring alignment with industry standards for optimal design.
 

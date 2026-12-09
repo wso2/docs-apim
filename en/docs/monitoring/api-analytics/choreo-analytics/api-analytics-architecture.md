@@ -2,7 +2,7 @@
 
 !!! note
     **Support for Choreo Analytics has been deprecated:**
-    Choreo Analytics has been deprecated in favor of Moesif-powered WSO2 Analytics, which offers enhanced insights and observability.
+    Choreo Analytics has been deprecated in favor of Moesif-powered analytics, which offers enhanced insights and observability.
 
 The following diagram illustrates the basic architecture of the Analytics solution.
 

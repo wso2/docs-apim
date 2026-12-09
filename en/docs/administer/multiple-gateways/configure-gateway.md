@@ -4,9 +4,9 @@ Each Gateway environment definition contains details related to a specific Gatew
 
 ## Option 1: Create a Gateway environment via the Admin Portal
 
-1. [Start WSO2 API Manager]({{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/#starting-the-server).
+1. [Start Choreo API Manager]({{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/#starting-the-server).
 
-   This will start WSO2 API Manager in the all-in-one mode, which includes the default Gateway as well.
+   This will start Choreo API Manager in the all-in-one mode, which includes the default Gateway as well.
 
 2.  Sign in to the Admin Portal.
 
@@ -61,7 +61,7 @@ Follow the instructions below to use the `deployment.toml` file, which is the ce
    Create a Gateway environment with the following Gateway configurations, which include `us.wso2.com` and `foods.com` as the custom VHosts and `food` as the custom context.
 
 !!! note
-    - When the WSO2 API Manager server is running, the Gateway environments, which you added via the `deployment.toml` file, are displayed in the Gateway environments list page in the Admin Portal in read-only mode. 
+    - When the Choreo API Manager server is running, the Gateway environments, which you added via the `deployment.toml` file, are displayed in the Gateway environments list page in the Admin Portal in read-only mode. 
     - Therefore, ensure to add the VHosts that correspond to the Gateway at the time of adding the Gateway environment itself.
     - If a VHost is not defined, the default VHost details are assigned to the Gateway environment.
     - It is not mandatory to specify a context for the VHost.
@@ -104,10 +104,10 @@ Follow the instructions below to use the `deployment.toml` file, which is the ce
    ```
 
 <ol start="3">
-<li><a href="{{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/#starting-the-server">Start WSO2 API Manager</a>.</li>
+<li><a href="{{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/#starting-the-server">Start Choreo API Manager</a>.</li>
 </ol>
 
-This will start WSO2 API Manager in the all-in-one mode, which includes the default Gateway as well.
+This will start Choreo API Manager in the all-in-one mode, which includes the default Gateway as well.
 
 !!! note
     Once the Gateway environment is set up, you can observe the active Gateway instances registered under the created environment, as shown in the image below. If a Gateway instance shows an **expired** status, it means the instance has not sent a heartbeat signal within the expected time interval and is considered inactive or unreachable.

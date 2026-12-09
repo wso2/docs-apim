@@ -1,8 +1,8 @@
 # Discover APIs on Envoy Gateway in Kubernetes
 
-From the 4.6.0 release onward, WSO2 API Manager introduces federated API discovery for APIs deployed on Envoy Gateway in a Kubernetes cluster. WSO2 API Manager includes a built-in Envoy Gateway connector and a separate Gateway Agent, which enables the discovery of APIs deployed on Envoy Gateway in the cluster.
+From the 4.6.0 release onward, Choreo API Manager introduces federated API discovery for APIs deployed on Envoy Gateway in a Kubernetes cluster. Choreo API Manager includes a built-in Envoy Gateway connector and a separate Gateway Agent, which enables the discovery of APIs deployed on Envoy Gateway in the cluster.
 
-API custom resources (CRs) created and managed in Envoy Gateway on Kubernetes are automatically discovered and brought under the centralized control plane of WSO2 API Manager. The Gateway Agent detects `HTTPRoutes`, `Services`, `BackendTrafficPolicies` and `SecurityPolicies`  applied in the Kubernetes cluster and reconciles them into APIs in WSO2 API Manager.
+API custom resources (CRs) created and managed in Envoy Gateway on Kubernetes are automatically discovered and brought under the centralized control plane of Choreo API Manager. The Gateway Agent detects `HTTPRoutes`, `Services`, `BackendTrafficPolicies` and `SecurityPolicies`  applied in the Kubernetes cluster and reconciles them into APIs in Choreo API Manager.
 
 Follow the steps below to configure Envoy Gateway in a Kubernetes cluster as a Federated API Gateway for API discovery.
 
@@ -26,7 +26,7 @@ helm upgrade --install ingress-nginx ingress-nginx \
 
 ## Step 3. Install API Manager
 
-Run the following commands to install WSO2 API Manager 4.7.0 based on your system architecture:
+Run the following commands to install Choreo API Manager 4.7.0 based on your system architecture:
 
 === "Linux/ARM"
 

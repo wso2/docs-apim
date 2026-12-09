@@ -1,8 +1,8 @@
 # Test a REST API Using the Integrated API Console
 
-WSO2 API Manager has an Integrated API Console, which allows you to visualize the API contract and interact with API's resources without being aware of the backend logic.
+Choreo API Manager has an Integrated API Console, which allows you to visualize the API contract and interact with API's resources without being aware of the backend logic.
 
-Follow the instructions below to use the API Console, which is available in the WSO2 API Manager Developer Portal, to test a REST API by invoking it:
+Follow the instructions below to use the API Console, which is available in the Choreo API Manager Developer Portal, to test a REST API by invoking it:
 
 !!! Note
     You can only try out HTTPS-based APIs via the API Console because the Developer Portal runs on HTTPS.
@@ -10,7 +10,7 @@ Follow the instructions below to use the API Console, which is available in the 
 
 The examples here use the `PizzaShack` REST API, which was created in [Create a REST API]({{base_path}}/manage-apis/design/create-api/create-rest-api/create-a-rest-api/).
 
-1. Sign in to the WSO2 Developer Portal (`https://<hostname>:9443/devportal`) and click an API (e.g., `PizzaShack`).
+1. Sign in to the Developer Portal (`https://<hostname>:9443/devportal`) and click an API (e.g., `PizzaShack`).
 
 2. Subscribe to the API (e.g., `PizzaShackAPI` 1.0.0) using an application and an available throttling policy.
 
@@ -53,7 +53,7 @@ The examples here use the `PizzaShack` REST API, which was created in [Create a 
     !!! Note "Troubleshooting"
         If you **cannot invoke the API's HTTPS endpoint** (this causes the **SSLPeerUnverified exception**), it could be because the security certificate issued by the server is not trusted by your browser. To resolve this issue, access the HTTPS endpoint directly from your browser and accept the security certificate.
         
-        If WSO2 API Manager has a **certificate signed by a Certificate Authority** (CA), the HTTPS endpoints should work out-of-the-box.
+        If Choreo API Manager has a **certificate signed by a Certificate Authority** (CA), the HTTPS endpoints should work out-of-the-box.
 
 Note the successful response for the API invocation.
         

@@ -33,7 +33,7 @@
      <html>
      <div class="admonition note">
      <p class="admonition-title">Note</p>
-     <p>From WSO2 API Manager 4.7.0 onwards, only opaque-based Legacy API Keys are generated.</p>
+     <p>From Choreo API Manager 4.7.0 onwards, only opaque-based Legacy API Keys are generated.</p>
      </div>
      </html>
 

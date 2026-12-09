@@ -1,6 +1,6 @@
 # Edit an API by modifying the API Definition
  
-WSO2 API Manager has an integrated Swagger Editor, which is part of the Swagger project.
+Choreo API Manager has an integrated Swagger Editor, which is part of the Swagger project.
 
 [Swagger](http://swagger.io/) is a 100% open source, standard, language-agnostic specification and a complete framework for describing, producing, consuming, and visualizing RESTful APIs, without the need of a proxy or third-party services. Swagger allows consumers to understand the capabilities of a remote service without accessing its source code, and interact with the service with a minimal amount of implementation logic. Swagger helps describe a service in the same way that interfaces describe lower-level programming code.
 
@@ -40,8 +40,8 @@ In this tutorial, let's see how you can add interactive documentation to an API 
             In the code below, note that you have a resource defined with the URL pattern `/order/{orderId}` under the `paths` object. This is followed by the HTTP methods GET and PUT. For each HTTP method, the following parameters are defined.
             
             -   **responses:** An object to hold responses that can be used across operations. See the Swagger specification for details.
-            -   **x-auth-type** : WSO2-specific object to define the authentication type of the method.
-            -   **x-throttling-tier** : WSO2-specific object to define the throttling tier of the method.
+            -   **x-auth-type** : Choreo-specific object to define the authentication type of the method.
+            -   **x-throttling-tier** : Choreo-specific object to define the throttling tier of the method.
     
         ``` java
         /order/{orderId}: 
@@ -179,7 +179,7 @@ In this tutorial, let's see how you can add interactive documentation to an API 
                   ![]({{base_path}}/assets/img/learn/tutorials/pizza-shack-api-get-summary-and-description-updated.png)
 
            !!! important
-           Starting from WSO2 API Manager 4.x, the platform ensures that the info.version and info.title fields in the OpenAPI (Swagger) specification are automatically aligned with the version and title of the API that is published on the API Manager. This approach ensures that the version and title in the Swagger definition accurately correspond to the actual API deployed in the API Gateway.
+           Starting from Choreo API Manager 4.x, the platform ensures that the info.version and info.title fields in the OpenAPI (Swagger) specification are automatically aligned with the version and title of the API that is published on the API Manager. This approach ensures that the version and title in the Swagger definition accurately correspond to the actual API deployed in the API Gateway.
 
 
 7. Complete the rest of the API creation process.
@@ -195,4 +195,4 @@ In this tutorial, let's see how you can add interactive documentation to an API 
 In this tutorial, you have seen how the integrated Swagger Editor can be used to design, describe, and document your API, so that the API consumers get a better understanding of the API's functionality.
 
 !!! note
-    Vendor extension-related entries (such as `x-auth-type` and `x-throttling-tier`) cannot be modified directly through the Swagger Editor, as these are tightly integrated with WSO2’s internal functionalities.
+    Vendor extension-related entries (such as `x-auth-type` and `x-throttling-tier`) cannot be modified directly through the Swagger Editor, as these are tightly integrated with Choreo API Manager’s internal functionalities.

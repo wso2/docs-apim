@@ -1,6 +1,6 @@
 # Creating New Keystores
 
-WSO2 API Manager is shipped with a default keystore named **wso2carbon.jks** , which is stored in the `<API-M_HOME>/repository/resources/security` directory. This keystore comes with a private/public key pair that is used for some purposes, such as communicating over SSL. You can either use one new keystore for all purposes, or you can create multiple keystores for each purpose.
+Choreo API Manager is shipped with a default keystore named **wso2carbon.jks** , which is stored in the `<API-M_HOME>/repository/resources/security` directory. This keystore comes with a private/public key pair that is used for some purposes, such as communicating over SSL. You can either use one new keystore for all purposes, or you can create multiple keystores for each purpose.
 
 Let's get started with creating new keystores.
 
@@ -10,7 +10,7 @@ Be sure to go through the [Recommendations for setting up keystores]({{base_path
 
 ## Creating a new keystore
 
-There are two ways to create keystores for WSO2 API Manager. You can either generate a keystore using an already existing public key certificate (CA-signed), or you can create the public key certificate at the time of generating the keystore. See the instructions given below.
+There are two ways to create keystores for Choreo API Manager. You can either generate a keystore using an already existing public key certificate (CA-signed), or you can create the public key certificate at the time of generating the keystore. See the instructions given below.
 
 !!! note
     Wildcard certificates are supported to match **any single domain component name only**. Component fragments not being validated is a limitation. For example, `name.a.com` is matched with `*.a.com` but not with `n*.a.com`.
@@ -23,7 +23,7 @@ Secure Sockets Layer (SSL) is a protocol that is used to secure communication be
 1.  First, you must export certificates to the **[PKCS12/PFX](http://en.wikipedia.org/wiki/PKCS_12)** format. Give strong passwords whenever required.
 
     !!! Important
-        In WSO2 products, it is a must to have the same password for both the keystore and private key.
+        In Choreo Labs products, it is a must to have the same password for both the keystore and private key.
 
 
     Execute the following command to export the entries of a trust chain into a keystore of .pfx format:
@@ -170,11 +170,11 @@ Follow the steps given below to import the CA-signed certificate to your keystor
         In this command, use the same alias (i.e., 'newcert') that you used while creating the keystore
 
 
-Now you have a Java keystore, which includes a CA-signed public key certificate that can be used for SSL in a production environment. Next, you may need to add the same CA-signed public key certificate to the `client-truststore.jks` file. This will provide security and trust for backend communication/inter-system communication of WSO2 products via SSL.
+Now you have a Java keystore, which includes a CA-signed public key certificate that can be used for SSL in a production environment. Next, you may need to add the same CA-signed public key certificate to the `client-truststore.jks` file. This will provide security and trust for backend communication/inter-system communication of Choreo Labs products via SSL.
 
 ### Step 3: Importing certificates to the truststore
 
-In SSL handshake, the client needs to verify the certificate presented by the server. For this purpose,the client usually stores the certificates it trusts, in a truststore. To enable secure and trusted backend communication, all WSO2 products are shipped with a truststore named client-truststore.jks, which resides in the same directory as the default keystore ( `<API-M_HOME>/repository/resources/security/` ).
+In SSL handshake, the client needs to verify the certificate presented by the server. For this purpose,the client usually stores the certificates it trusts, in a truststore. To enable secure and trusted backend communication, all Choreo Labs products are shipped with a truststore named client-truststore.jks, which resides in the same directory as the default keystore ( `<API-M_HOME>/repository/resources/security/` ).
 
 Follow the steps given below to import the same CA-signed public key certificate (which you obtained in the previous step) into API Manager's default truststore ( `client-truststore.jks` ).
 
@@ -196,7 +196,7 @@ Follow the steps given below to import the same CA-signed public key certificate
 
     Now, you have an SSL certificate stored in a Java keystore and a public key added to the `client-truststore.jks` file. Note that both these files should be in the `<API-M_HOME>/repository/resources/security/` directory. You can now replace the default wso2carbon.jks keystore in your product with the newly created keystore by updating the configuration. 
 
-For information on the concepts of keystores and about how keystores are used in WSO2 API Manager, see [About Keystores and Truststores]({{base_path}}/install-and-setup/setup/security/configuring-keystores/keystore-basics/about-keystores-and-truststores).
+For information on the concepts of keystores and about how keystores are used in Choreo API Manager, see [About Keystores and Truststores]({{base_path}}/install-and-setup/setup/security/configuring-keystores/keystore-basics/about-keystores-and-truststores).
 
 ## What's next?
 

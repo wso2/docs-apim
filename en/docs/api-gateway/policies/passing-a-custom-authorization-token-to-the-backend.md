@@ -28,7 +28,7 @@ Here's a summary:
 
 2.  Start the sample backend server. Let's use the custom authorization token sample backend server as the backend for the API. It accepts any path and method, and authorizes a request only when the `Authorization` header is exactly `Bearer 1234`. On success it returns HTTP 200 with "Request Received."; otherwise HTTP 401.
 
-    1.  Clone the [WSO2 API Manager Samples](https://github.com/wso2/samples-apim) repository.
+    1.  Clone the [Choreo API Manager Samples](https://github.com/wso2/samples-apim) repository.
 
         ```bash
         git clone https://github.com/wso2/samples-apim

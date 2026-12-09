@@ -1,10 +1,10 @@
 # Azure OpenAI
 
-Azure OpenAI is a **default AI Service Provider** in WSO2 API Manager that provides access to OpenAI's language models through Azure's infrastructure. For more information about Azure OpenAI, see the [Azure OpenAI Documentation](https://learn.microsoft.com/en-us/azure/ai-services/openai/).
+Azure OpenAI is a **default AI Service Provider** in Choreo API Manager that provides access to OpenAI's language models through Azure's infrastructure. For more information about Azure OpenAI, see the [Azure OpenAI Documentation](https://learn.microsoft.com/en-us/azure/ai-services/openai/).
 
 ## Supported Versions
 
-WSO2 API Manager provides two versions of the Azure OpenAI AI Service Provider. Each version targets a different Azure OpenAI API. Select the version that matches the API your application uses when you create an AI API.
+Choreo API Manager provides two versions of the Azure OpenAI AI Service Provider. Each version targets a different Azure OpenAI API. Select the version that matches the API your application uses when you create an AI API.
 
 <table>
     <thead>

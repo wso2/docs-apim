@@ -1,6 +1,6 @@
 # Administrative Capabilities
 
-WSO2 API Manager provides organization administrators the following administrative capabilities 
+Choreo API Manager provides organization administrators the following administrative capabilities 
 to manage rulesets and policies for governance.
 
 ## Create and Manage Rulesets
@@ -37,7 +37,7 @@ After providing the required information, click on the **Create** button to crea
 
 ### Writing Your Own Ruleset
 
-Please refer to the [WSO2 Rule Validator Documentation]({{base_path}}/governance/rule-validator/rule-validator) to understand the ruleset format and how to write your own ruleset.
+Please refer to the [Choreo Rule Validator Documentation]({{base_path}}/governance/rule-validator/rule-validator) to understand the ruleset format and how to write your own ruleset.
 
 - If Ruleset Type is selected as **Definition**, the ruleset should only contain rules that can be validated against the Artifact definition file (OpenAPI or AsyncAPI).
 - If Ruleset Type is selected as **Metadata**, the ruleset should only contain rules that can be validated against the [API's YAML Representation]({{base_path}}/reference/governance/api-yaml-representation/).
@@ -45,13 +45,13 @@ Please refer to the [WSO2 Rule Validator Documentation]({{base_path}}/governance
 
 ### Default Rulesets
 
-WSO2 API Manager comes with a set of default rulesets that cover common governance aspects such as security, compliance, and performance. These rulesets can be used as-is or customized to meet specific organizational requirements. These include,
+Choreo API Manager comes with a set of default rulesets that cover common governance aspects such as security, compliance, and performance. These rulesets can be used as-is or customized to meet specific organizational requirements. These include,
 
 
-1. **[WSO2 API Management Guidelines]({{base_path}}/reference/governance/wso2-api-management-guidelines)** - An API Metadata ruleset that applies to REST APIs and covers general API management guidelines.
-2. **[WSO2 REST API Design Guidelines]({{base_path}}/reference/governance/wso2-rest-api-design-guidelines)** - An API Definition ruleset that applies to REST APIs and covers design best practices.
+1. **[API Management Guidelines]({{base_path}}/reference/governance/wso2-api-management-guidelines)** - An API Metadata ruleset that applies to REST APIs and covers general API management guidelines.
+2. **[REST API Design Guidelines]({{base_path}}/reference/governance/wso2-rest-api-design-guidelines)** - An API Definition ruleset that applies to REST APIs and covers design best practices.
 3. **[OWASP Top 10]({{base_path}}/reference/governance/owasp-top-10)** - An API Definition ruleset that applies to REST APIs and covers best practices for securing APIs against OWASP Top 10 vulnerabilities.
-4. **[WSO2 MCP Server Management Guidelines]({{base_path}}/reference/governance/wso2-mcp-server-management-guidelines)** - An MCP Metadata ruleset that applies to MCP Servers and covers general MCP guidelines.
+4. **[MCP Server Management Guidelines]({{base_path}}/reference/governance/wso2-mcp-server-management-guidelines)** - An MCP Metadata ruleset that applies to MCP Servers and covers general MCP guidelines.
 
 !!! tip "Deleting Default Rulesets"  
     Deleting default rulesets from the list of rulesets is not sufficient. You must also remove the corresponding default ruleset files located in the `<APIM_HOME>/repository/resources/governance/default-rulesets` directory.
@@ -93,13 +93,13 @@ After providing the required information, click on the **Create** button to crea
 
 ### Default Policies
 
-WSO2 API Manager comes with a default governance policy named **WSO2 API Management Best Practices**. This policy is a high-level policy that includes the **WSO2 API Management Guidelines** ruleset. This policy can be used as-is or customized to meet specific organizational requirements. 
+Choreo API Manager comes with a default governance policy for API management best practices. This policy is a high-level policy that includes the **API Management Guidelines** ruleset. This policy can be used as-is or customized to meet specific organizational requirements. 
 
 It includes the following rulesets.
 
-1. **[WSO2 API Management Guidelines]({{base_path}}/reference/governance/wso2-api-management-guidelines)**
-2. **[WSO2 REST API Design Guidelines]({{base_path}}/reference/governance/wso2-rest-api-design-guidelines)**
-3. **[WSO2 MCP Server Management Guidelines]({{base_path}}/reference/governance/wso2-mcp-server-management-guidelines)**
+1. **[API Management Guidelines]({{base_path}}/reference/governance/wso2-api-management-guidelines)**
+2. **[REST API Design Guidelines]({{base_path}}/reference/governance/wso2-rest-api-design-guidelines)**
+3. **[MCP Server Management Guidelines]({{base_path}}/reference/governance/wso2-mcp-server-management-guidelines)**
 
 !!! tip "Deleting or Disabling Default Policies"
     - Deleting default policies from the policy list is not sufficient. You must also remove the corresponding default policy files located in the `<APIM_HOME>/repository/resources/governance/default-policies` directory.

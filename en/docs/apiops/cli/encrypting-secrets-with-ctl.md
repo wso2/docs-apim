@@ -1,6 +1,6 @@
 # Encrypting Secrets with apictl
 
-**WSO2 API Controller (apictl)** allows you to encrypt plain-text secrets. You can use this feature to export secrets as environment variables, system properties, Docker secrets, or Kubernetes secrets.
+The **API Controller command-line tool (`apictl`)** allows you to encrypt plain-text secrets. You can use this feature to export secrets as environment variables, system properties, Docker secrets, or Kubernetes secrets.
 
 `apictl secret` supports two encryption modes:
 

@@ -70,7 +70,7 @@ Follow the steps below to get started with the API Design Assistant:
 
 Now that your environment is configured, you're ready to interact with the API Design Assistant. Utilize its capabilities to design your APIs.
 
-1.  Sign in to the WSO2 Publisher Portal (`https://<hostname>:9443/publisher`)
+1.  Sign in to the Publisher Portal (`https://<hostname>:9443/publisher`)
 
 2.  On the landing page, click on the ‘Create API with AI’ Button at the bottom of the page 
 

@@ -1,6 +1,6 @@
 # API Analytics Overview
 
-API Manager analytics provides insights into API usage, performance, and other key metrics to help API publishers and consumers make informed decisions. The analytics dashboard provides a comprehensive view of the API traffic, user engagement, and other relevant data. This section provides an overview of the analytics features available in WSO2 API Manager and guidance on how to use them effectively.
+API Manager analytics provides insights into API usage, performance, and other key metrics to help API publishers and consumers make informed decisions. The analytics dashboard provides a comprehensive view of the API traffic, user engagement, and other relevant data. This section provides an overview of the analytics features available in Choreo API Manager and guidance on how to use them effectively.
 
 ## Architecture
 
@@ -26,9 +26,9 @@ Outbound Analytics consists of data collected between the API Proxy and the back
 
 AI Analytics shows the Outbound analytics data that are specific to AI APIs. This includes `aiTokenUsage`, `vendorName`, `vendorVersion`, `model`, `promptTokens`, `completionTokens` and `totalTokens`.
 
-WSO2 API Manager supports multiple platforms to monitor and analyze API traffic. This includes:
+Choreo API Manager supports multiple platforms to monitor and analyze API traffic. This includes:
 
-- [**WSO2 Moesif Analytics**](moesif-analytics/moesif-integration-guide.md) - Default analytics platform integrated with WSO2 API Manager. A Powerful platform to monitor and analyze API traffic.
+- [**Moesif-powered Analytics**](moesif-analytics/moesif-integration-guide.md) - Default analytics platform integrated with Choreo API Manager. A Powerful platform to monitor and analyze API traffic.
 - [**ELK Based Analytics**](on-prem/elk-installation-guide.md) - Native support for Elasticsearch, Logstash, and Kibana (ELK) stack to monitor and analyze API traffic.
 - [**OpenSearch Based Analytics**](on-prem/opensearch-installation-guide.md) - Native support for OpenSearch to monitor and analyze API traffic.
 - [**DataDog Based Analytics**](on-prem/datadog-installation-guide.md) - Integration with DataDog to monitor and analyze API traffic.

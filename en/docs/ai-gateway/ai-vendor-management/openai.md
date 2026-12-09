@@ -1,6 +1,6 @@
 # OpenAI
 
-OpenAI is a **default AI Service Provider** in WSO2 API Manager that allows you to integrate with OpenAI's advanced language models. For more information about OpenAI, see the [OpenAI API Documentation](https://platform.openai.com/docs).
+OpenAI is a **default AI Service Provider** in Choreo API Manager that allows you to integrate with OpenAI's advanced language models. For more information about OpenAI, see the [OpenAI API Documentation](https://platform.openai.com/docs).
 
 ## Configuring OpenAI
 

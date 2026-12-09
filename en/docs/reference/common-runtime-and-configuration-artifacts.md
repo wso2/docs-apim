@@ -1,6 +1,6 @@
 # Common Runtime and Configuration Artifacts
 
-The following are the artifacts used commonly in a WSO2 API Manager deployment.
+The following are the artifacts used commonly in a Choreo API Manager deployment.
 
 !!! info
         Persistent runtime artifacts could be updated at the runtime, and are expected to be available across instance restarts, VM re-creation or container re-spawning. Persistent file storage systems should be used to ensure this.
@@ -11,7 +11,7 @@ The following are the artifacts used commonly in a WSO2 API Manager deployment.
 
 These are directories in API Manager that includes deployable files, which are valid from a specified date and time at runtime.
 
--   `<API-M_HOME>/repository/deployment/server` -  Contains webapps that are related to customizing WSO2 API Manager during deployment. Required for deploying a super tenant. Also contains Synapse configurations and custom sequences, throttling execution plans.
+-   `<API-M_HOME>/repository/deployment/server` -  Contains webapps that are related to customizing Choreo API Manager during deployment. Required for deploying a super tenant. Also contains Synapse configurations and custom sequences, throttling execution plans.
 
 -   `<API-M_HOME>/repository/tenants` - This is only used when the deployment involves multi-tenancy. For more information, see [Configuring Multiple Tenants]({{base_path}}/administer/multitenancy/introduction-to-multitenancy).
 

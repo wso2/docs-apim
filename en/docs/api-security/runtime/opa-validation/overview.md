@@ -6,7 +6,7 @@ With the ability to define complex policies as a code, OPA provides the much nee
 You can offload some responsibility of making the decision to authorize or not when a consumer invokes APIs based on policies attached to APIs. Open Policy Agent comprises a policy engine that allows users (or systems) to query policies for decisions. 
 A policy for Open Policy Agent can be thought of as a set of rules, and the policy engine evaluates these rules based on the input it receives.
 
-WSO2 API Manager uses this unique policy engine to evaluate the requests that the Gateway receives and decides the fate of the request.
+Choreo API Manager uses this unique policy engine to evaluate the requests that the Gateway receives and decides the fate of the request.
 
 <a href="{{base_path}}/assets/img/design/security/opa/opa-policy-architecture.png">
     <img src="{{base_path}}/assets/img/design/security/opa/opa-policy-architecture.png" alt="OPA Architecture"/>

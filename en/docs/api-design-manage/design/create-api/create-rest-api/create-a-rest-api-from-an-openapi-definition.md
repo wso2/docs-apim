@@ -6,7 +6,7 @@ Follow the instructions below to create a REST API using an OpenAPI definition f
 
 ## Create an API using the basic flow
 
-1. Sign in to the Publisher Portal of WSO2 API Manager.
+1. Sign in to the Publisher Portal of Choreo API Manager.
 
      `https://<hostname>:9443/publisher` (e.g., `https://localhost:9443/publisher`).
 

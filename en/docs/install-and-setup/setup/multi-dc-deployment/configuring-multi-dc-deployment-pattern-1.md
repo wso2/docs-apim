@@ -55,9 +55,9 @@ You should consult your database administrator on replication related configurat
 
 ## Step 3: Configure the Communication Between Control Plane Nodes Across Regions
 
-In a multi-datacenter (multi-DC) deployment of WSO2 API Manager, each region operates independently and communicates with other regions through their respective event hubs via JMS (Java Message Service) events. This pattern allows for efficient inter-region coordination and notification for various events, including API-related events, application-related events, key manager-related events, and token revocation events.
+In a multi-datacenter (multi-DC) deployment of Choreo API Manager, each region operates independently and communicates with other regions through their respective event hubs via JMS (Java Message Service) events. This pattern allows for efficient inter-region coordination and notification for various events, including API-related events, application-related events, key manager-related events, and token revocation events.
 
-It should be noted that this cross-region communication via JMS events and event hubs is not supported out of the box in WSO2 API Manager. Therefore, organizations deploying multi-DC setups are required to implement custom data publishers in each region's control plane node. These custom data publishers are designed to publish data to the event hubs in different regions, facilitating communication between them.
+It should be noted that this cross-region communication via JMS events and event hubs is not supported out of the box in Choreo API Manager. Therefore, organizations deploying multi-DC setups are required to implement custom data publishers in each region's control plane node. These custom data publishers are designed to publish data to the event hubs in different regions, facilitating communication between them.
 
 4 data publishers should be implemented per control plane where the following data publishers are utilized,
 

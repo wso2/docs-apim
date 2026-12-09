@@ -2,7 +2,7 @@
 
 GraphQL, which has been developed by Facebook, is a data query language for APIs. When using GraphQL, users can explicitly specify as to what data they need from an API. GraphQL APIs are an alternative to REST-based APIs. 
 
-You can use a Schema Definition Language (SDL) schema to design a GraphQL API in WSO2 API Manager (WSO2 API-M) similar to creating SOAP APIs using WSDLs and developing REST APIs using OpenAPI Specifications (a.k.a. Swagger Definitions).
+You can use a Schema Definition Language (SDL) schema to design a GraphQL API in Choreo API Manager (Choreo API-M) similar to creating SOAP APIs using WSDLs and developing REST APIs using OpenAPI Specifications (a.k.a. Swagger Definitions).
 
 All GraphQL schemas generally have three operation root types, which are namely query, mutation, and subscription. Therefore, every request against a GraphQL endpoint of a GraphQL server should have a payload starting with any one of the root types, including its related operation name. You can manage the security, authorization, and rate limiting aspect of each operation based on its operation name. 
 
@@ -20,7 +20,7 @@ Follow the instructions below to design a GraphQL API.
 
 Now, you have successfully created and configured a GraphQL API. 
 
-Next, let's deploy your API in the [WSO2 API Gateway]({{base_path}}/api-design-manage/deploy-and-publish/deploy-on-gateway/deploy-api/deploy-an-api/) and [Publish your API]({{base_path}}/api-design-manage/deploy-and-publish/publish-on-dev-portal/publish-an-api/).
+Next, let's deploy your API in the [API Gateway]({{base_path}}/api-design-manage/deploy-and-publish/deploy-on-gateway/deploy-api/deploy-an-api/) and [Publish your API]({{base_path}}/api-design-manage/deploy-and-publish/publish-on-dev-portal/publish-an-api/).
 
 ### GraphQL operations
 
@@ -57,7 +57,7 @@ Rate limiting is set to unlimited, and thereby disabled by default.
 
 - **Rate limiting for multiple operations**
 
-    WSO2 API Manager checks all the operation related rate limiting policies when determining the overall rate limit. When the requests exceed the minimum rate limit, which corresponds to the operations in the query, they will be throttled out.
+    Choreo API Manager checks all the operation related rate limiting policies when determining the overall rate limit. When the requests exceed the minimum rate limit, which corresponds to the operations in the query, they will be throttled out.
    
 ## See Also
 

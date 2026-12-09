@@ -1,13 +1,13 @@
-# Deploying WSO2 API Manager on Kubernetes
+# Deploying Choreo API Manager on Kubernetes
 
-WSO2 API Manager (WSO2 API-M) can be deployed on Kubernetes using Helm charts, making it easy to manage, scale, and maintain in cloud-native environments.
+Choreo API Manager (Choreo API-M) can be deployed on Kubernetes using Helm charts, making it easy to manage, scale, and maintain in cloud-native environments.
 
 !!! tip "Just want to try it out?"
-    Follow the [Quick Start Guide](kubernetes-quick-start.md) to get WSO2 API Manager running on Kubernetes in minutes with zero configuration.
+    Follow the [Quick Start Guide](kubernetes-quick-start.md) to get Choreo API Manager running on Kubernetes in minutes with zero configuration.
 
 ## Deployment Patterns
 
-WSO2 API-M offers several deployment patterns to suit different use cases — from local evaluation to large-scale production environments.
+Choreo API-M offers several deployment patterns to suit different use cases — from local evaluation to large-scale production environments.
 
 ### All-in-One Deployments
 
@@ -28,7 +28,7 @@ Components are separated into dedicated nodes for independent scaling and fault 
 | [Pattern 3 - Distributed Setup](am-pattern-3-acp-tm-gw.md) | Production with dedicated rate limiting control |
 | [Pattern 4 - Fully Distributed Setup](am-pattern-4-acp-tm-gw-km.md) | Fully distributed production setup |
 | [Pattern 5 - Simple Scalable with Dedicated Key Manager](am-pattern-5-all-in-one-gw-km.md) | Production with a separately deployed Key Manager |
-| [Pattern 6 - All-in-One with WSO2 IS as Key Manager](am-pattern-6-all-in-one-is-as-km.md) | Production with WSO2 Identity Server as the Key Manager |
+| [Pattern 6 - All-in-One with Choreo IS as Key Manager](am-pattern-6-all-in-one-is-as-km.md) | Production with Choreo Identity Server as the Key Manager |
 
 ## Prerequisites
 

@@ -39,7 +39,7 @@ Follow the steps below to enable the password recovery feature for the Developer
 
 ## Account locking
 
-You can lock user accounts with the Account recovery and credential management feature, pre-installed in WSO2 API Manager. Account locking is applicable to the user accounts related to the Developer Portal, Publisher, and the Admin Portal.
+You can lock user accounts with the Account recovery and credential management feature, pre-installed in Choreo API Manager. Account locking is applicable to the user accounts related to the Developer Portal, Publisher, and the Admin Portal.
 
 -   [Account locking by failed login attempts](#account-locking-by-failed-login-attempts)
 -   [Account locking by an administrative user](#account-locking-by-an-administrative-user)
@@ -185,11 +185,11 @@ You can display a list of policy guidelines in the change password page that app
 
 ## Disabling anonymous access to the Developer Portal
 
-By default, anonymous access to the Developer Portal is enabled. Therefore, users do not need to authenticate themselves by way of signing in when accessing the Developer Portal in WSO2 API Manager. However, if required, you can disable anonymous access to the Developer Portal to prevent anonymous users from accessing the Developer Portal. When anonymous access is disabled, users will not be allowed to access the Developer Portal UI without appropriate login details or an access token.
+By default, anonymous access to the Developer Portal is enabled. Therefore, users do not need to authenticate themselves by way of signing in when accessing the Developer Portal in Choreo API Manager. However, if required, you can disable anonymous access to the Developer Portal to prevent anonymous users from accessing the Developer Portal. When anonymous access is disabled, users will not be allowed to access the Developer Portal UI without appropriate login details or an access token.
 
 Follow the instructions below to disable anonymous access to the Developer Portal for a particular tenant:
 
-1. Sign in to the WSO2 API-M Admin Console as a tenant admin user.
+1. Sign in to the Choreo API-M Admin Console as a tenant admin user.
 
     `https://<API-M_host>:<API-M_port>/admin`
 

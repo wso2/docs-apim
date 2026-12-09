@@ -2,7 +2,7 @@
 
 !!! Warning "Limitations"
 
-    APIM supports only a limited set of capabilities with this feature. If you want to process complex WSDL/XML schema please refer [WSO2 Integration Studio documentation](https://mi.docs.wso2.com/en/latest/develop/creating-artifacts/creating-an-api/).
+    APIM supports only a limited set of capabilities with this feature. If you want to process complex WSDL/XML schema please refer [Choreo Integration Studio documentation](https://mi.docs.wso2.com/en/latest/develop/creating-artifacts/creating-an-api/).
 
     This feature has the following known limitations.
 
@@ -59,10 +59,10 @@
 
     </details>
 
-This feature allows users to expose their legacy SOAP backends as REST APIs through WSO2 API Manager. 
-WSO2 API Manager supports WSDL 1.1 based SOAP backends.
+This feature allows users to expose their legacy SOAP backends as REST APIs through Choreo API Manager. 
+Choreo API Manager supports WSDL 1.1 based SOAP backends.
 
-Follow the instructions below to generate REST APIs in WSO2 API Manager for an existing SOAP backend.
+Follow the instructions below to generate REST APIs in Choreo API Manager for an existing SOAP backend.
 
    <html><div class="admonition note">
       <p class="admonition-title">Note</p>

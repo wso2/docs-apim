@@ -1,8 +1,8 @@
 # Configure Keycloak as a Key Manager
 
-WSO2 API Manager supports multiple Key Managers. As a result, WSO2 API Manager is prepacked with an inbuilt resident Key Manager and with the use of connectors it is capable of supporting any authorization server as a Key Manager.
+Choreo API Manager supports multiple Key Managers. As a result, Choreo API Manager is prepacked with an inbuilt resident Key Manager and with the use of connectors it is capable of supporting any authorization server as a Key Manager.
 
-Therefore, WSO2 API Manager can connect Keycloak out-of-the-box using the [WSO2 API-M Keycloak Connector](https://github.com/wso2-extensions/apim-keymanager-keycloak).
+Therefore, Choreo API Manager can connect Keycloak out-of-the-box using the [Choreo API-M Keycloak Connector](https://github.com/wso2-extensions/apim-keymanager-keycloak).
 
 Follow the instructions given below to configure Keycloak as a third-party Key Manager. 
 
@@ -48,16 +48,16 @@ Follow the instructions given below to configure Keycloak as a third-party Key M
 
      [![Keycloak client secret]({{base_path}}/assets/img/administer/keycloak-client-secret.png)]({{base_path}}/assets/img/administer/keycloak-client-secret.png)
 
-## Step 2 - Configure WSO2 API Manager
+## Step 2 - Configure Choreo API Manager
 
-1. If you are configuring TLS between Keycloak and WSO2 API Manager, add the Keycloak cert to the API Manager truststore and vice versa.
+1. If you are configuring TLS between Keycloak and Choreo API Manager, add the Keycloak cert to the API Manager truststore and vice versa.
 
     !!! Note
         For information on [Configuring TLS in Keycloak](https://www.keycloak.org/server/enabletls), see the Keycloak official documentation.
 
-2. Start WSO2 API Manager.
+2. Start Choreo API Manager.
 
-     `<API-M_HOME>` refers to the root folder of the extracted WSO2 API-M distribution.
+     `<API-M_HOME>` refers to the root folder of the extracted Choreo API-M distribution.
 
 3. Add a Key Manager.
 

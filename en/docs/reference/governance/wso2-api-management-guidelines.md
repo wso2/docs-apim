@@ -1,4 +1,4 @@
-# WSO2 API Management Guidelines
+# API Management Guidelines
 
 A guide detailing best practices for creating robust, scalable, and secure APIs, ensuring alignment with industry standards for optimal design.
 

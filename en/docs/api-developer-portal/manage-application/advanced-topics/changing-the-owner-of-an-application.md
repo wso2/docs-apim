@@ -6,10 +6,10 @@ For example, let's consider that **Chris** and **Kim** are in the same organizat
 
 Follow the instructions below to change the ownership of an application:
 
-1.  Start the WSO2 API-M Server.
+1.  Start the Choreo API-M Server.
 2.  If the users do not exist in the system, create them.
 
-     1. Sign in to the WSO2 API-M Management Console.
+     1. Sign in to the Choreo API-M Management Console.
 
          `https://<APIM-hostname>:9443/carbon`
 
@@ -18,7 +18,7 @@ Follow the instructions below to change the ownership of an application:
 
 3.  Check the details of the application that you wish to share in the Developer Portal (e.g., testApplication).
 
-    1.  Sign in to the WSO2 API-M Developer Portal using the application owner's (Kim's) user credentials.
+    1.  Sign in to the Choreo API-M Developer Portal using the application owner's (Kim's) user credentials.
 
          `https://<APIM-hostname>:9443/devportal`
 
@@ -26,7 +26,7 @@ Follow the instructions below to change the ownership of an application:
 
 4.  Change the ownership of the application.
 
-    1.  Sign in to the WSO2 API-M Admin Portal using admin credentials.
+    1.  Sign in to the Choreo API-M Admin Portal using admin credentials.
         
          `https://<APIM-hostname>:9443/admin`
 
@@ -39,7 +39,7 @@ Follow the instructions below to change the ownership of an application:
     4.  Update the **Owner** field with the new owner's username (Chris).
 
         !!! Troubleshooting
-            If you get a "`Error while updating ownership to <username> `" error (e.g., Error while updating ownership to Kim) in the Admin Portal, make sure to request that specific user (e.g., Kim) to sign in to the WSO2 Developer Portal, because users are not added as subscribers until they sign in to the Developer Portal at least once.
+            If you get a "`Error while updating ownership to <username> `" error (e.g., Error while updating ownership to Kim) in the Admin Portal, make sure to request that specific user (e.g., Kim) to sign in to the Developer Portal, because users are not added as subscribers until they sign in to the Developer Portal at least once.
 
 
          The application page shows the new ownership.

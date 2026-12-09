@@ -4,14 +4,14 @@
 
 The documentation types supported in the API Publisher are as follows:
 
--   **In-line**: Hosts documentation (How-tos, Samples, SDK, forums etc.) in WSO2 API Publisher itself and allows it to be edited directly via the UI.
+-   **In-line**: Hosts documentation (How-tos, Samples, SDK, forums etc.) in API Publisher itself and allows it to be edited directly via the UI.
 -   **URL**: Links of public or support forums or file references (URLs) of an external configuration management system.
 -   **File**: Allows to upload the documentation directly to the server.
 -   **Markdown**: Allows to add markdown (`.md`) docs via a Markdown editor.
 
 Follow the instructions below to add documentation to an API:
 
-1. Sign in to the WSO2 API Publisher.
+1. Sign in to the API Publisher.
      
      `https://<hostname>:9443/publisher`
 
@@ -194,7 +194,7 @@ Follow the instructions below to add documentation to an API:
  
  [![APIs documentation tab with a list of the added documentation]({{base_path}}/assets/img/learn/add-docs-all.png)]({{base_path}}/assets/img/learn/add-docs-all.png)
 
-4. Sign in to the WSO2 Developer Portal and click on the `PizzaShackAPI` version 1.0.0 API.
+4. Sign in to the Developer Portal and click on the `PizzaShackAPI` version 1.0.0 API.
     
      `https://<hostname>:9443/devportal`
     

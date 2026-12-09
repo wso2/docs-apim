@@ -2,7 +2,7 @@
 
 ## Overview
 
-AI APIs in the WSO2 API Manager use the token based rate limiting policies in subscriptions by way of business plans. These policies allow for granular control of how AI APIs are used by applications.
+AI APIs in the Choreo API Manager use the token based rate limiting policies in subscriptions by way of business plans. These policies allow for granular control of how AI APIs are used by applications.
 
 AI API subscription policies can be created and customized based on the following quotas:
 

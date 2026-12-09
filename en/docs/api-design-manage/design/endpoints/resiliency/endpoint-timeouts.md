@@ -1,6 +1,6 @@
 # Endpoint Timeouts
 
-WSO2 API Manager allows you to control the production and sandbox endpoints using the Advanced Endpoint Configurations.
+Choreo API Manager allows you to control the production and sandbox endpoints using the Advanced Endpoint Configurations.
 
 Configure the Advanced Endpoint Configurations as follows:
 

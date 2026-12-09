@@ -1,24 +1,24 @@
 # Message Tracing
 
 !!! Info "Deprecated feature"
-    Note that this feature is deprecated in WSO2 API Manager 3.2.0. The support for this feature will be removed from subsequent versions starting from WSO2 API Manager 4.0.0
+    Note that this feature is deprecated in Choreo API Manager 3.2.0. The support for this feature will be removed from subsequent versions starting from Choreo API Manager 4.0.0
 
 Message Tracing refers to the process of identifying each message flow of each of the transactions that go through the 
-Gateway. You can do message tracing on WSO2 API Manager by installing the Message Tracer feature that has been 
-specifically developed for WSO2 products. You can use the Message Tracer to derive  logging, auditing, and debugging 
+Gateway. You can do message tracing on Choreo API Manager by installing the Message Tracer feature that has been 
+specifically developed for Choreo Labs products. You can use the Message Tracer to derive  logging, auditing, and debugging 
 related information with regard to message content and it’s direction. The Message Tracer is a part of carbon-analytics 
-and it is built into WSO2 API Manager.
+and it is built into Choreo API Manager.
 
 !!! warning
     It is not recommended to enable tracing in production environments as it generates a large number of events that reduces the performance of the analytics profile. Therefore, tracing should only be enabled in development environments.
 
 ## Configuring message tracing
 
-Follow the steps below to configure the Message Tracer in API Manager to dump trace events to WSO2 APIM logs, which 
+Follow the steps below to configure the Message Tracer in API Manager to dump trace events to Choreo APIM logs, which 
 can be viewed via the terminal or the `wso2carbon` log file.
 
-1.  Start the WSO2 API Manager server.
-2.  Sign in to the WSO2 APIM Management Console (<https://localhost:9443/carbon>).
+1.  Start the Choreo API Manager server.
+2.  Sign in to the Management Console (<https://localhost:9443/carbon>).
 3.  Click **Message Tracing**, which is under the **Configure** tab, to navigate to the Message Tracing Configurations.
 4.  Select the following options to enable message tracing and click **Update**.
 

@@ -1,6 +1,6 @@
 # Enable Publisher Access Control
 
-The APIs created in the API Publisher are visible to any user who signs in to the API Publisher, by default. However, WSO2 API Manager allows API creators to restrict the visibility of their APIs within the API Publisher if required. API creators can set the Publisher Access control option to restrict API view and modify actions to a set of users, based on their roles. You can enable Publisher Access Control in API Publisher using one of the following methods:
+The APIs created in the API Publisher are visible to any user who signs in to the API Publisher, by default. However, Choreo API Manager allows API creators to restrict the visibility of their APIs within the API Publisher if required. API creators can set the Publisher Access control option to restrict API view and modify actions to a set of users, based on their roles. You can enable Publisher Access Control in API Publisher using one of the following methods:
 
 - [Using the API Publisher]({{base_path}}/api-design-manage/design/advanced-topics/enable-publisher-access-control-in-api-publisher-portal/#using-the-api-publisher)
 - [Using the REST API]({{base_path}}/api-design-manage/design/advanced-topics/enable-publisher-access-control-in-api-publisher-portal/#using-the-rest-api)
@@ -68,4 +68,4 @@ Note that the roles must be valid. If the API creator is not an API-M admin they
     enable = false
     ```
 
-    Note that if this is disabled, it results in lowering performance due to repeatedly accessing the Key Manager. Therefore, WSO2 recommends that you keep it enabled.
+    Note that if this is disabled, it results in lowering performance due to repeatedly accessing the Key Manager. Therefore, Choreo Labs recommends that you keep it enabled.

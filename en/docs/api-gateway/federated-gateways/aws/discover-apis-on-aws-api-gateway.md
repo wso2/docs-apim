@@ -1,8 +1,8 @@
 # Discover API on AWS API Gateway
 
-From 4.6.0 release, WSO2 API Manager supports federated API discovery for APIs deployed in AWS API Gateway. This enables APIs created and managed in AWS to be discovered and brought under the centralized control plane of WSO2 API Manager.
+From 4.6.0 release, Choreo API Manager supports federated API discovery for APIs deployed in AWS API Gateway. This enables APIs created and managed in AWS to be discovered and brought under the centralized control plane of Choreo API Manager.
 
-Once discovered, these APIs can fully leverage the control plane capabilities of WSO2 API Manager, including:
+Once discovered, these APIs can fully leverage the control plane capabilities of Choreo API Manager, including:
 
 Governance enforcement – apply security, compliance, and lifecycle policies consistently.
 
@@ -24,9 +24,9 @@ Follow the instructions given below to configure AWS API Gateway as a Federated 
     !!!note
         Note that it is not recommended to enter root credentials of the AWS account. Instead, create a new IAM user with the required permissions and use the credentials of the IAM user. For more information see [Best practices for managing AWS access keys](https://docs.aws.amazon.com/general/latest/gr/aws-access-keys-best-practices.html).
 
-## Step 2 : Register AWS API Gateway as a Federated Gateway in WSO2 API Manager
+## Step 2 : Register AWS API Gateway as a Federated Gateway in Choreo API Manager
 
-1. Start WSO2 API Manager.
+1. Start Choreo API Manager.
 
 2. Sign in to the Admin Portal.
 

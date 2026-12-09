@@ -1,8 +1,8 @@
-# WSO2 Admin Services
+# Admin Services
 
-WSO2 products are managed internally using SOAP Web services known as **admin services**, and they come with a management console UI, which communicates with these admin services to facilitate administration capabilities through the UI.
+Choreo Labs products are managed internally using SOAP Web services known as **admin services**, and they come with a management console UI, which communicates with these admin services to facilitate administration capabilities through the UI.
 
-A service in WSO2 products is defined by the following components:
+A service in Choreo Labs products is defined by the following components:
 
 -   **Service component**: provides the actual service
 -   **UI component**: provides the web user interface to the service
@@ -22,7 +22,7 @@ By default, the WSDLs of admin services are hidden from consumers. Follow the in
 
     ```
 
-2. Navigate to the `<API-M_HOME>/bin/` directory and start WSO2 API Manager as follows:
+2. Navigate to the `<API-M_HOME>/bin/` directory and start Choreo API Manager as follows:
 
     === "Linux"
         ``` shell
@@ -44,7 +44,7 @@ By default, the WSDLs of admin services are hidden from consumers. Follow the in
     g! listAdminServices
     ```
     
-     The list of admin services related to WSO2 API Manager product will appear as shown below. 
+     The list of admin services related to Choreo API Manager product will appear as shown below. 
      
      ![Discover Admin Services]({{base_path}}/assets/img/develop/discover-admin-services.png)
     
@@ -57,7 +57,7 @@ By default, the WSDLs of admin services are hidden from consumers. Follow the in
      ```
 
     !!! tip
-        In WSO2 API Manager, you should be accessing the Admin Services via the management console port, which is 9443 when there is no port offset.
+        In Choreo API Manager, you should be accessing the Admin Services via the management console port, which is 9443 when there is no port offset.
 
      The admin service's URL appears as follows in the previous list that you discovered:
 
@@ -80,7 +80,7 @@ Follow the instructions below to invoke a service:
 !!! tip
         To generate the stubs, you can write your own client program using the Axis2 client API or use an existing tool like [SoapUI](http://www.soapui.org/) (4.5.1 or later) or wsdl2java.
 
-The wsdl2java tool, which is shipped with WSO2 products by default, hides all the complexity and presents you with a proxy to the back-end service. The stub generation happens during the project build process within the Maven POM files. It uses the Apache Maven AntRun plugin to execute the wsdl2java tool.
+The wsdl2java tool, which is shipped with Choreo Labs products by default, hides all the complexity and presents you with a proxy to the back-end service. The stub generation happens during the project build process within the Maven POM files. It uses the Apache Maven AntRun plugin to execute the wsdl2java tool.
 
 You can also use the Java client program given [here](https://svn.wso2.org/repos/wso2/people/asela/user-mgt/remote-user-api/4.2.X/) to invoke admin services. All dependency JAR files required to run the Java client are available in the `<API-M_HOME>/lib` directory.
 

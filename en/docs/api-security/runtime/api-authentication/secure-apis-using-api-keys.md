@@ -1,6 +1,6 @@
 # Secure APIs with API Keys
 
-From WSO2 API Manager 4.7.0 onwards, you can secure APIs using **API-bound API keys** - opaque tokens that are scoped to a single API. Unlike traditional application-bound keys that can be reused across multiple APIs, an API key bounded to an API is valid only for the specific API it was generated for.
+From Choreo API Manager 4.7.0 onwards, you can secure APIs using **API-bound API keys** - opaque tokens that are scoped to a single API. Unlike traditional application-bound keys that can be reused across multiple APIs, an API key bounded to an API is valid only for the specific API it was generated for.
 
 API keys are generated directly from the Developer Portal without communicating with the Key Manager, making them lightweight and straightforward to issue and manage.
 
@@ -20,7 +20,7 @@ When an API is invoked specifying an API key as the authentication method, the A
 
 ## Using API keys to secure an API
 
-Follow the instructions below to use API key Authentication in WSO2 API Manager.
+Follow the instructions below to use API key Authentication in Choreo API Manager.
 
 ### Step 1 - Create and publish an API
 
@@ -98,7 +98,7 @@ Administrators can revoke API keys via the Admin Portal. This allows centrally m
 
 After issuing an API key for an API or an application, it can be used by anyone to invoke an API subscribed to an associated application. However, if an unauthorized party gets hold of the token, they can create unnecessary invocations to the APIs. To prevent this issue, you can define the authorized parties when generating a token. 
 
-WSO2 API Manager allows API keys to be restricted based on two approaches.
+Choreo API Manager allows API keys to be restricted based on two approaches.
 
 ### IP address restriction
 

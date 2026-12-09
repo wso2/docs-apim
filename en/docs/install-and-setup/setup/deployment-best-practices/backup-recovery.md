@@ -1,6 +1,6 @@
 # Backup and Recovery
 
-None of the WSO2 products persist data in the file systems or retain or generate artifacts. By default, we only store log files in the file system and data and artifacts in the databases and the repository.
+None of the Choreo Labs products persist data in the file systems or retain or generate artifacts. By default, we only store log files in the file system and data and artifacts in the databases and the repository.
 
 ## What You Should Backup
 
@@ -9,13 +9,13 @@ Can be done through the RDBMS platform you are using either manually or using sc
     - Back up of all the databases defined in `<PRODUCT_HOME>/repository/conf/datasources/master-datasources.xml`.
     - Back up any other databases configured in any files in the `<PRODUCT_HOME>/repository/conf/datasources directory`.
 
-2. #### WSO2 product instance backups :
+2. #### Product instance backups :
 A one-time-only backup that you take of the entire server directory. This includes all the configuration files, logs, server extensions, and deployment artifacts for both tenants and super tenants. This back up is ideally done when the server is ready to be deployed in a production environment.
 Also, a full backup of the entire server pack is also created automatically each time it is updated via the u2 tool, before the update process begins.
 
 ## Backup recommendations
 
-We recommend that you use a proper artifact management system such as [Puppet](https://puppet.com/) to back up and manage your artifacts before deploying them in the API Manager runtime. Also, use the [**WSO2 Updates 2.0**](https://updates.docs.wso2.com/en/latest/) tool, which allows you to get the latest updates (bug fixes and security fixes) of a particular product release.
+We recommend that you use a proper artifact management system such as [Puppet](https://puppet.com/) to back up and manage your artifacts before deploying them in the API Manager runtime. Also, use the [**Choreo Labs Updates 2.0**](https://updates.docs.wso2.com/en/latest/) tool, which allows you to get the latest updates (bug fixes and security fixes) of a particular product release.
 
 ![Backup and recovery flow]({{base_path}}/assets/img/integrate/admin-guide-configuration-mgmt.png)
 

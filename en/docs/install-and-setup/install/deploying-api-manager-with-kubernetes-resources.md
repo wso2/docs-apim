@@ -1,6 +1,6 @@
 # Deploying API-M on Kubernetes using Helm Resources
 
-Follow the instructions below to use Kubernetes (K8s) and Helm resources for container-based deployments of WSO2 API Manager (API-M).
+Follow the instructions below to use Kubernetes (K8s) and Helm resources for container-based deployments of Choreo API Manager (API-M).
 
 !!! note
         -   In the context of this document, **&lt;`HELM_HOME>         `** refers to a local copy of the [`wso2/helm-apim         `](https://github.com/wso2/helm-apim/).
@@ -13,10 +13,10 @@ Follow the instructions below to use Kubernetes (K8s) and Helm resources for con
     
     - An already setup [Kubernetes cluster](https://kubernetes.io/docs/setup/#learning-environment).<br><br>
     
-    - Install [NGINX Ingress Controller](https://kubernetes.github.io/ingress-nginx/deploy/). Please note that Helm resources for WSO2 product
+    - Install [NGINX Ingress Controller](https://kubernetes.github.io/ingress-nginx/deploy/). Please note that Helm resources for Choreo API Manager
       deployment patterns are compatible with NGINX Ingress Controller Git release [`nginx-0.22.0`](https://github.com/kubernetes/ingress-nginx/releases/tag/nginx-0.22.0).
 
-1.  Checkout the Helm Resources for WSO2 API Manager Git repository using `git clone` :
+1.  Checkout the Helm Resources for Choreo API Manager Git repository using `git clone` :
 
     ``` 
     git clone https://github.com/wso2/helm-apim.git
@@ -27,9 +27,9 @@ Follow the instructions below to use Kubernetes (K8s) and Helm resources for con
 2.  Provide the necessary configurations.
 
     !!! note
-        The default product configurations for deployment of WSO2 API Manager are available [here](https://github.com/wso2/helm-apim/tree/all-in-one-4.7.0-1/all-in-one) folder. Change the configurations, as necessary.
+        The default product configurations for deployment of Choreo API Manager are available [here](https://github.com/wso2/helm-apim/tree/all-in-one-4.7.0-1/all-in-one) folder. Change the configurations, as necessary.
 
-    Open the `<HELM_HOME>/all-in-one/values.yaml` and provide the following values for WSO2 Subscription Configurations.
+    Open the `<HELM_HOME>/all-in-one/values.yaml` and provide the following values for Choreo Labs Subscription Configurations.
     
      
     | Parameter                                                                   | Description                                                                               | Default Value               |
@@ -38,7 +38,7 @@ Follow the instructions below to use Kubernetes (K8s) and Helm resources for con
     | `wso2.deployment.image.repository`                                                | Repository of the APIM Docker image                                                           | ""                          |
     | `wso2.deployment.image.digest`                                                | Digest of the APIM Docker image                                                           | ""                          |
 
-3. Deploy WSO2 API Manager
+3. Deploy Choreo API Manager
 
     ```
     helm install --dependency-update <RELEASE_NAME> <HELM_HOME>/all-in-one --namespace <NAMESPACE>
@@ -71,6 +71,6 @@ Follow the instructions below to use Kubernetes (K8s) and Helm resources for con
     3.  Try navigating to `https://am.wso2.com/carbon`, `https://am.wso2.com/publisher` and `https://am.wso2.com/devportal` from your favorite browser.
     
 !!! note
-    You can read the [README guide](https://github.com/wso2/helm-apim/tree/all-in-one-4.7.0-1/all-in-one/README.md) of WSO2 API Manager Git repository for further details on other dependencies and configurations.
+    You can read the [README guide](https://github.com/wso2/helm-apim/tree/all-in-one-4.7.0-1/all-in-one/README.md) of Choreo API Manager Git repository for further details on other dependencies and configurations.
 
 For different deployment patterns, see the deployment configurations with regard to the [Advanced Deployment Patterns]({{base_path}}/install-and-setup/setup/deployment-overview/).

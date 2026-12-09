@@ -1,6 +1,6 @@
 # Prevent API Suspension
 
-WSO2 API Manager suspends your API if the endpoint of your API cannot be reached. The default suspension time is 30 seconds. Any requests to your API will not be able to reach your endpoint for 30 seconds and will return an error message, as shown below.
+Choreo API Manager suspends your API if the endpoint of your API cannot be reached. The default suspension time is 30 seconds. Any requests to your API will not be able to reach your endpoint for 30 seconds and will return an error message, as shown below.
 
 ``` java
 <am:fault xmlns:am="http://wso2.org/apimanager">

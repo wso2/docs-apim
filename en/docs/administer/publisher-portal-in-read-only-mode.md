@@ -4,7 +4,7 @@ Users who have the view/read only permissions can only view the API, API Product
 
 The read only user should have the following scopes - `apim:api_view` and `apim:publisher_settings`
 
-WSO2 API-M provides a pre-defined role named **internal/observer**, which is used to group all the read-only users.
+Choreo API-M provides a pre-defined role named **internal/observer**, which is used to group all the read-only users.
 
 ## Accessing the Publisher portal in read-only mode 
 
@@ -14,7 +14,7 @@ Let's create a read-only user and experience the Publisher portal in read-only m
 
 Follow the instructions below to create a Read only user:
 
-1. Sign in to the WSO2 Management Console (`https://<APIM_host>:<APIM_port>/carbon`) as the admin (default credentials are `admin`/`admin`).
+1. Sign in to the Management Console (`https://<APIM_host>:<APIM_port>/carbon`) as the admin (default credentials are `admin`/`admin`).
 
 2. Create a user (Chris) and assign the **observer** default role.
 

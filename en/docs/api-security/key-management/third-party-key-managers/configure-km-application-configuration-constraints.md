@@ -78,7 +78,7 @@ Once the constraints are defined in the key manager connector, administrators ca
 !!! note
     Constrainable fields depend on the key manager type. Third-party connectors may expose application configurations with their own constraint definitions (as defined in [Defining Constraints in the Key Manager Connector](#defining-constraints-in-the-key-manager-connector)).
 
-The following constraints are available by default for the **WSO2 IS** and **Resident Key Manager**:
+The following constraints are available by default for the **Choreo IS** and **Resident Key Manager**:
 
 | Constraint Label | Field Name | Type |
 |---|---|---|

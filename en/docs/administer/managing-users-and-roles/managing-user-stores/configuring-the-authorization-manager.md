@@ -1,6 +1,6 @@
 # Configuring the Authorization Manager
 
-According to the default configuration in WSO2 products, the Users, Roles and Permissions are stored in the same repository (i.e., the default, embedded H2 database). However, you can change this configuration in such a way that the Users and Roles are stored in one repository (User Store) and the Permissions are stored in a separate repository. A user store can be a typical RDBMS, an LDAP or an external Active Directory. For information on how the repositories for storing information about users and roles are configured, see [Configuring User Stores](https://docs.wso2.com/display/ADMIN44x/Configuring+User+Stores) .
+According to the default configuration in Choreo Labs products, the Users, Roles and Permissions are stored in the same repository (i.e., the default, embedded H2 database). However, you can change this configuration in such a way that the Users and Roles are stored in one repository (User Store) and the Permissions are stored in a separate repository. A user store can be a typical RDBMS, an LDAP or an external Active Directory. For information on how the repositories for storing information about users and roles are configured, see [Configuring User Stores](https://docs.wso2.com/display/ADMIN44x/Configuring+User+Stores) .
 
 The repository that stores Permissions should always be an RDBMS. The Authorization Manager configuration in the user-mgt.xml file (stored in the `<PRODUCT_HOME>/repository/conf/` directory) connects the system to this RDBMS.
 
@@ -73,7 +73,7 @@ You can add more optional configurations using the `<Property>` element:
 <tbody>
 <tr class="odd">
 <td><code>             testOnBorrow            </code></td>
-<td><p>It is recommended to set this property to 'true' so that object connections will be validated before being borrowed from the JDBC pool. For this property to be effective, the <code>              validationQuery             </code> parameter in the <code>              &lt;PRODUCT_HOME&gt;/repository/conf/datasources/master-datasources.xml             </code> file should be a non-string value. This setting will avoid connection failures. See the section on performance tuning of WSO2 products for more information.</p></td>
+<td><p>It is recommended to set this property to 'true' so that object connections will be validated before being borrowed from the JDBC pool. For this property to be effective, the <code>              validationQuery             </code> parameter in the <code>              &lt;PRODUCT_HOME&gt;/repository/conf/datasources/master-datasources.xml             </code> file should be a non-string value. This setting will avoid connection failures. See the section on performance tuning of Choreo Labs products for more information.</p></td>
 <td>Optional</td>
 </tr>
 </tbody>

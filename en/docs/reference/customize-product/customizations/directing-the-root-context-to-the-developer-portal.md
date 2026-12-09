@@ -1,6 +1,6 @@
 # Directing the Root Context to the Developer Portal
 
-WSO2 API Manager includes separate Web applications as the Publisher and the Developer Portal. The root context of the API Manager is set to go to the Publisher by default. For example, assume that the API Manager is hosted on a domain named `apis.com` with default ports. The URLs of the Developer Portal and Publisher will be as follows:
+Choreo API Manager includes separate Web applications as the Publisher and the Developer Portal. The root context of the API Manager is set to go to the Publisher by default. For example, assume that the API Manager is hosted on a domain named `apis.com` with default ports. The URLs of the Developer Portal and Publisher will be as follows:
 
 -   Developer Portal - [https://apis.com:9443/devportal](https://apis.com:9443/devportal/)
 -   Publisher - [https://apis.com:9443/publisher](https://apis.com:9443/publisher/)

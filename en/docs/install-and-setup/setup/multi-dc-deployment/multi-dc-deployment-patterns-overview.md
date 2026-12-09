@@ -31,9 +31,9 @@ Multi-DC architectures often involve data backup and replication strategies to e
 
 In summary, multi-datacenter architectures are adopted to improve reliability, scalability, and disaster recovery capabilities while meeting various operational and compliance requirements. They are especially important for organizations that need to ensure uninterrupted service delivery and data availability in today's interconnected and data-dependent world.
 
-## How WSO2 API Manager Supports Multi-DC deployment?
+## How Choreo API Manager Supports Multi-DC deployment?
 
-In WSO2, multi-data center deployments support two primary patterns, each catering to specific use cases and requirements. Choosing the right pattern is essential to meet the needs of your deployment. When scaling a deployment to a new region, a suitable pattern can be selected based on the requirements.
+In Choreo, multi-data center deployments support two primary patterns, each catering to specific use cases and requirements. Choosing the right pattern is essential to meet the needs of your deployment. When scaling a deployment to a new region, a suitable pattern can be selected based on the requirements.
 
 Take into account the following set of criteria for your new regional deployment
 
@@ -55,25 +55,25 @@ Budget constraints that mandate a cost-effective approach.
 
 When these criteria are relevant to your situation, [Pattern 2](#pattern-2-centralized-api-management-with-regional-data-planes) emerges as the ideal choice.
 
-By carefully evaluating your deployment requirements and considering the scenarios and advantages of each pattern, you can make an informed decision on which pattern is the best fit for your multi-data center deployment with WSO2 API Manager.
+By carefully evaluating your deployment requirements and considering the scenarios and advantages of each pattern, you can make an informed decision on which pattern is the best fit for your multi-data center deployment with Choreo API Manager.
 
 Let’s take a look at the deployment architecture of the two patterns.
 
 !!! Note
-    WSO2 API Manager includes a resident key manager that serves as a robust solution for authentication and authorization purposes. During your deployment planning, it's essential to recognize the resident key manager as an integral component of the control plane. However, should your project necessitate the configuration of an external third-party Identity Provider (IDP), WSO2 API Manager's multi-data center deployment is designed to seamlessly accommodate this requirement. In this scenario, the API Manager treats the external IDP as a service, establishing communication through service calls. As long as the external IDP is made available to the relevant data centers, WSO2 API Manager can effectively integrate and function in conjunction with it.
+    Choreo API Manager includes a resident key manager that serves as a robust solution for authentication and authorization purposes. During your deployment planning, it's essential to recognize the resident key manager as an integral component of the control plane. However, should your project necessitate the configuration of an external third-party Identity Provider (IDP), Choreo API Manager's multi-data center deployment is designed to seamlessly accommodate this requirement. In this scenario, the API Manager treats the external IDP as a service, establishing communication through service calls. As long as the external IDP is made available to the relevant data centers, Choreo API Manager can effectively integrate and function in conjunction with it.
 
-    This document provides in-depth guidance on setting up multi-data center deployments, by considering the resident key manager of WSO2 API Manager as the key manager which is included as a part of the control plane.
+    This document provides in-depth guidance on setting up multi-data center deployments, by considering the resident key manager of Choreo API Manager as the key manager which is included as a part of the control plane.
 
 ## Pattern 1: Geo-Regional Synchronized API Management with Replicated Databases
 
 ### Overview
 
-Pattern 1 in a multi-datacenter (multi-DC) deployment of WSO2 API Manager involves the creation of multiple distributed setups connected by replicated databases and control planes (event hubs) across different regions. This configuration is designed to maximize high availability and ensure fault tolerance.
+Pattern 1 in a multi-datacenter (multi-DC) deployment of Choreo API Manager involves the creation of multiple distributed setups connected by replicated databases and control planes (event hubs) across different regions. This configuration is designed to maximize high availability and ensure fault tolerance.
 
 <a href="{{base_path}}/assets/img/setup-and-install/multi-dc-pattern-1.png"><img src="{{base_path}}/assets/img/setup-and-install/multi-dc-pattern-1.png" alt="Multi-DC Pattern 1" width="80%"></a>
 
 !!! Note
-    WSO2 API Manager has been tested for DB replication only with MSSQL, Oracle and PostgreSQL DBs.
+    Choreo API Manager has been tested for DB replication only with MSSQL, Oracle and PostgreSQL DBs.
 
 ### Advantages
 
@@ -88,14 +88,14 @@ Pattern 1 in a multi-datacenter (multi-DC) deployment of WSO2 API Manager involv
 ### Key Components
 
 1. **Distributed Setups:**
-Multiple distributed setups of WSO2 API Manager are established in different data centers or geographical locations.
+Multiple distributed setups of Choreo API Manager are established in different data centers or geographical locations.
 Each setup includes Classic Gateway instances, Publisher/Store components, Key Manager instances and any other relevant components.
 
 !!! Note
     Please note that both regions can be configured as all-in-one setups as well. It is considered as a fully distributed setup in order to aid the understanding of the communication among the components.
 
 2. **Database Replication:**
-Database replication is implemented to ensure that the underlying databases of WSO2 API Manager are synchronized across all data center setups.
+Database replication is implemented to ensure that the underlying databases of Choreo API Manager are synchronized across all data center setups.
 This replication provides data redundancy and fault tolerance, allowing for consistent API configurations and subscription data.
 
 3. **Control Planes (Event Hubs):**
@@ -108,7 +108,7 @@ Please refer to the [documentation]({{base_path}}/install-and-setup/setup/multi-
 
 ### Overview
 
-In Pattern 2 of a multi-datacenter (multi-DC) deployment of WSO2 API Manager, the architecture is designed with a clear division of roles. Specifically, one region acts as the central control point for the entire multi-DC deployment and is referred to as the "main region." Other regions, which are dedicated to handling incoming traffic and scaling needs, are known as the "sub regions."
+In Pattern 2 of a multi-datacenter (multi-DC) deployment of Choreo API Manager, the architecture is designed with a clear division of roles. Specifically, one region acts as the central control point for the entire multi-DC deployment and is referred to as the "main region." Other regions, which are dedicated to handling incoming traffic and scaling needs, are known as the "sub regions."
 
 <a href="{{base_path}}/assets/img/setup-and-install/multi-dc-pattern-2.png"><img src="{{base_path}}/assets/img/setup-and-install/multi-dc-pattern-2.png" alt="Multi-DC Pattern 2" width="80%"></a>
 

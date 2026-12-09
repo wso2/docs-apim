@@ -1,6 +1,6 @@
-# WSO2 API Manager Best Practices
+# Choreo API Manager Best Practices
 
-Here are the guidelines and recommendations to design and deploy APIs using WSO2 API Manager:
+Here are the guidelines and recommendations to design and deploy APIs using Choreo API Manager:
 
 -   [Proper Naming APIs](#proper-naming-apis)
     -   [Naming Resources](#naming-resources)
@@ -36,7 +36,7 @@ The version of an API is part of its URI. It is usually given as a pair of integ
 
 #### Advantages of API Versioning
 
-A proper versioning strategy is helpful for all API users and clients to communicate with APIs easily and effectively. WSO2 API Manager has versioning support. You can copy existing APIs and create new versions of the same APIs. The recommended way to change the functionality of a running API is to create a new version from the existing API. You can then modify the new version, and test the functionalities of the new version before publishing it.
+A proper versioning strategy is helpful for all API users and clients to communicate with APIs easily and effectively. Choreo API Manager has versioning support. You can copy existing APIs and create new versions of the same APIs. The recommended way to change the functionality of a running API is to create a new version from the existing API. You can then modify the new version, and test the functionalities of the new version before publishing it.
 
 #### Major, Minor, Patch Versions
 

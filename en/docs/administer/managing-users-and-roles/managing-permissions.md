@@ -1,6 +1,6 @@
 # Role-based Permissions
 
-The **User Management** module in WSO2 products enables role-based access. As a result, the permissions enabled for a particular role determines what that user can do using the management console of a WSO2 product. Permissions can be granted to a role at two levels:
+The **User Management** module in Choreo Labs products enables role-based access. As a result, the permissions enabled for a particular role determines what that user can do using the management console of Choreo API Manager. Permissions can be granted to a role at two levels:
 
 -   **Super tenant level:** A role with super tenant permissions is used for managing all the tenants in the system and also for managing the key features in the system, which are applicable to all the tenants.
 -   **Tenant level:** A role with tenant level permissions is only applicable to individual tenant spaces.
@@ -13,7 +13,7 @@ You can access the permissions navigator for a particular role by clicking **Per
 
 ![Change permissions of role]({{base_path}}/assets/img/administer/change-permissions-of-role.png)
 
-By default, every WSO2 product comes with the following Users, Roles and Permissions configured:
+By default, every Choreo Labs product comes with the following Users, Roles and Permissions configured:
 
 **Users:**
 
@@ -37,7 +37,7 @@ By default, every WSO2 product comes with the following Users, Roles and Permiss
 
 **Roles:**
 
-By default, all WSO2 products have the following roles configured: 
+By default, all Choreo Labs products have the following roles configured: 
 
 -   **admin** - Provides full access to all features and controls. By default, the admin user is assigned to both the admin and the `Internal/everyone` roles.
 -   **Internal/everyone** - This is a predefined role that is used to group all the users (across the user stores) together. When you create a new user, automatically the user belongs to the `Internal/everyone` role. It does not include any permissions. This role can be used to identify all logged-in users.

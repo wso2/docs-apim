@@ -23,9 +23,9 @@ As adoption of LLMs and AI services accelerates across sectors, it’s critical 
 
 These practices help establish **trustworthy AI integrations**, minimize unexpected failures, and enable organizations to confidently scale their AI workloads in production.
 
-## Safeguard AI API Integrations with **WSO2 AI Guardrails**
+## Safeguard AI API Integrations with **AI Guardrails**
 
-AI Guardrails in WSO2 AI Gateway are **real-time validation and enforcement layers** that sit between your application and the underlying AI provider.
+AI Guardrails in AI Gateway are **real-time validation and enforcement layers** that sit between your application and the underlying AI provider.
 
 They act as intelligent filters that:
 

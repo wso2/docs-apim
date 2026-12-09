@@ -1,6 +1,6 @@
 # API Creator, Publisher Capabilities
 
-WSO2 API Manager enables API creators and publishers to effectively monitor the compliance status of their APIs.
+Choreo API Manager enables API creators and publishers to effectively monitor the compliance status of their APIs.
 
 ## Compliance Evaluation for APIs
 
@@ -25,7 +25,7 @@ APIs are evaluated based on governance policies that enforce rulesets to ensure 
     To configure blocking policies as an administrator, refer to [Create a New Policy]({{base_path}}/governance/api-governance-admin-capabilities/#create-a-new-policy) in the admin guide.
 
 !!! tip "Understand Governance Concepts"
-    To understand the core concepts of governance in WSO2 API Manager, refer to the [Governance Concepts]({{base_path}}/governance/governance-concept) documentation.
+    To understand the core concepts of governance in Choreo API Manager, refer to the [Governance Concepts]({{base_path}}/governance/governance-concept) documentation.
 
 ## Labeling APIs 
 

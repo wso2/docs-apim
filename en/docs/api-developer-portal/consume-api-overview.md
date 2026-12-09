@@ -2,15 +2,15 @@
 
 An API Consumer is typically an application developer who may be internal or external to your organization. Consuming APIs is the process by which the application developer accesses the various APIs that are exposed by you (the API provider) and then uses those APIs to develop one’s own software applications and products. 
 
-API consumers discover and access APIs from the **Developer Portal** of your WSO2 API Manager as shown below.
+API consumers discover and access APIs from the **Developer Portal** of your Choreo API Manager as shown below.
 
-<img src="{{base_path}}/assets/img/get_started/architecture/developer-portal-overview.png" alt="developer portal of wso2 api manager">
+<img src="{{base_path}}/assets/img/get_started/architecture/developer-portal-overview.png" alt="developer portal of Choreo API Manager">
 
 See [Publish an API to Developer Portal]({{base_path}}/api-developer-portal/publish-an-api-to-dev-portal/) to learn how to publish APIs to the Developer Portal.
 
 ## API Consumer Tasks
 
-The process of consuming an API from WSO2 API Manager involves the following steps:
+The process of consuming an API from Choreo API Manager involves the following steps:
 
 <img src="{{base_path}}/assets/img/consume/api-consumer-workflow.png" alt="main tasks for an api consumer">
 

@@ -54,7 +54,7 @@ When you are following the [API creation steps]({{base_path}}/api-design-manage/
 
 ### When importing an API from OpenAPI definition
 
-1. Navigate to the WSO2 API Manager Publisher Portal.
+1. Navigate to the Choreo API Manager Publisher Portal.
 
 2. Log in using your credentials.
 
@@ -76,7 +76,7 @@ When you are following the [API creation steps]({{base_path}}/api-design-manage/
 
 ### When editing an API
 
-1. Navigate to the WSO2 API Manager Publisher Portal.
+1. Navigate to the Choreo API Manager Publisher Portal.
 
 2. Log in using your credentials.
 

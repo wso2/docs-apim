@@ -1,20 +1,20 @@
 # Using Okta as an External IDP with SAML 
 
-Follow the instructions below to connect Okta as a third party Identity Provider to WSO2 API Manager.
+Follow the instructions below to connect Okta as a third party Identity Provider to Choreo API Manager.
 
 ## Prerequisites
 
 Before you begin, make sure you do the following.
 
 1. Create an account in [https://developer.okta.com/](https://developer.okta.com/)
-2. Download WSO2 API Manager distribution from [https://wso2.com/api-management/](https://wso2.com/api-management/)
+2. Download Choreo API Manager distribution from [https://wso2.com/api-management/](https://wso2.com/api-management/)
 3. Unzip the distribution and open the `deployment.toml` file located in `<APIM_HOME>/repository/conf/`. Add the following configuration
     ```
     [tenant_mgt]
     enable_email_domain= true
     ```
-    You need to enable this because Okta uses the email as the username by default. To  use the email as the username in WSO2 API Manager you have to enable it as it is not enabled by default. Once enabled, you can use your email or a normal username as your username.
-4. Start the WSO2 API Manager server.
+    You need to enable this because Okta uses the email as the username by default. To  use the email as the username in Choreo API Manager you have to enable it as it is not enabled by default. Once enabled, you can use your email or a normal username as your username.
+4. Start the Choreo API Manager server.
 
 ## Step 1 - Configure Okta
 
@@ -36,7 +36,7 @@ Before you begin, make sure you do the following.
     [![Enter application details]({{base_path}}/assets/img/learn/okta-saml-create-saml-app-details.png)]({{base_path}}/assets/img/learn/okta-saml-create-saml-app-details.png)
 
     !!!warning
-        **Audience URI** should be same as the Identity Provider entity id name that is created in WSO2 API Manager.
+        **Audience URI** should be same as the Identity Provider entity id name that is created in Choreo API Manager.
 
 6.  Inside the SAML app you created go to **Sign On** and click **View Setup Instructions**.
 
@@ -124,7 +124,7 @@ Before you begin, make sure you do the following.
 
 4. Add an Identity Provider.
 
-    1. Sign in to the WSO2 API-M Management Console.
+    1. Sign in to the Choreo API-M Management Console.
         `https://localhost:9443/carbon`
         
     2. Click **Main** and then click **Add** under **Identity Providers**. 

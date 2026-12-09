@@ -1,6 +1,6 @@
 # API Lifecycle
 
-The API lifecycle is one of the key factors in API management. An API lifecycle has predefined states. These states represent the stages that an API has in the process of starting to develop an API until it's retirement. WSO2 API Manager related APIs and API Products have a lifecycle that contains six stages which allows you to identify in which state that the APIs or API Products are currently in.
+The API lifecycle is one of the key factors in API management. An API lifecycle has predefined states. These states represent the stages that an API has in the process of starting to develop an API until it's retirement. Choreo API Manager related APIs and API Products have a lifecycle that contains six stages which allows you to identify in which state that the APIs or API Products are currently in.
 
 ## API lifecycle states
 
@@ -17,7 +17,7 @@ The following lifecycle states are available in the default API lifecycle and ap
 
 ## Manage API lifecycle
 
-The lifecycle of an API or API Products can be managed by the users with publishing privilege, using the API Publisher portal in WSO2 API Manager. 
+The lifecycle of an API or API Products can be managed by the users with publishing privilege, using the API Publisher portal in Choreo API Manager. 
 
 Follow the instructions below to manage the API lifecycle appropriately:
 

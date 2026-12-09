@@ -22,7 +22,7 @@ To set maximum backend throughput for your API:
 
 ## Backend Throughput for AI APIs
 
-AI APIs have different resource consumption patterns based on token usage rather than simple request counts. WSO2 API Manager provides token-based backend throughput limiting specifically designed for AI services.
+AI APIs have different resource consumption patterns based on token usage rather than simple request counts. Choreo API Manager provides token-based backend throughput limiting specifically designed for AI services.
 
 ### Token-Based Limits
 

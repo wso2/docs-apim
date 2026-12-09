@@ -1,17 +1,17 @@
-# API YAML Representation in WSO2 API Manager
+# API YAML Representation in Choreo API Manager
 
-This documentation provides an overview of the structure and fields in the `api.yaml` file used in WSO2 API Manager to represent an API.
+This documentation provides an overview of the structure and fields in the `api.yaml` file used in Choreo API Manager to represent an API.
 The `api.yaml` file is used to represent various aspects of an API, including simple details such as the API name and description, as well as more complex configurations such as security schemes, throttling policies, etc.
 
 !!! tip
     You can find the `api.yaml` file for an API by downloading the API from API Manager Publisher Portal or by exporting the API using the API Manager REST API.
 
 !!! warning
-    Not all fields of the `api.yaml` will be populated for every API. The fields populated in the `api.yaml` file depend on the API configuration in WSO2 API Manager.
+    Not all fields of the `api.yaml` will be populated for every API. The fields populated in the `api.yaml` file depend on the API configuration in Choreo API Manager.
 
 ## API YAML Structure
 
-The structure of the `api.yaml` file follows a specific format as shown below for representing an API in WSO2 API Manager.
+The structure of the `api.yaml` file follows a specific format as shown below for representing an API in Choreo API Manager.
 
 
 === "Template"

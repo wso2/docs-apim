@@ -5,6 +5,6 @@ The **Key Manager** handles all clients, security, and access token-related oper
 At server startup, the Gateway fetches all the subscription validation meta information such as APIs, API policies, URL templates, applications, application keys, application policies, subscriptions, and subscription policies from the database and persists them in memory.
 Therefore when required to validate a token, the Classic Gateway uses the in-memory data store and validates the token details. For more information, see [Key Manager]({{base_path}}/get-started/apim-architecture/#key-manager).
 
-The Key Manager decouples the OAuth client and access token management from the rest of its operations so that you can plug in a third-party OAuth provider for managing OAuth clients and access tokens. When working with an external Key Manager, you need to configure the authorization server configurations in the WSO2 API Manager Admin Portal by adding a new Key Manager.
+The Key Manager decouples the OAuth client and access token management from the rest of its operations so that you can plug in a third-party OAuth provider for managing OAuth clients and access tokens. When working with an external Key Manager, you need to configure the authorization server configurations in the Choreo API Manager Admin Portal by adding a new Key Manager.
 
 - [Integration with a third-party OAuth Authorization Server]({{base_path}}/api-security/key-management/third-party-key-managers/overview/)

@@ -1,6 +1,6 @@
 # Production Deployment Checklist
 
-Given below is a checklist that will guide you to set up your production environment for WSO2 API-M.
+Given below is a checklist that will guide you to set up your production environment for Choreo API-M.
 
 <table>
    <thead>
@@ -14,7 +14,7 @@ Given below is a checklist that will guide you to set up your production environ
          <td>Security hardening</td>
          <td>
             <div class="content-wrapper">
-               <p>Guidelines for hardening the security of a WSO2 deployment in a production environment can be discussed under three high-level categories:</p>
+               <p>Guidelines for hardening the security of a deployment in a production environment can be discussed under three high-level categories:</p>
                <ul>
                   <li>Product-level security</li>
                   <li>OS-level security</li>
@@ -37,7 +37,7 @@ Given below is a checklist that will guide you to set up your production environ
          <td>Hostname</td>
          <td>
             <div class="content-wrapper">
-               By default, WSO2 products identify the hostname of the current machine through the Java API. However, it is recommended to configure the hostname by setting the <code>hostname</code> parameter in the <code>deployment.toml</code> file.
+               By default, Choreo Labs products identify the hostname of the current machine through the Java API. However, it is recommended to configure the hostname by setting the <code>hostname</code> parameter in the <code>deployment.toml</code> file.
                <div class="code panel pdl" style="border-width: 1px;">
                   <div class="codeContent panelContent pdl">
                      <div class="sourceCode" id="cb1" data-syntaxhighlighter-params="brush: xml; gutter: false; theme: Confluence" data-theme="Confluence" style="brush: xml; gutter: false; theme: Confluence">
@@ -74,13 +74,13 @@ Given below is a checklist that will guide you to set up your production environ
          <td>Performance Tuning</td>
          <td>
             <div class="content-wrapper">
-               <p>Most of the performance tuning recommendations are common to all WSO2 products. However, each WSO2 product may have additional guidelines for optimizing the performance of product-specific features.</p>
+               <p>Most of the performance tuning recommendations are common to all Choreo Labs products. However, each Choreo Labs product may have additional guidelines for optimizing the performance of product-specific features.</p>
                <ul>
                   <li>
-                     Performance Tuning - WSO2 API-M runtime
+                     Performance Tuning - Choreo API-M runtime
                   </li>
                   <li>
-                     Performance tuning - WSO2 Micro Integrator
+                     Performance tuning - Choreo Micro Integrator
                   </li>
                </ul>
             </div>

@@ -4,7 +4,7 @@ Observability can be viewed as a superset of monitoring where monitoring is enri
 
 The API Manager observability solution allows you to monitor the requests and the responses that correspond to a specific API call, monitor your application's usage, monitor production servers, enable distributed tracing and monitor API Manager via the JConsole tool.
 
-Explore the core pillars of observability in WSO2 API Manager:
+Explore the core pillars of observability in Choreo API Manager:
 
 ## Logs
 - [Correlation Logs](monitoring-correlation-logs.md)

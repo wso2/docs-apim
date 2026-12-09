@@ -6,10 +6,10 @@ For example, let's consider that **Chris** and **Kim** are in the same organizat
 
 Follow the instructions below to change the ownership of an application:
 
-1.  Start the WSO2 API-M Server.
+1.  Start the Choreo API-M Server.
 2.  If the users do not exist in the system, create them.
 
-     1. Sign in to the WSO2 API-M Management Console.
+     1. Sign in to the Choreo API-M Management Console.
 
          `https://<APIM-hostname>:9443/carbon`
 
@@ -18,7 +18,7 @@ Follow the instructions below to change the ownership of an application:
 
 3.  We can check the current provider by logging to the publisher portal and by looking at the api tiles.
 
-    1.  Sign in to the WSO2 API-M Publisher Portal using the api owner's (Kim's) user credentials.
+    1.  Sign in to the Choreo API-M Publisher Portal using the api owner's (Kim's) user credentials.
 
          `https://<APIM-hostname>:9443/publisher`
 
@@ -26,7 +26,7 @@ Follow the instructions below to change the ownership of an application:
 
 4.  Change the owner/provider of the api.
 
-    1.  Sign in to the WSO2 API-M Admin Portal using admin credentials.
+    1.  Sign in to the Choreo API-M Admin Portal using admin credentials.
         
          `https://<APIM-hostname>:9443/admin`
 

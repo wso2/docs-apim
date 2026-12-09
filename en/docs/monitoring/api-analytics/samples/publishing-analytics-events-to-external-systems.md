@@ -1,6 +1,6 @@
 # Publishing Analytics Events to External Systems
 
-WSO2 API Manager allows publishing its analytics data to external systems in the same way it publishes the data to the cloud. For this purpose you need to create a custom event publisher. This guide will explain and walk through the steps required to implement, deploy, and configure a custom event publisher.
+Choreo API Manager allows publishing its analytics data to external systems in the same way it publishes the data to the cloud. For this purpose you need to create a custom event publisher. This guide will explain and walk through the steps required to implement, deploy, and configure a custom event publisher.
 
 For demonstration purposes, let’s assume ELK as the external system.
 
@@ -17,7 +17,7 @@ Follow the instructions below to create the custom event publisher.
 
 2. Add the required dependency.
      
-     The Maven-based Java project uses the [WSO2 Analytics Publisher](https://maven.wso2.org/nexus/content/repositories/releases/org/wso2/am/analytics/publisher/) library, which is available in the WSO2 Nexus repository. Therefore, you need to add this library as a dependency.
+     The Maven-based Java project uses the [Choreo Analytics Publisher](https://maven.wso2.org/nexus/content/repositories/releases/org/wso2/am/analytics/publisher/) library, which is available in the Choreo Labs Nexus repository. Therefore, you need to add this library as a dependency.
 
      1. Navigate and open the `<PROJECT_DIR>/pom.xml` file.
      
@@ -79,13 +79,13 @@ You need to implement two interfaces from the above dependency, (i.e., `CounterM
 
 ## Step 2 - Deploy the Event Publisher
 
-After the project is implemented and built, you need to deploy and configure the resulting library within WSO2 API Manager. This section will guide you through the steps required to deploy and configure the above-created library in WSO2 API Manager Gateway.
+After the project is implemented and built, you need to deploy and configure the resulting library within Choreo API Manager. This section will guide you through the steps required to deploy and configure the above-created library in the API Gateway.
 
-Follow the instructions below to configure WSO2 API Gateway for the sample created above:
+Follow the instructions below to configure API Gateway for the sample created above:
 
 ??? info "API Manager Gateway"
     
-    Follow the instructions below to configure WSO2 API Gateway for the sample created above:
+    Follow the instructions below to configure API Gateway for the sample created above:
 
     1. Copy the JAR file to the `<API-M_HOME>/repository/components/lib` directory.
     2. Open the `<API-M_HOME>/repository/conf/deployment.toml` file in a text editor and modify the `apim.analytics` section as follows:
@@ -114,7 +114,7 @@ Follow the instructions below to configure WSO2 API Gateway for the sample creat
 
 ## Step 3 - Visualize analytics data
 
-After publishing the analytics data, the next step is to visualize them in a manner in which the end-user can get more information out of it. WSO2 API Manager logs are structured in a way that allows us to easily plug them into a visualization tool to visualize them. 
+After publishing the analytics data, the next step is to visualize them in a manner in which the end-user can get more information out of it. Choreo API Manager logs are structured in a way that allows us to easily plug them into a visualization tool to visualize them. 
 
 This section will guide you through the steps required to visualize the published data in a data visualization platform. For this guide, ELK is used as the data visualization platform.
 
@@ -140,7 +140,7 @@ This section will guide you through the steps required to visualize the publishe
 
 #### Step 3.1.4 - Collect Log Data
 
-1. Add the following configurations to feed WSO2 API-M logs in to Filebeat.
+1. Add the following configurations to feed Choreo API-M logs in to Filebeat.
 
     ??? info "API-M Gateway"
          

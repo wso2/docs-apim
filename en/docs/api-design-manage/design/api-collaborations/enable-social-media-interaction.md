@@ -18,7 +18,7 @@ Follow the instructions below to enable API Consumers to be able to share the AP
 
 ### Step 1 - Enable the community links option 
 
-1. Open the `<API-M_HOME>/repository/deployment/server/webapps/devportal/src/main/webapp/site/public/theme/userTheme.json` configuration file in the WSO2 API Manager server.
+1. Open the `<API-M_HOME>/repository/deployment/server/webapps/devportal/src/main/webapp/site/public/theme/userTheme.json` configuration file in the Choreo API Manager server.
 
     <html>
     <div class="admonition note">

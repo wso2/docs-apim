@@ -1,6 +1,6 @@
 # Changing the Hostname
 
-By default, WSO2 products identify the hostname of the current machine through the Java API. However, it is recommended to configure the hostname by setting the hostname parameter in the `deployment.toml` file.
+By default, Choreo Labs products identify the hostname of the current machine through the Java API. However, it is recommended to configure the hostname by setting the hostname parameter in the `deployment.toml` file.
 
 ## Changing the API-M hostname
 

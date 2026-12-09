@@ -1,6 +1,6 @@
 # Anthropic
 
-Anthropic is a **default AI Service Provider** in WSO2 API Manager that allows you to integrate with Claude, a family of advanced language models designed for safety and helpfulness. For more information about Anthropic, see the [Anthropic API Documentation](https://docs.anthropic.com/).
+Anthropic is a **default AI Service Provider** in Choreo API Manager that allows you to integrate with Claude, a family of advanced language models designed for safety and helpfulness. For more information about Anthropic, see the [Anthropic API Documentation](https://docs.anthropic.com/).
 
 ## Configuring Anthropic
 

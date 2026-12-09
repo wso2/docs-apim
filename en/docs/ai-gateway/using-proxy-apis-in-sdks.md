@@ -1,10 +1,10 @@
-# Using SDKs to Integrate AI APIs from WSO2 API Manager
+# Using SDKs to Integrate AI APIs from Choreo API Manager
 
-When working with AI APIs created through WSO2 API Manager's AI Gateway, you can integrate them into your applications using various SDKs. This guide covers how to use both **LangChain** and **provider-specific Python SDKs** to interact with your AI APIs.
+When working with AI APIs created through Choreo API Manager's AI Gateway, you can integrate them into your applications using various SDKs. This guide covers how to use both **LangChain** and **provider-specific Python SDKs** to interact with your AI APIs.
 
 ## Overview
 
-AI APIs created through WSO2 API Manager act as intermediaries between your application and AI service providers. These APIs provide:
+AI APIs created through Choreo API Manager act as intermediaries between your application and AI service providers. These APIs provide:
 
 - **Unified Interface**: Consistent API endpoints regardless of the underlying AI provider
 - **Security**: Centralized authentication and authorization
@@ -15,14 +15,14 @@ AI APIs created through WSO2 API Manager act as intermediaries between your appl
 
 Before using SDKs with your AI APIs, ensure you have:
 
-1. **Created an AI API** in WSO2 API Manager
+1. **Created an AI API** in Choreo API Manager
 2. **Configured backend security** with appropriate API keys
 3. **Deployed and published** your AI API
 4. **Generated access tokens** for API authentication
 
 ## Using SDKs with AI APIs
 
-The following sections provide SDK examples for all supported AI providers in WSO2 API Manager. Each provider includes both LangChain and provider-specific SDK examples, organized alphabetically.
+The following sections provide SDK examples for all supported AI providers in Choreo API Manager. Each provider includes both LangChain and provider-specific SDK examples, organized alphabetically.
 
 ### Anthropic
 
@@ -52,7 +52,7 @@ Anthropic provides the Claude family of advanced language models.
         model="claude-3-5-sonnet-20241022",
         max_tokens=1000,
         messages=[
-            {"role": "user", "content": "What is WSO2 API Manager?"}
+            {"role": "user", "content": "What is Choreo API Manager?"}
         ]
     )
 
@@ -76,7 +76,7 @@ Anthropic provides the Claude family of advanced language models.
     )
 
     # Example usage
-    messages = [HumanMessage(content="What is WSO2 API Manager?")]
+    messages = [HumanMessage(content="What is Choreo API Manager?")]
     response = llm.invoke(messages)
     print(response.content)
     ```
@@ -95,7 +95,7 @@ AWS Bedrock provides access to multiple AI models from various providers through
     os.environ['AWS_ACCESS_KEY_ID'] = 'dummy-access-key'
     os.environ['AWS_SECRET_ACCESS_KEY'] = 'dummy-secret-key'
 
-    # Configure bedrock client to use WSO2 API Manager proxy
+    # Configure bedrock client to use Choreo API Manager proxy
     session = boto3.Session()
     bedrock_client = session.client(
         service_name='bedrock-runtime',
@@ -115,7 +115,7 @@ AWS Bedrock provides access to multiple AI models from various providers through
         messages=[
             {
                 "role": "user",
-                "content": [{"text": "What is WSO2 API Manager?"}]
+                "content": [{"text": "What is Choreo API Manager?"}]
             }
         ],
         system=[{"text": "You are a helpful assistant."}],
@@ -132,7 +132,7 @@ AWS Bedrock provides access to multiple AI models from various providers through
     from langchain_core.messages import HumanMessage
     import boto3
 
-    # Configure bedrock client to use WSO2 API Manager proxy
+    # Configure bedrock client to use Choreo API Manager proxy
     session = boto3.Session()
     bedrock_client = session.client(
         service_name='bedrock-runtime',
@@ -154,7 +154,7 @@ AWS Bedrock provides access to multiple AI models from various providers through
     )
 
     # Example usage
-    messages = [HumanMessage(content="What is WSO2 API Manager?")]
+    messages = [HumanMessage(content="What is Choreo API Manager?")]
     response = llm.invoke(messages)
     print(response.content)
     ```
@@ -183,7 +183,7 @@ Azure AI Foundry provides access to multiple AI models from various providers th
     response = client.complete(
       messages=[
         SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="What is WSO2 API Manager?")
+        UserMessage(content="What is Choreo API Manager?")
       ],
       model = "your-deployment",
       max_tokens=1000
@@ -198,7 +198,7 @@ Azure AI Foundry provides access to multiple AI models from various providers th
     from langchain_azure_ai.chat_models import AzureAIChatCompletionsModel
     from azure.core.credentials import AzureKeyCredential
 
-    # Configure Langchain SDK to use WSO2 API Manager proxy
+    # Configure Langchain SDK to use Choreo API Manager proxy
     llm = AzureAIChatCompletionsModel(
         endpoint="your-apim-proxy-url/models",
         credential=AzureKeyCredential("your-apim-api-key"),
@@ -207,7 +207,7 @@ Azure AI Foundry provides access to multiple AI models from various providers th
     )
 
     # Example usage
-    response = llm.invoke("What is WSO2 API Manager?")
+    response = llm.invoke("What is Choreo API Manager?")
     print(response.content)
     ```
 
@@ -235,7 +235,7 @@ Azure OpenAI provides OpenAI models through Azure's infrastructure.
     # Example usage of the responses API
     response = client.responses.create(
         model="your-deployment",
-        input="What is WSO2 API Manager?",
+        input="What is Choreo API Manager?",
     )
 
     print(response.model_dump_json(indent=2))
@@ -259,7 +259,7 @@ Azure OpenAI provides OpenAI models through Azure's infrastructure.
     )
 
     # Example usage
-    messages = [HumanMessage(content="What is WSO2 API Manager?")]
+    messages = [HumanMessage(content="What is Choreo API Manager?")]
     response = llm.invoke(messages)
     print(response.content)
     ```
@@ -288,7 +288,7 @@ Google's advanced language models through the Gemini API.
     # Example usage
     response = client.models.generate_content(
         model="gemini-2.5-flash",
-        contents="What is WSO2 API Manager?",
+        contents="What is Choreo API Manager?",
     )
     print(response.text)
     ```
@@ -313,7 +313,7 @@ Google's advanced language models through the Gemini API.
     )
 
     # Example usage
-    messages = [HumanMessage(content="What is WSO2 API Manager?")]
+    messages = [HumanMessage(content="What is Choreo API Manager?")]
     response = llm.invoke(messages)
     print(response.content)
     ```
@@ -340,7 +340,7 @@ High-performance language models through Mistral's API.
     response = client.chat.completions.create(
         model=model,
         messages=[
-            {"role": "user", "content": "What is WSO2 API Manager?"}
+            {"role": "user", "content": "What is Choreo API Manager?"}
         ]
     )
 
@@ -376,7 +376,7 @@ High-performance language models through Mistral's API.
         messages = [
             {
                 "role": "user",
-                "content": "What is WSO2 API Manager?",
+                "content": "What is Choreo API Manager?",
             },
         ]
     )
@@ -390,7 +390,7 @@ High-performance language models through Mistral's API.
     from langchain_openai import ChatOpenAI
     from langchain_core.messages import HumanMessage
 
-    # Configure LangChain OpenAI to use Mistral through WSO2 proxy
+    # Configure LangChain OpenAI to use Mistral through Choreo API Manager proxy
     llm = ChatOpenAI(
         model="mistral-small-latest",
         api_key="dummy-api-key",
@@ -402,7 +402,7 @@ High-performance language models through Mistral's API.
     )
 
     # Example usage
-    messages = [HumanMessage(content="What is WSO2 API Manager?")]
+    messages = [HumanMessage(content="What is Choreo API Manager?")]
     response = llm.invoke(messages)
     print(response.content)
     ```
@@ -429,7 +429,7 @@ OpenAI provides advanced language models including the GPT series.
     response = client.chat.completions.create(
         model="gpt-4o",
         messages=[
-            {"role": "user", "content": "What is WSO2 API Manager?"}
+            {"role": "user", "content": "What is Choreo API Manager?"}
         ]
     )
 
@@ -454,7 +454,7 @@ OpenAI provides advanced language models including the GPT series.
     )
 
     # Example usage
-    messages = [HumanMessage(content="What is WSO2 API Manager?")]
+    messages = [HumanMessage(content="What is Choreo API Manager?")]
     response = llm.invoke(messages)
     print(response.content)
     ```

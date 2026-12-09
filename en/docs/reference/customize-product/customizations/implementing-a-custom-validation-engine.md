@@ -1,6 +1,6 @@
 # Implementing a Custom Validation Engine
 
-This document provides step-by-step instructions for creating and deploying a custom Validation Engine in WSO2 API Manager, following the official implementation pattern of the Spectral Validation Engine.
+This document provides step-by-step instructions for creating and deploying a custom Validation Engine in Choreo API Manager, following the official implementation pattern of the Spectral Validation Engine.
 
 ## Step 1 - Create the Validation Engine Bundle
 
@@ -28,7 +28,7 @@ validation-engine-example
 
 ### Implement the ValidationEngine Interface
 
-Create the `SpectralValidationEngine` class based on the [official WSO2 SpectralValidationEngine implementation](https://github.com/wso2/carbon-apimgt/blob/master/components/governance/org.wso2.carbon.apimgt.governance.engine/src/main/java/org/wso2/carbon/apimgt/governance/engine/SpectralValidationEngine.java).
+Create the `SpectralValidationEngine` class based on the [official SpectralValidationEngine implementation](https://github.com/wso2/carbon-apimgt/blob/master/components/governance/org.wso2.carbon.apimgt.governance.engine/src/main/java/org/wso2/carbon/apimgt/governance/engine/SpectralValidationEngine.java).
 
 ```java
 package org.wso2.carbon.apimgt.governance.engine;
@@ -127,18 +127,18 @@ mvn clean install
 
 ## Step 2 - Deploy the Validation Engine Bundle
 
-1. Stop the WSO2 API Manager server if it's running.
+1. Stop the Choreo API Manager server if it's running.
 2. Copy the generated JAR file from the `target` directory to:
 
 ```
 <API-M_HOME>/repository/components/dropins/
 ```
 
-3. Restart the WSO2 API Manager server to load the new bundle.
+3. Restart the Choreo API Manager server to load the new bundle.
 
 ## Step 3 - Configure the Validation Engine
 
-Configure your custom Validation Engine in WSO2 API Manager according to your specific governance and validation requirements through the relevant configuration files or admin interfaces.
+Configure your custom Validation Engine in Choreo API Manager according to your specific governance and validation requirements through the relevant configuration files or admin interfaces.
 
 ## Use Cases
 - Validating OpenAPI specifications against company standards

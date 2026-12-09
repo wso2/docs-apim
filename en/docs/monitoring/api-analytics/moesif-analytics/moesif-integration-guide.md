@@ -1,23 +1,23 @@
 # Moesif Analytics Integration
 
-Moesif-powered WSO2 Analytics replaces Choreo Analytics for enhanced insights and observability.
+Moesif-powered analytics replaces Choreo Analytics for enhanced insights and observability.
 
 ## Overview
 
-This guide outlines the steps required to integrate **Moesif Analytics** with **WSO2 API Manager**. The integration enables you to collect and publish API analytics data to the **Moesif dashboard**, providing insights into API usage, traffic trends, and error tracking in near real-time.
+This guide outlines the steps required to integrate **Moesif Analytics** with **Choreo API Manager**. The integration enables you to collect and publish API analytics data to the **Moesif dashboard**, providing insights into API usage, traffic trends, and error tracking in near real-time.
 
 ### Prerequisites
 
 Before you begin, ensure you have:
 
-- WSO2 API Manager 4.7.0
-- Administrative access to WSO2 APIM configuration files
+- Choreo API Manager 4.7.0
+- Administrative access to Choreo APIM configuration files
 - A valid email address for Moesif account creation
 - Estimated setup time: 5-10 minutes
 
 ### Analytics Data Flow
 
-The Moesif integration captures both **successful** and **failed** API invocations in WSO2 API Manager and publishes them to your Moesif dashboard in near real-time. This allows for powerful analytics and monitoring capabilities.
+The Moesif integration captures both **successful** and **failed** API invocations in Choreo API Manager and publishes them to your Moesif dashboard in near real-time. This allows for powerful analytics and monitoring capabilities.
 
 <div style="text-align:center;">
   <a href="{{base_path}}/assets/img/analytics/moesif/moesif-data-flow.png">
@@ -35,13 +35,13 @@ This page covers the base setup. The rest of the Moesif documentation is organiz
 | [Privacy and Data Masking]({{base_path}}/monitoring/api-analytics/moesif-analytics/moesif-data-masking/) | Masking IP addresses, usernames and sensitive headers before they reach Moesif |
 | [Sampling and Reliability]({{base_path}}/monitoring/api-analytics/moesif-analytics/moesif-sampling-and-reliability/) | Publishing only a share of invocations, and holding events for retry when Moesif is unreachable |
 | [Analytics Event Reference]({{base_path}}/monitoring/api-analytics/moesif-analytics/moesif-event-reference/) | Every parameter carried by the `apim_event_response` and `apim_event_faulty` event types |
-| [Analytics Dashboards]({{base_path}}/monitoring/api-analytics/moesif-analytics/moesif-analytics-dashboards/) | Reading the dashboards Moesif provides for WSO2 API Manager |
+| [Analytics Dashboards]({{base_path}}/monitoring/api-analytics/moesif-analytics/moesif-analytics-dashboards/) | Reading the dashboards Moesif provides for Choreo API Manager |
 
 ## Step 1: Set Up Your Moesif Account
 
 ### 1.1 Create an Account and Log In
 
-1. Go to [Moesif's official website for WSO2 API Manager](https://www.moesif.com/wrap/basic?onboard=true)
+1. Go to [Moesif's official website for Choreo API Manager](https://www.moesif.com/wrap/basic?onboard=true)
 2. Sign up for a new account or log in to your existing account
 3. Follow the onboarding wizard to get the Moesif Key
 4. Copy the **Moesif API Key** from the **API Keys** section (you will need this in Step 2)
@@ -50,9 +50,9 @@ This page covers the base setup. The rest of the Moesif documentation is organiz
     For more detailed instructions and advanced configuration options, refer to the official
     [Moesif Documentation](https://www.moesif.com/docs).
 
-## Step 2: Configure WSO2 API Manager
+## Step 2: Configure Choreo API Manager
 
-To enable Moesif analytics in WSO2 APIM, you need to update the `deployment.toml` configuration file.
+To enable Moesif analytics in Choreo APIM, you need to update the `deployment.toml` configuration file.
 
 ### 2.1 Configure the deployment.toml File
 
@@ -110,9 +110,9 @@ of them requires a restart. There is no per-API or per-resource override. The on
 **sampling rates** themselves, which are defined in Moesif rather than here: those take effect within
 `sampling_refresh_interval_ms` and need no restart.
 
-### 2.2 Restart WSO2 API Manager
+### 2.2 Restart Choreo API Manager
 
-After saving the configuration changes, restart WSO2 API Manager for the changes to take effect:
+After saving the configuration changes, restart Choreo API Manager for the changes to take effect:
 
 ```bash
 cd <APIM-HOME>/bin
@@ -127,10 +127,10 @@ cd <APIM-HOME>/bin
 If you don't see data in your Moesif dashboard after configuration:
 
 1. **Verify the API Key**: Ensure the `moesifKey` in `deployment.toml` matches the key from your Moesif account
-2. **Check WSO2 Logs**: Review `<APIM-HOME>/repository/logs/wso2carbon.log` for analytics-related errors
-3. **Confirm Restart**: Ensure you restarted WSO2 APIM after making configuration changes
+2. **Check Server Logs**: Review `<APIM-HOME>/repository/logs/wso2carbon.log` for analytics-related errors
+3. **Confirm Restart**: Ensure you restarted Choreo APIM after making configuration changes
 4. **Test API Invocation**: Make a test API call and wait 2-3 minutes for data to appear in Moesif
-5. **Network Connectivity**: Verify that your WSO2 APIM server can reach `https://api.moesif.net`
+5. **Network Connectivity**: Verify that your Choreo APIM server can reach `https://api.moesif.net`
 
 ### Fewer Events in Moesif Than API Calls
 
@@ -183,8 +183,8 @@ These figures apply to the default configuration. Two options change the picture
 ## Additional Resources
 
 - [Moesif Documentation](https://www.moesif.com/docs)
-- [WSO2 API Manager Documentation](https://apim.docs.wso2.com/)
+- [Choreo API Manager Documentation](https://apim.docs.wso2.com/)
 - [Moesif Support](https://www.moesif.com/)
-- [WSO2 Support](https://wso2.com/support/)
+- [Choreo Labs Support](https://wso2.com/support/)
 
-For questions or issues specific to WSO2 API Manager configuration, please refer to the WSO2 support channels.
+For questions or issues specific to Choreo API Manager configuration, please refer to the Choreo Labs support channels.

@@ -2,13 +2,13 @@
 
 ## Overview
 
-The new configuration model, which is based on the TOML format, was introduced in WSO2 API Manager 3.0.0 and is available from there onwards. In older versions of WSO2 API Manager, you had to modify different configuration files based on the components corresponding to the specific feature they were configuring.
+The new configuration model, which is based on the TOML format, was introduced in Choreo API Manager 3.0.0 and is available from there onwards. In older versions of Choreo API Manager, you had to modify different configuration files based on the components corresponding to the specific feature they were configuring.
 
-However, with the new WSO2 configuration model, all configuration files have been merged to make the configuration process easier. Therefore, the `<API-M_HOME>/repository/conf/deployment.toml` file is the single source used to configure and tune the various features in WSO2 API Manager.
+However, with the new Choreo configuration model, all configuration files have been merged to make the configuration process easier. Therefore, the `<API-M_HOME>/repository/conf/deployment.toml` file is the single source used to configure and tune the various features in Choreo API Manager.
 
 For more information on the configuration parameters that can be used in the `deployment.toml` file, see the [Configuration Catalog]({{base_path}}/reference/config-catalog).
 
-The following section explains the mapping between WSO2 API Manager's old configuration files and the new `deployment.toml` file.
+The following section explains the mapping between Choreo API Manager's old configuration files and the new `deployment.toml` file.
 
 ## Identifying configuration parameters
 
@@ -168,7 +168,7 @@ CONNECTION_TIMEOUT = 120000
 
 ## How it works
 
-During server startup, the WSO2 API Manager will assign the values inside the `default.json` file to its respective parameters inside the multiple configuration files (`api-manager.xml`, `carbon.xml`, `user-mgt.xml`, `registry.xml`, `pass-through.properties`, `axis2.xml` etc.)
+During server startup, the Choreo API Manager will assign the values inside the `default.json` file to its respective parameters inside the multiple configuration files (`api-manager.xml`, `carbon.xml`, `user-mgt.xml`, `registry.xml`, `pass-through.properties`, `axis2.xml` etc.)
 
 If you have defined any values in the `deployment.toml` file for any of the parameters that are defined in the `.j2` template files, then the server will assign the value that is defined in the `deployment.toml` file instead of the default value, which is in the `default.json` file.
 

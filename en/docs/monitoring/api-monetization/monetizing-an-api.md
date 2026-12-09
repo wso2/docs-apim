@@ -2,13 +2,13 @@
 
 API Monetization allows organizations to expand their business and generate higher revenue by exposing their services and data via APIs. API Publishers can publish their APIs with competitive business plans to the Developer Portal. Thereafter, API subscribers (e.g., Application Developers) can discover, subscribe, and invoke these monetized APIs, and pay for their API usage based on dynamic or fixed business plans.
 
-WSO2 API Manager (WSO2 API-M) allows API Publishers to manage, govern, and monetize their APIs based on their business monetization goals. API Publishers can use the monetization capability in WSO2 API Manager to define various business plans for the same service; therefore, API subscribers have the freedom of selecting a preferred business plan as their subscription.
+Choreo API Manager (Choreo API-M) allows API Publishers to manage, govern, and monetize their APIs based on their business monetization goals. API Publishers can use the monetization capability in Choreo API Manager to define various business plans for the same service; therefore, API subscribers have the freedom of selecting a preferred business plan as their subscription.
 
-WSO2 API Manager provides an extendable interface that allows API Management solution developers to provide custom implementations with any third-party billing engine for the purpose of monetizing APIs based on paid business plans.
+Choreo API Manager provides an extendable interface that allows API Management solution developers to provide custom implementations with any third-party billing engine for the purpose of monetizing APIs based on paid business plans.
 
-WSO2 API Manager uses <a href="https://stripe.com">Stripe</a> as its sample implementation billing engine via the [wso2-am-stripe-plugin](https://github.com/wso2-extensions/wso2-am-stripe-plugin). When a subscriber selects a monetized tier, APIM redirects them to a Stripe-hosted Checkout page to collect payment details. Once payment is confirmed, the APIM subscription is activated automatically. Subscribers can subsequently manage their payment method, view invoices, and cancel their subscription via a Stripe-hosted Customer Portal. However, you can use any custom implementation with WSO2 API Manager's API Monetization capabilities based on your requirement.
+Choreo API Manager uses <a href="https://stripe.com">Stripe</a> as its sample implementation billing engine via the [wso2-am-stripe-plugin](https://github.com/wso2-extensions/wso2-am-stripe-plugin). When a subscriber selects a monetized tier, APIM redirects them to a Stripe-hosted Checkout page to collect payment details. Once payment is confirmed, the APIM subscription is activated automatically. Subscribers can subsequently manage their payment method, view invoices, and cancel their subscription via a Stripe-hosted Customer Portal. However, you can use any custom implementation with Choreo API Manager's API Monetization capabilities based on your requirement.
 
-The following diagram provides an overview of the monetization architecture between WSO2 API Manager and Stripe.
+The following diagram provides an overview of the monetization architecture between Choreo API Manager and Stripe.
 
 [![Monetization architecture diagram]({{base_path}}/assets/img/learn/monetization-architecture.png)]({{base_path}}/assets/img/learn/monetization-architecture.png)
 
@@ -47,7 +47,7 @@ For more information go to, [Using Connect with Standard Accounts](https://strip
 
 2. Create an account for the API Publisher.
 
-    Each Publisher Stripe account corresponds to a specific Publisher in WSO2 API Manager. Every Publisher should create a separate Stripe account if they wish to monetize their APIs.
+    Each Publisher Stripe account corresponds to a specific Publisher in Choreo API Manager. Every Publisher should create a separate Stripe account if they wish to monetize their APIs.
 
     1. [Create an account in Stripe](https://dashboard.stripe.com/register).
 
@@ -112,12 +112,12 @@ For more information go to, [Using Connect with Standard Accounts](https://strip
 
     7. After saving, copy the **Webhook Signing secret**. You will need this when configuring the Tenant Admin settings in APIM.
 
-#### (B) - Configure WSO2 API Manager
+#### (B) - Configure Choreo API Manager
 
 !!! note
-    In a distributed WSO2 API Manager deployment, you need to do the following configurations in the Publisher and the Developer Portal nodes.
+    In a distributed Choreo API Manager deployment, you need to do the following configurations in the Publisher and the Developer Portal nodes.
 
-1. Connect WSO2 API Manager to the billing engine.
+1. Connect Choreo API Manager to the billing engine.
 
     1. Download the following JARs and place them in the `<API-M_HOME>/repository/components/lib` directory.
 
@@ -134,7 +134,7 @@ For more information go to, [Using Connect with Standard Accounts](https://strip
 
         Once deployed, the service is accessible at `https://<host>:9443/api/am/stripe/` and handles webhook events, Checkout URL retrieval, session completion, and Customer Portal redirects.
 
-    4. Define the monetization implementation in WSO2 API Manager.
+    4. Define the monetization implementation in Choreo API Manager.
 
         If you are using the [wso2-am-stripe-plugin](https://github.com/wso2-extensions/wso2-am-stripe-plugin), add the fully qualified class name of the monetization implementation in the `<API-M_HOME>/repository/conf/deployment.toml` file as follows.
 
@@ -166,7 +166,7 @@ For more information go to, [Using Connect with Standard Accounts](https://strip
             - For MySQL version 8.0.x, the compatible MySQL Connector version is **8.0.x**.
             - For MySQL version 8.4.x, the compatible MySQL Connector version is **8.4.x**.
 
-    2. Configure the WSO2 API Manager related datasource.
+    2. Configure the Choreo API Manager related datasource.
 
         Add the following configuration in the `<API-M_HOME>/repository/conf/deployment.toml` file under the `database.apim_db` section. Make sure to add the parameters based on your setup.
 
@@ -470,7 +470,7 @@ For more information go to, [Using Connect with Standard Accounts](https://strip
             );
             ```
 
-3. If you are using the [wso2-am-stripe-plugin](https://github.com/wso2-extensions/wso2-am-stripe-plugin), configure the additional monetization properties in WSO2 API Manager.
+3. If you are using the [wso2-am-stripe-plugin](https://github.com/wso2-extensions/wso2-am-stripe-plugin), configure the additional monetization properties in Choreo API Manager.
 
     Add the following configuration in the `<API-M_HOME>/repository/conf/deployment.toml` file.
 
@@ -484,7 +484,7 @@ For more information go to, [Using Connect with Standard Accounts](https://strip
 
     After saving these configurations, these additional properties appear in the **Monetization** page under the **Monetization properties** section in the API Publisher Portal.
 
-4. Optionally, configure WSO2 API Manager to work with Choreo Analytics.
+4. Optionally, configure Choreo API Manager to work with Choreo Analytics.
 
     These configurations are required only if you intend to create dynamic plans (usage-based plans) where consumers are charged based on the usage of the API. In such situations, you need analytics to record and retrieve the usage of the monetized APIs.
 
@@ -533,9 +533,9 @@ For more information go to, [Using Connect with Standard Accounts](https://strip
             choreo_insight_app_consumer_secret = "xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
             ```
 
-5. Configure the Tenant Admin on WSO2 API Manager.
+5. Configure the Tenant Admin on Choreo API Manager.
 
-    1. Start the WSO2 API Manager server.
+    1. Start the Choreo API Manager server.
 
     2. Follow the steps provided in [Advanced Configurations]({{base_path}}/administer/advanced-configurations) section.
 
@@ -561,7 +561,7 @@ For more information go to, [Using Connect with Standard Accounts](https://strip
 
     1. Navigate to the **Browse** page.
 
-        1. Sign in to the WSO2 API-M Management Console.
+        1. Sign in to the Management Console.
 
             `https://<hostname>:9443/carbon`
 
@@ -597,7 +597,7 @@ For more information go to, [Using Connect with Standard Accounts](https://strip
 
     This is a one-time setup for the APIM instance. The stripe-service registers its OAuth2 application (`apim_stripe_service`) automatically when you call the `/configure` endpoint. After registration, a few settings must be applied manually in the Management Console.
 
-    1. Start WSO2 API Manager, then trigger the registration by calling:
+    1. Start Choreo API Manager, then trigger the registration by calling:
 
         ```bash
         curl -k https://localhost:9443/api/am/stripe/configure
@@ -623,7 +623,7 @@ For more information go to, [Using Connect with Standard Accounts](https://strip
 
 ### Step 1 - Create a subscription policy
 
-1. Navigate to the WSO2 API Manager admin dashboard.
+1. Navigate to the Admin Portal.
 
     `https://<API-M_host>:<port>/admin`
 
@@ -723,7 +723,7 @@ When a subscription is cancelled from the Customer Portal, Stripe fires a `custo
 
 ### Step 5 - Send usage data to the billing engine
 
-You can use the admin REST API, which is available in WSO2 API Manager, to publish the summarized data to Stripe. After this API call takes place, it pushes the usage data to Stripe. After Stripe gets the usage data, it checks for the subscriptions that have completed their billing cycle and charges the customer based on their API usage.
+You can use the admin REST API, which is available in Choreo API Manager, to publish the summarized data to Stripe. After this API call takes place, it pushes the usage data to Stripe. After Stripe gets the usage data, it checks for the subscriptions that have completed their billing cycle and charges the customer based on their API usage.
 
 !!! note
     This step is only required for APIs on **dynamic (metered) business plans**. Subscribers on fixed-rate plans are charged a flat amount by Stripe automatically at each billing cycle — no usage publishing is needed.
@@ -739,7 +739,7 @@ You can use the admin REST API, which is available in WSO2 API Manager, to publi
       https://localhost:9443/client-registration/v0.17/register
     ```
 
-    - `<base64encoded-admin-account-credentials>` — base64 encoded admin user account credentials (in `<username>:<password>` format). WSO2 does not recommend the use of online base64 encoders for this purpose.
+    - `<base64encoded-admin-account-credentials>` — base64 encoded admin user account credentials (in `<username>:<password>` format). Choreo Labs does not recommend the use of online base64 encoders for this purpose.
     - `payload.json` should take the following format:
         ```json
         {
@@ -759,7 +759,7 @@ You can use the admin REST API, which is available in WSO2 API Manager, to publi
       -d 'grant_type=password&username=admin&password=admin&scope=apim:monetization_usage_publish'
     ```
 
-    - `<base64encoded-registration-credentials>` — base64 encoded client credentials received as the response in the client registration step (in `<client-id>:<client-secret>` format). WSO2 does not recommend the use of online base64 encoders for this purpose.
+    - `<base64encoded-registration-credentials>` — base64 encoded client credentials received as the response in the client registration step (in `<client-id>:<client-secret>` format). Choreo Labs does not recommend the use of online base64 encoders for this purpose.
 
 3. Publish usage data to the Stripe billing engine.
 
@@ -932,7 +932,7 @@ https://<host>:9443/api/am/stripe/portal-url?subscriptionId=<apim-subscription-u
 | Parameter | Description |
 |---|---|
 | `subscriptionId` | The UUID of the active APIM subscription |
-| `tenantDomain` | The WSO2 tenant domain (e.g. `carbon.super`) |
+| `tenantDomain` | The tenant domain (e.g. `carbon.super`) |
 
 The subscriber must be authenticated. If no valid session exists, the request is redirected to the APIM login page and back automatically.
 
@@ -966,13 +966,13 @@ Each incoming event is verified using the webhook signing secret (`whsec_...`) c
 
 ## Monetization Support via Elasticsearch
 
-The Monetization Support via Elasticsearch feature allows you to enable Stripe monetization with Elasticsearch and utilize ELK-based analytics in WSO2 API Manager. This feature can be enabled by following the configuration changes described below.
+The Monetization Support via Elasticsearch feature allows you to enable Stripe monetization with Elasticsearch and utilize ELK-based analytics in Choreo API Manager. This feature can be enabled by following the configuration changes described below.
 
 Note that the following is a sample configuration that uses ELK 8.0.0 and Elasticsearch. You can follow the sample and build your own monetization implementation with your preferred analytics platform and billing engine.
 
 ### Configuration Changes
 
-To enable ELK-based analytics in WSO2 API Manager and configure the Elasticsearch host, port, and authentication details, add the following configuration changes to the `deployment.toml` file:
+To enable ELK-based analytics in Choreo API Manager and configure the Elasticsearch host, port, and authentication details, add the following configuration changes to the `deployment.toml` file:
 
 ```toml
 [apim.analytics]

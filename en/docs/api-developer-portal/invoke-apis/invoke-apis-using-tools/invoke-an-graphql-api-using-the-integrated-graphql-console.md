@@ -1,6 +1,6 @@
 # Test a GraphQL API Using the Integrated GraphQL Console
 
-WSO2 API Manager (WSO2 API-M) has an Integrated GraphiQL UI for the GraphQL APIs.
+Choreo API Manager (Choreo API-M) has an Integrated GraphiQL UI for the GraphQL APIs.
 
 [GraphQL](https://github.com/graphql/graphiql) is the graphical, interactive, web-based GraphQL integrated development environment (IDE) for GraphQL query and it has a reference implementation from the GraphQL Foundation. 
 
@@ -10,14 +10,14 @@ GraphiQL UI supports full GraphQL Language Specification (Queries, Mutations, Su
 !!! note "Try out using Postman"
     If required, instead of using the Integrated GraphQL Console you can try out your GraphQL API by downloading your GraphQL Schema as a Postman collection and trying it out on Postman. For more information, see [Try out using Postman]({{base_path}}/consume/invoke-apis/invoke-apis-using-tools/try-out-using-postman). -->
 
-Follow the instructions below to use the GraphQL Console, which is in the WSO2 API Manager Developer Portal, to invoke a GraphQL API:
+Follow the instructions below to use the GraphQL Console, which is in the Choreo API Manager Developer Portal, to invoke a GraphQL API:
 
 !!! Note
     You can only try out HTTPS based APIs via the GraphQL Console because the API Store runs on HTTPS.
 
 The examples here use the `StarWarsAPI` GraphQL API, which was created in [Create a GraphQL API]({{base_path}}/manage-apis/design/create-api/create-a-graphql-api/).
 
-1. Sign in to the WSO2 Developer Portal and click on an API (e.g., `StarWarsAPI`).
+1. Sign in to the Developer Portal and click on an API (e.g., `StarWarsAPI`).
 
      `https://<hostname>:9443/devportal`
 
@@ -123,7 +123,7 @@ Follow the instructios below to invoke a **GraphQL Subscription operation** usin
 
      [![Response of GraphQL Subscription]({{base_path}}/assets/img/consume/invoke-apis/graphql-console/graphql-sub-init-response.png)]({{base_path}}/assets/img/consume/invoke-apis/graphql-console/graphql-sub-init-response.png)
 
-     Now a successful WebSocket connection is established between the client and backend via WSO2 API Gateway.
+     Now a successful WebSocket connection is established between the client and backend via API Gateway.
 
     !!! info "Troubleshooting"
         If you **cannot invoke the API's WSS endpoint during handshake** (this causes the **SSLPeerUnverified exception**), it could be because the security certificate issued by the server is not trusted by your browser. 

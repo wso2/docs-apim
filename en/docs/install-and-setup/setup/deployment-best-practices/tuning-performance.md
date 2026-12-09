@@ -1,22 +1,22 @@
 # Tuning Performance
 
-This section describes some recommended performance tuning configurations to optimize WSO2 API Manager. It assumes that you have set up the API Manager on Unix/Linux, which is recommended for a production deployment.
+This section describes some recommended performance tuning configurations to optimize Choreo API Manager. It assumes that you have set up the API Manager on Unix/Linux, which is recommended for a production deployment.
 
 !!! warning
-    Performance tuning requires you to modify important system files, which affect all programs running on the server. WSO2 recommends that you familiarize yourself with these files using Unix/Linux documentation before editing them.
+    Performance tuning requires you to modify important system files, which affect all programs running on the server. Choreo Labs recommends that you familiarize yourself with these files using Unix/Linux documentation before editing them.
 
 !!! info
-    The values that WSO2 discusses here are general recommendations. They might not be the optimal values for the specific hardware configurations in your environment. WSO2 recommends that you carry out load tests on your environment to tune the API Manager accordingly.
+    The values that Choreo Labs discusses here are general recommendations. They might not be the optimal values for the specific hardware configurations in your environment. Choreo Labs recommends that you carry out load tests on your environment to tune the API Manager accordingly.
 
 !!! note
-    Over time, databases accumulate large volumes of data including invalid access tokens, revoked access tokens, registry transaction-related logs, authorization codes, and user sessions. Therefore, cleaning up outdated and unnecessary data helps maintain optimal database performance by reducing storage overhead, improving query execution times, and ensuring that the system can handle higher loads effectively. WSO2 API Manager provides mechanisms to [manage data growth and improve performance](#configuring-wso2-api-m-to-perform-regular-cleaning).
+    Over time, databases accumulate large volumes of data including invalid access tokens, revoked access tokens, registry transaction-related logs, authorization codes, and user sessions. Therefore, cleaning up outdated and unnecessary data helps maintain optimal database performance by reducing storage overhead, improving query execution times, and ensuring that the system can handle higher loads effectively. Choreo API Manager provides mechanisms to [manage data growth and improve performance](#configuring-choreo-api-m-to-perform-regular-cleaning).
 
 ## OS-level settings
 
 When it comes to performance, the OS that the server runs plays an important role.
 
 !!! info
-    If you are running MacOS Sierra and experiencing long startup times for WSO2 products, try mapping your Mac hostname to 127.0.0.1 and ::1 in the `/etc/hosts` file as described. For example, if your Macbook hostname is "john-mbpro. local", then add the mapping to the canonical 127.0.0.1 address in the `/etc/hosts` file, as shown in the example below.
+    If you are running MacOS Sierra and experiencing long startup times for Choreo Labs products, try mapping your Mac hostname to 127.0.0.1 and ::1 in the `/etc/hosts` file as described. For example, if your Macbook hostname is "john-mbpro. local", then add the mapping to the canonical 127.0.0.1 address in the `/etc/hosts` file, as shown in the example below.
 
     ``` java
     127.0.0.1 localhost john-mbpro.local
@@ -75,9 +75,9 @@ To avoid this issue, you can define a maximum level of entity substitutions that
 
 In a clustered environment, the entity expansion limit has no dependency on the number of worker nodes.
 
-## WSO2 Carbon platform-level settings
+## Choreo Carbon platform-level settings
 
-In multi-tenant mode, the WSO2 Carbon runtime limits the thread execution time. That is, if a thread is stuck or taking a long time to process, Carbon detects such threads, interrupts, and stops them. Note that Carbon prints the current stack trace before interrupting the thread. This mechanism is implemented as an Apache Tomcat valve. Therefore, it should be configured in the `<PRODUCT_HOME>/repository/conf/tomcat/catalina-server.xml` file as shown below.
+In multi-tenant mode, the Choreo Carbon runtime limits the thread execution time. That is, if a thread is stuck or taking a long time to process, Carbon detects such threads, interrupts, and stops them. Note that Carbon prints the current stack trace before interrupting the thread. This mechanism is implemented as an Apache Tomcat valve. Therefore, it should be configured in the `<PRODUCT_HOME>/repository/conf/tomcat/catalina-server.xml` file as shown below.
 
 ``` xml
 <Valve className="org.wso2.carbon.tomcat.ext.valves.CarbonStuckThreadDetectionValve" threshold="600"/>
@@ -106,7 +106,7 @@ The following diagram shows the communication/network paths that occur when an A
             ```
 
     !!! info
-        The default value for `http.socket.timeout` differs between WSO2 products. In WSO2 API-M, the default value for `http.socket.timeout` is 180000ms.
+        The default value for `http.socket.timeout` differs between Choreo Labs products. In Choreo API-M, the default value for `http.socket.timeout` is 180000ms.
 
 
 ### General API-M-level recommendations
@@ -374,7 +374,7 @@ default_max_per_route = 50
 <p>Set the following in the <code>               &lt;API-M_HOME&gt;/repository/conf/deployment.toml              </code> file.</p>
 <div class="admonition info">
     <p class="admonition-title">Info</p>
-    <p>If you use WSO2 Identity Server (WSO2 IS) as the Key Manager, then the root location of the above path and the subsequent path needs to change from <code>               &lt;API-M_HOME&gt;              </code> to <code>               &lt;IS_HOME&gt;</code>.</p>
+    <p>If you use Choreo Identity Server (Choreo IS) as the Key Manager, then the root location of the above path and the subsequent path needs to change from <code>               &lt;API-M_HOME&gt;              </code> to <code>               &lt;IS_HOME&gt;</code>.</p>
 </div>
 
 
