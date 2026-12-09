@@ -1,12 +1,12 @@
-# Importing APIs from AWS API Gateway to WSO2 API Manager  
+# Importing APIs from AWS API Gateway to Choreo API Manager  
 
-You can publish an API that exists in the AWS API Gateway, on the WSO2 API Manager (WSO2 API-M) Developer Portal. These APIs will not be deployed into the WSO2 API Gateway and will not be managed by the WSO2 API Gateway.
+You can publish an API that exists in the AWS API Gateway, on the Choreo API Manager (Choreo API-M) Developer Portal. These APIs will not be deployed into the API Gateway and will not be managed by the API Gateway.
 
 ## Before you begin 
 
 1. **Download and configure the apictl**.
    
-     The apictl is a command-line tool providing the capability to move APIs, API Products, and Applications across environments and to perform CI/CD operations. You need to download and configure the apictl because two **WSO2 API Controller (apictl)** commands are needed for this task. For more information, see [Getting started with the API Controller (apictl)]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller).
+     The apictl is a command-line tool providing the capability to move APIs, API Products, and Applications across environments and to perform CI/CD operations. You need to download and configure the apictl because two `apictl` commands are needed for this task. For more information, see [Getting started with the API Controller (apictl)]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller).
 
 2. **Download and install the AWS CLI**.
 
@@ -20,9 +20,9 @@ You can publish an API that exists in the AWS API Gateway, on the WSO2 API Manag
    
      By default, the AWS CLI returns all objects in the output, but if you have disabled pagination you will have to enable pagination for the `aws init` command to successfully work. For more information, go to the [AWS Command Line Interface official user guide](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html).
 
-5. **Start the WSO2 API-M server**.
+5. **Start the Choreo API-M server**.
    
-     The WSO2 API-M server needs to be up and running to import the API project to WSO2 API-M successfully. For more information, see [installing WSO2 API-M]({{base_path}}/install-and-setup/install-and-setup-overview/#installing).
+     The Choreo API-M server needs to be up and running to import the API project to Choreo API-M successfully. For more information, see [installing Choreo API-M]({{base_path}}/install-and-setup/install-and-setup-overview/#installing).
 
 6. **An active internet connection**.
     
@@ -30,7 +30,7 @@ You can publish an API that exists in the AWS API Gateway, on the WSO2 API Manag
 
 ## Step 1 - Import an API from AWS API gateway
 
-Import an API from the AWS API Gateway to WSO2 API Manager by executing the following command.
+Import an API from the AWS API Gateway to Choreo API Manager by executing the following command.
 
 Usage of the `aws init` command is quite simple. Two mandatory flags are associated with the `aws init` command, `name` and `stage`. `name` will be the name of the API that is in the AWS API gateway that the user wants to import and publish in the developer portal and `stage` will be the specific stage of that API.
 
@@ -60,14 +60,14 @@ Usage of the `aws init` command is quite simple. Two mandatory flags are associa
     
     === "Response Format"
         ``` bash
-        Initializing a new WSO2 API Manager project in /<path-to-api-manager-project>
+        Initializing a new Choreo API Manager project in /<path-to-api-manager-project>
         Project initialized
         Open README file to learn more
         ```
     
     === "Example Response"
         ``` bash
-        Initializing a new WSO2 API Manager project in /home/user/Documents/product-apim-tooling/import-export-cli/products
+        Initializing a new Choreo API Manager project in /home/user/Documents/product-apim-tooling/import-export-cli/products
         Project initialized
         Open README file to learn more
         ```
@@ -75,9 +75,9 @@ Usage of the `aws init` command is quite simple. Two mandatory flags are associa
 
 The `aws init` command will be using the AWS CLI in the background to get a list of all the APIs from the AWS API gateway. It will then look for the ID of the API name provided by the user when the `aws init` command was executed, to download the OAS of that API. After making the necessary adjustments to the APIs version, tags, endpoints etc, an API project will be initialized and the downloaded OAS will be deleted.
 
-## Step 2 - Import the initialized API project to the WSO2 API-M
+## Step 2 - Import the initialized API project to the Choreo API-M
 
-Upon successful initialization of the project, execute the following command to import that API project to the WSO2 API-M Publisher portal as an API. 
+Upon successful initialization of the project, execute the following command to import that API project to the Choreo API-M Publisher portal as an API. 
 
 -   **Command**
 

@@ -1,6 +1,6 @@
 # Mistral AI
 
-Mistral AI is a **default AI Service Provider** in WSO2 API Manager that provides high-performance language models through their API. For more information about Mistral AI, see the [Mistral AI Documentation](https://docs.mistral.ai/).
+Mistral AI is a **default AI Service Provider** in Choreo API Manager that provides high-performance language models through their API. For more information about Mistral AI, see the [Mistral AI Documentation](https://docs.mistral.ai/).
 
 ## Configuring Mistral
 

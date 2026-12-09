@@ -4,9 +4,9 @@
 
 Java Cryptographic Service Providers (Crypto Providers) are software modules that offer cryptographic algorithms and services for Java applications. They enable developers to implement various security functionalities such as encryption, decryption, digital signatures, and key management.
 
-## What is the Crypto Provider used in WSO2 API Manager by default?
+## What is the Crypto Provider used in Choreo API Manager by default?
 
-WSO2 API Manager uses [Bouncy Castle](https://www.bouncycastle.org/) as the default crypto provider for its cryptography related functionalities such as encryption and decryption.
+Choreo API Manager uses [Bouncy Castle](https://www.bouncycastle.org/) as the default crypto provider for its cryptography related functionalities such as encryption and decryption.
 
 ## How to configure the Crypto Provider in APIM?
 

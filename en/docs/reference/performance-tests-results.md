@@ -1,6 +1,6 @@
 # Performance Test Results
 
-The performance of WSO2 API Manager was measured using the following APIs, which invoke a simple “Netty HTTP Echo Service.” As the name suggests, the Netty service echoes back any request posted to the service.
+The performance of Choreo API Manager was measured using the following APIs, which invoke a simple “Netty HTTP Echo Service.” As the name suggests, the Netty service echoes back any request posted to the service.
 
 - Echo API: This is a secured API, which directly invokes the back-end service.
 - Mediation API: This is also a secured API, which has a “sequence” as a mediation extension to modify the message.
@@ -63,7 +63,7 @@ Two key performance metrics were used to measure the performance of each test.
     <td>8</td>
   </tr>
   <tr>
-    <td>WSO2 API Manager</td>
+    <td>Choreo API Manager</td>
     <td>c5.large</td>
     <td>2</td>
     <td>4</td>
@@ -86,7 +86,7 @@ All scripts used to run the performance tests and analyze results are in the fol
 
 ## Results
 
-Considering the fact that an average WSO2 API Manager user uses ~1KiB messages, the performance test highlights for that scenario are represented in the charts below. The complete results can be found [here](https://github.com/wso2/performance-apim/blob/performance-test-644-2026-04-07_07-39-24/performance/benchmarks/summary.md).
+Considering the fact that an average Choreo API Manager user uses ~1KiB messages, the performance test highlights for that scenario are represented in the charts below. The complete results can be found [here](https://github.com/wso2/performance-apim/blob/performance-test-644-2026-04-07_07-39-24/performance/benchmarks/summary.md).
 
 The following graph depicts the throughput changes based on the number of concurrent users.
 
@@ -137,7 +137,7 @@ The GC Throughput was calculated for each test to check whether GC operations ar
 
 The following chart depicts the GC Throughput (%) based on the number of concurrent users for the PassThrough scenario (Echo API) for different payload sizes.
 
-[![Lineplot WSO2 Api Manager GC throughput 2G 50B 0ms]({{base_path}}/assets/img/setup-and-install/performance-test-results/gc_0ms.png)]({{base_path}}/assets/img/setup-and-install/performance-test-results/gc_0ms.png)
+[![Lineplot Choreo Api Manager GC throughput 2G 50B 0ms]({{base_path}}/assets/img/setup-and-install/performance-test-results/gc_0ms.png)]({{base_path}}/assets/img/setup-and-install/performance-test-results/gc_0ms.png)
 
 ## Comparison of results
 

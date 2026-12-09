@@ -2,7 +2,7 @@
 
 You have to **subscribe** to a published API before using it in your applications. The subscription process fulfills the authentication process and provides you with access tokens that you can use to invoke an API. 
 
-The examples here use the `PizzaShackAPI` REST API, which is [created]({{base_path}}/manage-apis/design/create-api/create-rest-api/create-a-rest-api) and [published]({{base_path}}/manage-apis/deploy-and-publish/publish-on-dev-portal/publish-an-api) to Developer Portal in WSO2 API Manager.
+The examples here use the `PizzaShackAPI` REST API, which is [created]({{base_path}}/manage-apis/design/create-api/create-rest-api/create-a-rest-api) and [published]({{base_path}}/manage-apis/deploy-and-publish/publish-on-dev-portal/publish-an-api) to Developer Portal in Choreo API Manager.
 
 The following are the two methods available in the Developer Portal to subscribe an API to an application. 
 
@@ -16,7 +16,7 @@ The following are the two methods available in the Developer Portal to subscribe
 
 ## Subscribe to an API using Key Generation Wizard
 
-1.  Sign in to the WSO2 API Developer Portal (`https://<hostname>:<port>/devportal`) and click on the API (e.g., `PizzaShackAPI`) to go to the API overview.
+1.  Sign in to the API Developer Portal (`https://<hostname>:<port>/devportal`) and click on the API (e.g., `PizzaShackAPI`) to go to the API overview.
 
      ![[API overview]({{base_path}}/assets/img/get_started/architecture/developer-portal-overview.png)]({{base_path}}/assets/img/get_started/architecture/developer-portal-overview.png)
  
@@ -75,7 +75,7 @@ If you already have an existing application, follow the instructions below to su
 
 ## Update the subscription tier
 
-1.  Sign in to the WSO2 API Developer Portal (`https://<hostname>:<port>/devportal`). Click on **Applications** and select the relevant application. 
+1.  Sign in to the API Developer Portal (`https://<hostname>:<port>/devportal`). Click on **Applications** and select the relevant application. 
 
     [![applications overview_tab]({{base_path}}/assets/img/learn/application-overview.png)]({{base_path}}/assets/img/learn/application-overview.png)
 
@@ -97,7 +97,7 @@ Follow the steps mentioned in [Adding an API Subscription Update Workflow]({{bas
 
 Follow the instructions below to delete the API subscription:
 
-1.  Sign in to the WSO2 API Developer Portal (`https://<hostname>:<port>/devportal`) and click on the API (e.g., `PizzaShackAPI`) for which you need to delete the application subscription.
+1.  Sign in to the API Developer Portal (`https://<hostname>:<port>/devportal`) and click on the API (e.g., `PizzaShackAPI`) for which you need to delete the application subscription.
     
     [![API Overview]({{base_path}}/assets/img/get_started/architecture/developer-portal-overview.png)]({{base_path}}/assets/img/get_started/architecture/developer-portal-overview.png)
     

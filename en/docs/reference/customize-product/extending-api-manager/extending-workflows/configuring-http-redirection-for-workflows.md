@@ -2,7 +2,7 @@
 
 This section guides you on how to redirect to a third party entity (using the redirect URL) as part of a custom workflow extension. For example, consider the scenario where an API Publisher publishes an API and monetizes that API. When a Subscriber subscribes to this API, if there are no payment details of the subscriber, then that subscriber needs to be forwarded to a third party entity that collects the payment details etc. In API Manager this is done by customizing the subscription workflow and configuring the redirect URL. Let's look at this in detail below.  
 
-Each workflow executor in the WSO2 API Manager is inherited from the **`org.wso2.carbon.apimgt.impl.workflow.WorkflowExecutor`** abstract class, which has the following abstract methods:
+Each workflow executor in the Choreo API Manager is inherited from the **`org.wso2.carbon.apimgt.impl.workflow.WorkflowExecutor`** abstract class, which has the following abstract methods:
 
 -   **`execute`** : contains the implementation of the workflow execution
 -   **`complete`** : contains the implementation of the workflow completion
@@ -48,7 +48,7 @@ To customize the default workflow extension, you override the **`execute()`** an
 
        }
     ```
-5.  As shown in the code sample above, create a response of type **`WorkflowResponse`** . For HTTP responses, WSO2 API Manager has an inbuilt object named **`HttpWorkflowResponse`** found at `org.wso2.carbon.apimgt.api.WorkflowResponse`. When creating the HTTP workflow response object, specify the additional parameters and the redirect URL. The usage of these parameters are listed below.
+5.  As shown in the code sample above, create a response of type **`WorkflowResponse`** . For HTTP responses, Choreo API Manager has an inbuilt object named **`HttpWorkflowResponse`** found at `org.wso2.carbon.apimgt.api.WorkflowResponse`. When creating the HTTP workflow response object, specify the additional parameters and the redirect URL. The usage of these parameters are listed below.
 
      <table>
     <colgroup>

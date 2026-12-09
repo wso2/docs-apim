@@ -1,16 +1,16 @@
 # Configure Asgardeo as a Key Manager
 
-WSO2 API Manager supports multiple Key Managers at the same time. As a result, WSO2 API Manager is prepacked with an inbuilt resident Key Manager, and with the use of connectors, it is capable of supporting any authorization server as a Key Manager.  
+Choreo API Manager supports multiple Key Managers at the same time. As a result, Choreo API Manager is prepacked with an inbuilt resident Key Manager, and with the use of connectors, it is capable of supporting any authorization server as a Key Manager.  
 
-WSO2 API Manager can connect Asgardeo by WSO2 out-of-the-box using the [WSO2 API-M Asgardeo Connector](https://github.com/wso2-extensions/apim-km-asgardeo).  
+Choreo API Manager can connect Asgardeo by Choreo API Manager out-of-the-box using the [Choreo API-M Asgardeo Connector](https://github.com/wso2-extensions/apim-km-asgardeo).  
 
 Follow the instructions given below to configure Asgardeo as a third-party Key Manager:
 
 ## Step 1 - Configure Asgardeo
 
-1. Log into the [Asgardeo Console](https://console.asgardeo.io) and create or select the **organization** you want to use with WSO2 API Manager.
+1. Log into the [Asgardeo Console](https://console.asgardeo.io) and create or select the **organization** you want to use with Choreo API Manager.
 
-2. Create an OAuth Application that will act as the management client for WSO2 API Manager. 
+2. Create an OAuth Application that will act as the management client for Choreo API Manager. 
 
     1. Navigate to **Applications** → **`+ New Application`**
 
@@ -50,7 +50,7 @@ Follow the instructions given below to configure Asgardeo as a third-party Key M
         - **API Resource Management API** 
         - **SCIM2 Roles V1/V2 API**
 
-4. Create an API Resource that serves as a global container for the scopes defined in WSO2 API Manager.
+4. Create an API Resource that serves as a global container for the scopes defined in Choreo API Manager.
     1. Navigate to **Resources** → **API Resources** → **`+ New API Resource`**
 
         [![asgardeo new api resource]({{base_path}}/assets/img/administer/asgardeo-new-api-resource.png)]({{base_path}}/assets/img/administer/asgardeo-new-api-resource.png)
@@ -69,9 +69,9 @@ Follow the instructions given below to configure Asgardeo as a third-party Key M
 
         [![asgardeo authorize api resource]({{base_path}}/assets/img/administer/asgardeo-authorize-api-resource.png)]({{base_path}}/assets/img/administer/asgardeo-authorize-api-resource.png)
 
-## Step 2 - Configure WSO2 API Manager
+## Step 2 - Configure Choreo API Manager
 
-1. Start **WSO2 API Manager** and log in to the **Admin Portal**.  
+1. Start **Choreo API Manager** and log in to the **Admin Portal**.  
     `https://<APIM_HOST>/admin`
 
 2. Add Asgardeo as a Key Manager
@@ -118,9 +118,9 @@ By default, roles are **not** created in Asgardeo, and it is assumed that the ro
 
 You can enable automatic role creation in Asgardeo by enabling the **Create roles in Asgardeo** option in the **Connector Configurations** section. 
 
-When enabled, the following naming conventions are followed when creating/accessing roles in  Asgardeo, corresponding to the types of WSO2 API Manager roles.
+When enabled, the following naming conventions are followed when creating/accessing roles in  Asgardeo, corresponding to the types of Choreo API Manager roles.
 
-| Type of role in WSO2 API Manager             | Naming convention in Asgardeo                              |
+| Type of role in Choreo API Manager             | Naming convention in Asgardeo                              |
 |----------------------------------------------|------------------------------------------------------------|
 | _PRIMARY_ roles (eg: `manager`)              | `apim_primary_<roleName>` (eg: `apim_primary_manager`) |
 | _Internal_ roles (eg: `Internal/publisher`)  | `<roleName>` (eg: `publisher`)                             |
@@ -131,7 +131,7 @@ When enabled, the following naming conventions are followed when creating/access
 
 ## Requesting and Using Scopes with Asgardeo
 
-This section explains how **OAuth scopes** are created, authorized, and finally requested when using **Asgardeo as the Key Manager** in WSO2 API Manager.
+This section explains how **OAuth scopes** are created, authorized, and finally requested when using **Asgardeo as the Key Manager** in Choreo API Manager.
 
 The process involves **three roles**:  
 
@@ -153,7 +153,7 @@ The scopes required in the API must be mirrored in Asgardeo. The following steps
     2. Add the scope to the required resource.
     3. Save the API
 
-Saving the API triggers WSO2 API Manager to propagate the scope to Asgardeo.  
+Saving the API triggers Choreo API Manager to propagate the scope to Asgardeo.  
 
 !!! Note
     The **Resources** section of an **API** is equivalent to the **Tools** section of an **MCP Server**. The steps to create and assign scopes to a tool of an MCP Server are similar to the steps mentioned above.

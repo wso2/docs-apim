@@ -4,7 +4,7 @@ This section covers how to change and configure several features related to the 
 
 ## Step 1 - Navigate to the Admin Portal Advanced Configuration Section
 
-1.  Sign in to the WSO2 Admin Portal via `https://<Server-Host>:9443/admin`.
+1.  Sign in to the Admin Portal via `https://<Server-Host>:9443/admin`.
 2.  Click **Settings** --> **Advanced**.
 
     <a href="{{base_path}}/assets/img/administer/advanced-config-browse.png"><img src="{{base_path}}/assets/img/administer/advanced-config-browse.png"/></a>

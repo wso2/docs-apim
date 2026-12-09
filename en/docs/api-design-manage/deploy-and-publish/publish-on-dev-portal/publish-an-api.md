@@ -2,7 +2,7 @@
 
 **API Publishing** is the process of making the API available for subscription. An API in the lifecycle state CREATED will have the  API metadata added to the Developer Portal, but not deployed to the API Gateway. Therefore, it is not visible to subscribers in the Developer Portal. When the API is published the API lifecycle state will be changed to **PUBLISHED**. 
 
-Follow the steps below to publish an API using WSO2 API Manager.
+Follow the steps below to publish an API using Choreo API Manager.
 
 1.  Sign in to the API Publisher `https://<hostname>:9443/publisher` (e.g., `https://localhost:9443/publisher` ). Upon signing in, the list of APIs in the API Publisher is listed. Please refer [create an API guide]({{base_path}}/api-design-manage/design/create-api/create-rest-api/create-a-rest-api/) to create a new API. 
 

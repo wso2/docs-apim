@@ -1,6 +1,6 @@
 # Deployment Patterns
 
-A deployment pattern refers to the architecture you use to run WSO2 API Manager's components. The pattern you choose determines how the system handles load, scales, and ensures high availability. These patterns are independent of the underlying platform; you can use any of them on both Virtual Machines and Kubernetes.
+A deployment pattern refers to the architecture you use to run Choreo API Manager's components. The pattern you choose determines how the system handles load, scales, and ensures high availability. These patterns are independent of the underlying platform; you can use any of them on both Virtual Machines and Kubernetes.
 
 The patterns can be grouped into three main categories: **All-in-One**, **Distributed**, and **Multi-Datacenter**.
 
@@ -8,7 +8,7 @@ The patterns can be grouped into three main categories: **All-in-One**, **Distri
 
 ## All-in-One Patterns
 
-In All-in-One patterns, a single WSO2 API Manager instance runs all core components together. This is the simplest architectural style.
+In All-in-One patterns, a single Choreo API Manager instance runs all core components together. This is the simplest architectural style.
 
 ### Pattern 0: Single Node
 A single API Manager instance contains all components, including the API Control Plane, Gateway, Key Manager, and Traffic Manager.
@@ -38,13 +38,13 @@ This pattern involves running two or more identical All-in-One nodes in an activ
 
 ## Distributed Patterns
 
-Distributed patterns separate WSO2 API Manager into distinct component distributions that can be deployed as independent, scalable layers. This is the recommended approach for most production environments as it provides superior scalability, resilience, and security.
+Distributed patterns separate Choreo API Manager into distinct component distributions that can be deployed as independent, scalable layers. This is the recommended approach for most production environments as it provides superior scalability, resilience, and security.
 
 The main component distributions are:
 
-*   **WSO2 API Control Plane (ACP)**: Includes the Key Manager, Publisher Portal, and Developer Portal for API creation, management, and governance.
-*   **WSO2 Classic Gateway (Universal)**: The proxy that handles API traffic, enforces security policies, and gathers statistics. Only starts the components related to the API Gateway.
-*   **WSO2 Traffic Manager**: Manages rate limiting and traffic policies for the gateways. Only starts the Traffic Manager component. 
+*   **API Control Plane (ACP)**: Includes the Key Manager, Publisher Portal, and Developer Portal for API creation, management, and governance.
+*   **Classic Gateway (Universal)**: The proxy that handles API traffic, enforces security policies, and gathers statistics. Only starts the components related to the API Gateway.
+*   **Traffic Manager**: Manages rate limiting and traffic policies for the gateways. Only starts the Traffic Manager component. 
 
 
 ### Databases used by API-M Component Distributions
@@ -68,25 +68,25 @@ database</strong></p>
 </thead>
 <tbody>
 <tr class="odd">
-<td><p><strong>WSO2 API Control Plane</strong></p></td>
+<td><p><strong>API Control Plane</strong></p></td>
 <td><p>Used</p></td>
 <td><p>Used</p></td>
 </tr>
 <tr class="even">
-<td><p><strong>WSO2 Classic Gateway (Universal)</strong></p></td>
+<td><p><strong>Classic Gateway (Universal)</strong></p></td>
 <td><p>Not used</p></td>
 <td><p>Used (in multi-tenancy mode/ in multiple gateway mode when Google Analytics is used)</p></td>
 
 </tr>
 <tr class="odd">
-<td><strong>WSO2 Traffic Manager</strong></td>
+<td><strong>Traffic Manager</strong></td>
 <td>Used</td>
 <td>Used</td>
 </tr>
 </tbody>
 </table>
 
-!!! Warning "WSO2 Classic Gateway - `shared_db` configuration"
+!!! Warning "Classic Gateway - `shared_db` configuration"
     Note that the registry data source **should not** be completely removed from the gateway node, although the `shared_db` is not required for certain use cases. During server initialization, the user core and registry modules rely on the registry and user store pointing to the default H2 shared db or the H2-based carbon DB. Therefore, ensure that at least the registry and user store configurations are appropriately set.
 
 ### API-M Components
@@ -144,7 +144,7 @@ Listed below are the five main components in the API-M server. When you run the 
     </tr>
 </table>
 
-In a typical distributed deployment, you only have the WSO2 API Control Plane, WSO2 Classic Gateway and WSO2 Traffic Manager distributions running as separate nodes. However, you have the option of separating the Key Manager from the WSO2 API Control Plane. With this, there are few patterns under which we can configure a distributed deployment for API-M. They are as follows.
+In a typical distributed deployment, you only have the API Control Plane, Classic Gateway and Traffic Manager distributions running as separate nodes. However, you have the option of separating the Key Manager from the API Control Plane. With this, there are few patterns under which we can configure a distributed deployment for API-M. They are as follows.
 
 ---
 ### Pattern 2: Simple Scalable Deployment
@@ -202,9 +202,9 @@ This is a variation of Pattern 2 where the Gateway and Key Manager are separated
 
 ### Pattern 6: API-M Deployment with IS as Key Manager
 
-*   **Description**: Deployment with WSO2 Identity Server (IS) as the Key Manager
-*   **Use Case**: Using WSO2 Identity Server as third-party Key Manager for API Manager
-*   **Components**: All-in-one, WSO2 Identity Server
+*   **Description**: Deployment with Choreo Identity Server (IS) as the Key Manager
+*   **Use Case**: Using Choreo Identity Server as third-party Key Manager for API Manager
+*   **Components**: All-in-one, Choreo Identity Server
 
 > **View the Configuration Guides for Pattern 6:** [Deploy on VMs]({{base_path}}/api-security/key-management/third-party-key-managers/configure-wso2is7-connector) or [Deploy on Kubernetes]({{base_path}}/install-and-setup/setup/kubernetes-deployment/kubernetes/am-pattern-6-all-in-one-is-as-km)
 

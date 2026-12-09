@@ -2,11 +2,11 @@
 
 Auditing is a primary requirement when it comes to monitoring production servers. For example, DevOps need to have a clear mechanism for identifying who did what, and to filter possible system violations or breaches.
 Audit logs or audit trails contain a set of log entries that describe a sequence of actions that occurred over a period of time. Audit logs allow you to trace all the actions of a single user or all the actions or changes introduced to a certain module in the system, etc., over a period of time. For example, it captures all the actions of a single user from the first point of logging in to the server. 
-By default, the audit logs that get created when running WSO2 API-M are stored in the `audit.log` file, which is located in the `<API-M_HOME>/repository/logs` directory.
+By default, the audit logs that get created when running Choreo API-M are stored in the `audit.log` file, which is located in the `<API-M_HOME>/repository/logs` directory.
 
 ## Configuring Audit Logs
 
-Audit logs are enabled by default in WSO2 API Manager (WSO2 API-M) via the following configurations, which are in the `<API-M-HOME>/repository/conf/log4j2.properties` file. 
+Audit logs are enabled by default in Choreo API Manager (Choreo API-M) via the following configurations, which are in the `<API-M-HOME>/repository/conf/log4j2.properties` file. 
 
 ``` 
 appender.AUDIT_LOGFILE.type = RollingFile
@@ -31,7 +31,7 @@ The log growth of audit logs can be managed by the configurations discussed in [
    
 ## Audit log actions
 
-In WSO2 API-M, audit logs can be enabled for the following user actions in the Publisher and Developer Portal.
+In Choreo API-M, audit logs can be enabled for the following user actions in the Publisher and Developer Portal.
 
 ### Publisher
 

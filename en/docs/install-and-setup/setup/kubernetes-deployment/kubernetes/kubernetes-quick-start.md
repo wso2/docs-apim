@@ -1,6 +1,6 @@
-# Quick Start Guide: WSO2 API Manager on Kubernetes
+# Quick Start Guide: Choreo API Manager on Kubernetes
 
-This guide gets WSO2 API Manager running on Kubernetes in minutes using default settings — an embedded H2 database, default keystores, and a single node. It is intended for evaluation only.
+This guide gets Choreo API Manager running on Kubernetes in minutes using default settings — an embedded H2 database, default keystores, and a single node. It is intended for evaluation only.
 
 For production deployments, see the [deployment patterns](kubernetes-overview.md#deployment-patterns).
 
@@ -47,7 +47,7 @@ All nodes should show a `Ready` status before proceeding.
 
 ---
 
-## Step 1 — Add the WSO2 Helm Repository
+## Step 1 — Add the Helm Repository
 
 ```bash
 helm repo add wso2 https://helm.wso2.com && helm repo update
@@ -75,7 +75,7 @@ kubectl apply \
 !!! warning
     The `apim` namespace must exist before applying the Gateway manifest. Run `kubectl create namespace apim` first — applying the manifest without the namespace will fail.
 
-## Step 3 — Deploy WSO2 API Manager
+## Step 3 — Deploy Choreo API Manager
 
 ```bash
 helm install apim wso2/wso2am-all-in-one \
@@ -86,7 +86,7 @@ helm install apim wso2/wso2am-all-in-one \
 ```
 
 !!! warning "Encryption key is mandatory"
-    WSO2 API Manager 4.7.0 requires a 256-bit encryption key before first startup. The command above generates one automatically. For production or shared environments, generate the key separately and store it securely — you will need the same key if you redeploy.
+    Choreo API Manager 4.7.0 requires a 256-bit encryption key before first startup. The command above generates one automatically. For production or shared environments, generate the key separately and store it securely — you will need the same key if you redeploy.
 
 Wait for the pod to be ready:
 

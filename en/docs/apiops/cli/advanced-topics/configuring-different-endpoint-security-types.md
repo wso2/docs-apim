@@ -1,6 +1,6 @@
 #  Configuring Different Endpoint Security Types
 
-When there are multiple environments, to allow easily configuring environment-specific details, **WSO2 API Controller (apictl)** supports an additional parameter file. (Please refer [Configuring Environment Specific Parameters]({{base_path}}/install-and-setup/setup/api-controller/advanced-topics/configuring-environment-specific-parameters) for more information). You can specify different types of endpoint security in this file, as discussed under the below topics.
+When there are multiple environments, to allow easily configuring environment-specific details, the **API Controller command-line tool (`apictl`)** supports an additional parameter file. (Please refer [Configuring Environment Specific Parameters]({{base_path}}/install-and-setup/setup/api-controller/advanced-topics/configuring-environment-specific-parameters) for more information). You can specify different types of endpoint security in this file, as discussed under the below topics.
 
 1. Configuring Basic or Digest Endpoint Security
 2. Configuring OAuth 2.0 Endpoint Security

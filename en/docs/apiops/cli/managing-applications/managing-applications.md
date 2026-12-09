@@ -3,15 +3,15 @@
 ## Add Applications in an environment
 
 You can add Applications via the Developer Portal.
-However, **WSO2 API Controller (apictl)** allows you to create Applications without using the Developer Portal. For more information on adding Applications, see [Migrating Apps to Different Environments]({{base_path}}/install-and-setup/setup/api-controller/managing-applications/migrating-applications-to-different-environments).
+However, the **API Controller command-line tool (`apictl`)** allows you to create Applications without using the Developer Portal. For more information on adding Applications, see [Migrating Apps to Different Environments]({{base_path}}/install-and-setup/setup/api-controller/managing-applications/migrating-applications-to-different-environments).
 
 ## Get Applications in an environment
 
 Follow the instructions below to display a list of Applications in an environment using apictl:
 
-1.  Make sure that the WSO2 API Manager (WSO2 API-M) is started and the apictl is set up.   
+1.  Make sure that the Choreo API Manager (Choreo API-M) is started and the apictl is set up.   
      For more information, see [Download and Initialize the apictl]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller/#download-and-initialize-the-apictl).
-2.  Log in to the WSO2 API-M in the environment by following the instructions in [Login to an Environment]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller/#login-to-an-environment).
+2.  Log in to the Choreo API-M in the environment by following the instructions in [Login to an Environment]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller/#login-to-an-environment).
 3.  Run the corresponding apictl command below to get (list) Applications in an environment.
 
     -   **Command**
@@ -75,9 +75,9 @@ Follow the instructions below to display a list of Applications in an environmen
         
 ## Delete an Application in an environment
 
-1.  Make sure that the WSO2 API-M is started and the apictl is set up.   
+1.  Make sure that the Choreo API-M is started and the apictl is set up.   
      For more information, see [Download and Initialize the apictl]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller/#download-and-initialize-the-apictl).
-2.  Log in to the WSO2 API-M in the environment by following the instructions in [Login to an Environment]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller/#login-to-an-environment).
+2.  Log in to the Choreo API-M in the environment by following the instructions in [Login to an Environment]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller/#login-to-an-environment).
 3.  Run the corresponding apictl command below to get (list) Applications in an environment.
 
     -   **Command**

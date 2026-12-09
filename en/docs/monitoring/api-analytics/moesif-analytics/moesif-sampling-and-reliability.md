@@ -23,7 +23,7 @@ published event carries a **weight**, so Moesif can extrapolate counts and metri
 traffic volume rather than under-reporting it.
 
 !!! note "Sample rates are defined in Moesif, not in deployment.toml"
-    WSO2 API Manager does not decide the sample rate. It **opts in** to sampling and supplies a fallback
+    Choreo API Manager does not decide the sample rate. It **opts in** to sampling and supplies a fallback
     rate; the rates themselves come from your Moesif application configuration, where you define a global
     sample rate and, optionally, per-user rates and sampling rules. Changing a rate in Moesif takes effect on
     the gateway within `sampling_refresh_interval_ms` and does **not** require a restart.
@@ -61,7 +61,7 @@ For each event, the rate is chosen from your Moesif application configuration as
 3. If there is at least one candidate, the **lowest** candidate rate applies. Otherwise, the **global**
    sample rate applies.
 
-Per-company rates have no effect, because WSO2 API Manager does not send a company ID with its events, so
+Per-company rates have no effect, because Choreo API Manager does not send a company ID with its events, so
 no event can match one. Until the sampling configuration has first been fetched, `sampling_fallback_rate`
 takes the place of the whole configuration, see
 [When the Sampling Configuration Cannot Be Fetched](#when-the-sampling-configuration-cannot-be-fetched).
@@ -80,13 +80,13 @@ refresh described below still runs on its own schedule.
 
 ### Defining Per-User Rates and Sampling Rules
 
-When you define rates in Moesif, keep in mind which values WSO2 API Manager sends with each event:
+When you define rates in Moesif, keep in mind which values Choreo API Manager sends with each event:
 
 - **Per-user rates** are matched against the event's user ID. This is the username of the user who invoked
   the API, with the `@carbon.super` suffix removed for super tenant users. Invocations without a username
   are sent with the user ID `UNKNOWN`.
 - **Sampling rules** are evaluated against the request method, the response status, the client IP address
-  and the request route. WSO2 API Manager does not send an absolute request URL, so the route is always `/`
+  and the request route. Choreo API Manager does not send an absolute request URL, so the route is always `/`
   and cannot be used to tell APIs apart. Conditions on any other field, including the request body, are
   ignored, and a rule made up only of such conditions never matches.
 - **Faulty events** do not carry a client IP address, so a rule that matches on the IP address only ever
@@ -161,7 +161,7 @@ response, the gateway holds the affected analytics events in memory and publishe
 rather than discarding them.
 
 !!! info "This replaces the previous retry behavior and is enabled by default"
-    Before update level 15, WSO2 API Manager retried a failed publish after a 10-second wait, blocking the publishing thread while
+    Before update level 15, Choreo API Manager retried a failed publish after a 10-second wait, blocking the publishing thread while
     waiting, made only a small fixed number of attempts, and then dropped the events. That has been
     replaced by the asynchronous retry queue described here, which is **on by default**. No configuration
     change is needed to get it. Disabling the retry queue does not bring back the previous retries: events

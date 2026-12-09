@@ -12,9 +12,9 @@ Similarly, when the permission type for the role-based restriction is set to **D
 
 ## Option 1: Configure visibility for a Gateway environment via the Admin Portal
 
-1. [Start WSO2 API Manager]({{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/#starting-the-server).
+1. [Start Choreo API Manager]({{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/#starting-the-server).
 
-   This will start WSO2 API Manager in the all-in-one mode, which includes the default Gateway as well.
+   This will start Choreo API Manager in the all-in-one mode, which includes the default Gateway as well.
 
 2.  Sign in to the Admin Portal.
 
@@ -57,7 +57,7 @@ Follow the instructions below to use the `deployment.toml` file, which is the ce
    Create a Gateway environment with the following Gateway configurations, which include `Role1` and `Role2` as the visibility allowed roles.
 
 !!! note
-    - When the WSO2 API Manager server is running, the Gateway environments, which you added via the `deployment.toml` file, are displayed in the Gateway environments list page in the Admin Portal in read-only mode.
+    - When the Choreo API Manager server is running, the Gateway environments, which you added via the `deployment.toml` file, are displayed in the Gateway environments list page in the Admin Portal in read-only mode.
 
 
    ```toml
@@ -80,9 +80,9 @@ Follow the instructions below to use the `deployment.toml` file, which is the ce
     websub_event_receiver_https_endpoint = "https://localhost:8021"
    ```
 
-3. [Start WSO2 API Manager]({{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/#starting-the-server).
+3. [Start Choreo API Manager]({{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/#starting-the-server).
 
-   This will start WSO2 API Manager in the all-in-one mode, which includes the default Gateway as well.
+   This will start Choreo API Manager in the all-in-one mode, which includes the default Gateway as well.
 
 The added Gateway environments with visibility permissions are listed as below with the allowed/denied roles. Click on the permission type to view the allowed/denied roles.
 

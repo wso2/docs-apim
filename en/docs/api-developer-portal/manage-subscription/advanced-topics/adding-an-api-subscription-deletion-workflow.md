@@ -23,7 +23,7 @@ When the API subscription deletion workflow is enabled, when the subscription de
     The subscription deletion approval workflow executor is now engaged.
 
 
-3.  Sign in to the WSO2 API Developer Portal (`https://<hostname>:<port>/devportal`) and click **Applications**. Select the application which has the subscriptions you need to delete.
+3.  Sign in to the API Developer Portal (`https://<hostname>:<port>/devportal`) and click **Applications**. Select the application which has the subscriptions you need to delete.
 
     [![Applications Overview Tab]({{base_path}}/assets/img/learn/application-overview.png)]({{base_path}}/assets/img/learn/application-overview.png)
 

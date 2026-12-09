@@ -1,21 +1,21 @@
 # Token Persistence
 
-In WSO2 API Manager, OAuth2 token persistence is integral to authentication and authorization. This guide describes OAuth2 token persistence with JWTs and Opaque tokens and the possible approaches you can follow for token persistence in a production environment. 
+In Choreo API Manager, OAuth2 token persistence is integral to authentication and authorization. This guide describes OAuth2 token persistence with JWTs and Opaque tokens and the possible approaches you can follow for token persistence in a production environment. 
 
 ## JWT tokens
 
-Using JWTs instead of Opaque is the recommended approach in WSO2 API Manager since Gateway can self validate JWTs without additional hops to KeyManager unlike Opaque.
+Using JWTs instead of Opaque is the recommended approach in Choreo API Manager since Gateway can self validate JWTs without additional hops to KeyManager unlike Opaque.
 
 For JSON Web Tokens (JWTs), when token persistence is enabled, API Manager stores references instead of complete tokens, optimizing storage. In this mode, token-generation and persistence-related flows interact with the database. 
 
 The JWT token persistence behavior differs from the opaque token persistence behavior, where an existing active token is retrieved upon a token request. The JWT token issuer always provides a new JWT token because the complete JWT access token is not persisted in the database. Consequently, achieving the same token generation behavior for JWTs as for opaque tokens requires customizing the token issuer.
 
 !!! note
-    JWT token persistence is optimized by default in WSO2 API Manager which means JWT tokens are not persisted in the database.
+    JWT token persistence is optimized by default in Choreo API Manager which means JWT tokens are not persisted in the database.
 
 ### Why Token Persistence Optimization for JWTs
 
-In large-scale deployments of WSO2 API Manager, when there are millions of users and concurrent user logins, number of tokens in database can exponentially grow and scaling will be extremely hard. This can also result in a noticeable decrease in Transactions Per Second (TPS) for token generation.  For example, consider a large telco provider company with 1.4 million subscribers with a 1000 per sec daily token generation rate. Scaling the deployment by increasing the number of key manager nodes, partitioning the database or periodically running the token clean up scripts might not give you the optimal TPS as needed. For such a requirements, token persistence optimization comes into play by using JWTs as both access and refresh tokens, not persisting them during generation while still supporting essential token revocation and refresh-grant functionalities.
+In large-scale deployments of Choreo API Manager, when there are millions of users and concurrent user logins, number of tokens in database can exponentially grow and scaling will be extremely hard. This can also result in a noticeable decrease in Transactions Per Second (TPS) for token generation.  For example, consider a large telco provider company with 1.4 million subscribers with a 1000 per sec daily token generation rate. Scaling the deployment by increasing the number of key manager nodes, partitioning the database or periodically running the token clean up scripts might not give you the optimal TPS as needed. For such a requirements, token persistence optimization comes into play by using JWTs as both access and refresh tokens, not persisting them during generation while still supporting essential token revocation and refresh-grant functionalities.
 
 - Token persistence optimization is only applicable to JWT tokens as they can be self validated. If you are still using Opaque type applications, we recommend you to switch to JWT type applications to fully receive the benefits. Please follow the instructions given in [Upgrading the Token Type of an Application to JWT]({{base_path}}/api-developer-portal/manage-application/advanced-topics/upgrade-token-type-of-application-to-jwt.md) if you wish to do so.
 - With token persistence optimization, it will not persist the JWT tokens during generation, hence upon every token generation request, a new JWT access and refresh token pair will be generated.
@@ -51,7 +51,7 @@ In large-scale deployments of WSO2 API Manager, when there are millions of users
 
 ## Opaque tokens
 
-By default, the API-M stores opaque tokens directly in the database, preserving their original form. The OAuth2 component in WSO2 API Manager(WSO2 API-M) has two implementations you can use to handle opaque token persistence in the database, which are namely synchronous and asynchronous token persistence.
+By default, the API-M stores opaque tokens directly in the database, preserving their original form. The OAuth2 component in Choreo API Manager(Choreo API-M) has two implementations you can use to handle opaque token persistence in the database, which are namely synchronous and asynchronous token persistence.
 
 The following sections guide you through the difference between these two approaches and how to configure them in a production environment.
 
@@ -65,7 +65,7 @@ The following sections guide you through the difference between these two approa
 The flow of synchronous token persistence is as follows:
 
 1.  The client sends an access token request.
-2.  The OAuth2 component in WSO2 API-M checks for an existing active access token for the given client/user/scope.
+2.  The OAuth2 component in Choreo API-M checks for an existing active access token for the given client/user/scope.
     It first checks the cache and if an active token is not found, it then checks the database.
 
 3.  If an active access token is found, the token is returned to the client.
@@ -79,7 +79,7 @@ The flow of synchronous token persistence is as follows:
 persistence.persistence_pool_size = 0
 ```
 
-By default, synchronous token persistence is enabled in WSO2 API Manager 4.0.0. To indicate the number of times to retry in the event of a `CONN_APP_KEY` violation when storing the access token, navigate to file `<APIM_HOME>/repository/conf/deployment.toml` and add the following configuration.
+By default, synchronous token persistence is enabled in Choreo API Manager 4.0.0. To indicate the number of times to retry in the event of a `CONN_APP_KEY` violation when storing the access token, navigate to file `<APIM_HOME>/repository/conf/deployment.toml` and add the following configuration.
 
 ``` toml
 [oauth.token_generation]
@@ -103,12 +103,12 @@ If an existing access token is not found, the OAuth2 component creates a new acc
 
 !!! Attention "Going Forward"
 
-    Previously, WSO2 recommended asynchronous token persistence for certain scenarios. However, we have empirically found out that synchronous token persistence has a better overall performance in general. Hence, asynchronous token persistence support will be deprecated in future versions.
+    Previously, Choreo Labs recommended asynchronous token persistence for certain scenarios. However, we have empirically found out that synchronous token persistence has a better overall performance in general. Hence, asynchronous token persistence support will be deprecated in future versions.
 
 
 ### Recovery flow for token persistence
 
-This section explains the recovery flow triggered in WSO2 API Manager for exceptional cases that may occur in a production environment caused by the client application mishandling the `CON_APP_KEY` constraint that is explained below.
+This section explains the recovery flow triggered in Choreo API Manager for exceptional cases that may occur in a production environment caused by the client application mishandling the `CON_APP_KEY` constraint that is explained below.
 
 -   [CON\_APP\_KEY constraint](#conn-app-key-constraint)
 -   [Asynchronous token persistence](#asynchronous-token-persistence-recovery-flow)
@@ -127,7 +127,7 @@ The above scenario is unlikely, because in practice an application is usually de
 For instance, if the violation mentioned above occurs with two nodes of a cluster receiving identical access token requests, the flow of the asynchronous token persistence is as follows:
 
 1.  The client sends an access token request.
-2.  The OAuth2 component in both nodes of WSO2 API-M checks for an existing active access token for the given client/user/scope. Both nodes first check the cache and if an active token is not found, the it checks the database.
+2.  The OAuth2 component in both nodes of Choreo API-M checks for an existing active access token for the given client/user/scope. Both nodes first check the cache and if an active token is not found, the it checks the database.
 
 3.  If an existing active access token is found, the token is returned to the client.
 4.  Alternatively, if an existing access token is not found, the OAuth2 component in **both nodes** creates a new access token and adds it to the persisting queue.
@@ -136,7 +136,7 @@ For instance, if the violation mentioned above occurs with two nodes of a cluste
 
 #### Recovery flow
 
-To handle this situation, WSO2 API Manager has a recovery flow for token persistence that does the following:
+To handle this situation, Choreo API Manager has a recovery flow for token persistence that does the following:
 
 -   As both access tokens were returned to the client, there must be a database entry for both tokens.
 -   As the access token that the second node is attempting to persist is not allowed due to the violation, the recovery flow takes the latest entry in the database, which is the active access token persisted by the first node, and marks it as INACTIVE.
@@ -157,7 +157,7 @@ To handle this situation, WSO2 API Manager has a recovery flow for token persist
 The flow of the synchronous token persistence when receiving two identical access token requests is as follows:
 
 1.  The client sends an access token request.
-2.  The OAuth2 component in both nodes of WSO2 API-M checks for an existing active access token for the given client/user/scope. Both nodes first check the cache and if an active token is not found, the database is checked.
+2.  The OAuth2 component in both nodes of Choreo API-M checks for an existing active access token for the given client/user/scope. Both nodes first check the cache and if an active token is not found, the database is checked.
 
 3.  If an existing active access token is found, the token is returned to the client.
 4.  Alternatively, if an existing access token is not found, the OAuth2 component in **both nodes** creates a new access token and persists the access token to the database using the same thread.

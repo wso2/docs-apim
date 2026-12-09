@@ -74,7 +74,7 @@ Follow the instructions below to change the default admin password:
 
 ## Setup an e-mail login
 
-1. Follow the steps from Step 1 to Step 5 given in [Email Authentication](https://is.docs.wso2.com/en/5.10.0/learn/using-email-address-as-the-username/) in the WSO2 IS documentation.
+1. Follow the steps from Step 1 to Step 5 given in [Email Authentication](https://is.docs.wso2.com/en/5.10.0/learn/using-email-address-as-the-username/) in the Choreo IS documentation.
 
 2. Define the complete username with the tenant domain under the API-M throttling related sections in the `<API-M_HOME>/repository/conf/deployment.toml` file.
 
@@ -141,7 +141,7 @@ Follow the instructions below to change the default admin password:
     <td>Specify the username in JMS Connection URL.</br>
     <div class="admonition note">
     <p class="admonition-title">note</p>
-    <p>The "@" character is a reserved character in the WSO2 messaging component. Therefore, when specifying the username in JMS Connection URL, under <code>apim.throttling.jms.username</code> section in the <code>&lt;API-M_HOME&gt;/repository/conf/deployment.toml</code> file, "@" characters should be replaced by "!" character. An example is shown below.</br>
+    <p>The "@" character is a reserved character in the messaging component. Therefore, when specifying the username in JMS Connection URL, under <code>apim.throttling.jms.username</code> section in the <code>&lt;API-M_HOME&gt;/repository/conf/deployment.toml</code> file, "@" characters should be replaced by "!" character. An example is shown below.</br>
     <code>
     [apim.throttling.jms]
     username="admin!wso2.com!carbon.super"
@@ -186,7 +186,7 @@ Follow the instructions below to change the default admin password:
 
 ### Setup a social media login
 
-You can auto-provision users based on a social network login by integrating the API Manager with WSO2 Identity Server. For more information, see [Log in to the API Developer Portal using Social Media]({{base_path}}/develop/customizations/log-in-to-the-dev-portal-using-social-media).
+You can auto-provision users based on a social network login by integrating the API Manager with Choreo Identity Server. For more information, see [Log in to the API Developer Portal using Social Media]({{base_path}}/develop/customizations/log-in-to-the-dev-portal-using-social-media).
 
 !!! note
     Note that auto-provision users based on a social network login are not supported in a **multi-tenant environment**.
@@ -198,10 +198,10 @@ Follow the instructions below to overcome the latter mentioned limitation:
 
 1. Write a custom authenticator to retrieve the tenant domain of the user.
 
-     For information on writing a custom authenticator, see [Creating Custom Authenticators](https://is.docs.wso2.com/en/5.10.0/develop/writing-a-custom-local-authenticator/) in the WSO2 IS documentation.
+     For information on writing a custom authenticator, see [Creating Custom Authenticators](https://is.docs.wso2.com/en/5.10.0/develop/writing-a-custom-local-authenticator/) in the Choreo IS documentation.
 
 2. Write a custom login page where the user can enter the tenant domain, which is then added to the authenticator context.
 
-     For information on writing a custom login page, see [Customizing Login Pages](https://is.docs.wso2.com/en/5.10.0/develop/customizing-login-pages-for-service-providers/) in the WSO2 IS documentation.
+     For information on writing a custom login page, see [Customizing Login Pages](https://is.docs.wso2.com/en/5.10.0/develop/customizing-login-pages-for-service-providers/) in the Choreo IS documentation.
 
 3. Write a custom provisioning handler to provision the user in the tenant domain that is maintained in the context.

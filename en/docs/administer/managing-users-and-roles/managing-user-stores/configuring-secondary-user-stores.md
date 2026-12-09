@@ -1,6 +1,6 @@
 # Configuring Secondary User Stores
 
-The default configuration of the WSO2 API Manager has a single, embedded user store (primary user store). If required, you can configure WSO2 products to connect to several secondary user stores as well. After configuration, users from different stores can log in and perform operations depending on their roles/permissions. You can also configure customized user stores and connect them with the products as secondary stores.
+The default configuration of the Choreo API Manager has a single, embedded user store (primary user store). If required, you can configure Choreo API Manager to connect to several secondary user stores as well. After configuration, users from different stores can log in and perform operations depending on their roles/permissions. You can also configure customized user stores and connect them with the products as secondary stores.
 
 There are two approaches to configure a secondary user store. It can be configured manually or configured using the management console.
 
@@ -12,7 +12,7 @@ There are two approaches to configure a secondary user store. It can be configur
 
 ## Configuring secondary user stores via the management console
 
-1. Sign in to the WSO2 API-M Management Console 
+1. Sign in to the Management Console 
 
 2. Click **Main** --> **User Stores** --> **Add**.
 
@@ -52,10 +52,10 @@ There are two approaches to configure a secondary user store. It can be configur
 
     You can also populate this drop-down list with custom user store manager implementations by adding them to the server. For information on implementing a custom user store manager, see [Writing a Custom User Store Manager]({{base_path}}/administer/managing-users-and-roles/managing-user-stores/writing-a-custom-user-store-manager).
 
-    For samples, see [Sample Custom User Store Manager](https://github.com/wso2/product-is/tree/v5.10.0/modules/samples/user-mgt/sample-custom-user-store-manager) in the WSO2 Identity Server product repository.
+    For samples, see [Sample Custom User Store Manager](https://github.com/wso2/product-is/tree/v5.10.0/modules/samples/user-mgt/sample-custom-user-store-manager) in the Choreo Identity Server product repository.
 
     !!! tip
-        The userstore managers that do not have `UniqueID` as part of the userstore manager name are **only** available for backward compatibility purposes and can only be used if you are migrating from a previous version of WSO2 API Manager.
+        The userstore managers that do not have `UniqueID` as part of the userstore manager name are **only** available for backward compatibility purposes and can only be used if you are migrating from a previous version of Choreo API Manager.
 
 4. Enter a unique domain name.
 
@@ -86,7 +86,7 @@ There are two approaches to configure a secondary user store. It can be configur
 
 8. Check if the user store is successfully added.
 
-     If the new user store is successfully added, it will appear in the **User Stores** page. Click **Main** --> **User Stores** --> **List** in the WSO2 API-M management console to view the newly created user store.
+     If the new user store is successfully added, it will appear in the **User Stores** page. Click **Main** --> **User Stores** --> **List** in the Management Console to view the newly created user store.
 
 9. After adding the user store to the server, edit the properties of the new secondary user store, and enable/disable it in a dynamic manner.
 

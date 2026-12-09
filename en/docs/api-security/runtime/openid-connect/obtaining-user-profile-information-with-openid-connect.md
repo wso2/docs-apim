@@ -2,7 +2,7 @@
 
 [OpenID Connect](http://openid.net/connect/) is an **authentication protocol** that is a simple identity layer on top of the OAuth 2.0 protocol. It allows clients to verify the identity of the end-user based on the authentication performed by an authorization server, as well as to obtain basic profile information about the end-user in an interoperable and REST-like manner.
 
-You can use WSO2 API Manager to obtain basic profile information about the user who generates the access token. To obtain this information, the `openid` scope needs to be passed, when generating the access token. API Manager will send a JSON Web Token (JWT), which contains information about the user who generates the token, as part of the response for this request. You can configure the information returned with the JWT access token.
+You can use Choreo API Manager to obtain basic profile information about the user who generates the access token. To obtain this information, the `openid` scope needs to be passed, when generating the access token. API Manager will send a JSON Web Token (JWT), which contains information about the user who generates the token, as part of the response for this request. You can configure the information returned with the JWT access token.
 
 
 The following two options are available to obtain the actual user information.
@@ -11,7 +11,7 @@ The following two options are available to obtain the actual user information.
     
 #### Decoding the id_token
 
-Follow the instructions below to obtain user profile information with OpenID connect with WSO2 API Manager.
+Follow the instructions below to obtain user profile information with OpenID connect with Choreo API Manager.
 
 1.  Obtain a token using password grant type and `openid` scope. For more information on token generation with password grant type, see [Password Grant Type]({{base_path}}/api-security/key-management/authentication/grant-types/password-grant/). The format of the curl command and a sample is given below :
 

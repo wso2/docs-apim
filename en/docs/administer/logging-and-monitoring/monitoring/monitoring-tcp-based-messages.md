@@ -6,7 +6,7 @@ TCPMon is not dependent on any third-party libraries. Its user interface is base
 
 ## Starting TCPMon
 
-TCPMon is available in the `<API-M_HOME>/bin` directory of any WSO2 Carbon based product distribution. Alternatively, you can download TCPMon from Apache and run the tool.
+TCPMon is available in the `<API-M_HOME>/bin` directory of any Choreo Carbon based product distribution. Alternatively, you can download TCPMon from Apache and run the tool.
 
 ### Running TCPMon (from Carbon a product pack)
 
@@ -14,13 +14,13 @@ Ensure that the following prerequisites are fulfilled in order to run TCPMon.
 
 -   [Install JDK]({{base_path}}/install-and-setup/setup/reference/product-compatibility/#tested-jdks).
 -   Set the `JAVA_HOME` variable. 
-     This setting is required only if you are using the TCPMon available in the WSO2 Carbon based product pack.
+     This setting is required only if you are using the TCPMon available in the Choreo Carbon based product pack.
 
     !!! info
         For information on how to set the `JAVA_HOME` variable, go to [Installing the Product]({{base_path}}/install-and-setup/install/installing-the-product/installing-api-m-runtime/#setting-up-java_home), select the instructions relevant to your operating system and refer to the 'Setting JAVA\_HOME' section.
 
 
-Follow the instructions below to run the TCPMon available with your WSO2 Carbon product pack:
+Follow the instructions below to run the TCPMon available with your Choreo Carbon product pack:
 
 1.  Go to `<API-M_HOME>/bin` directory of your product pack.
 2.  Execute the following command to run the tool.

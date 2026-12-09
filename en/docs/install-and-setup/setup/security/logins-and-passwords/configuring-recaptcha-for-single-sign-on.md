@@ -10,7 +10,7 @@ attacks, by configuring reCaptcha.
     -   For more information on brute force attacks, see [Mitigating Brute
     Force Attacks](https://is.docs.wso2.com/en/latest/administer/mitigating-brute-force-attacks/).
 
-1.  Set up reCaptcha with the WSO2 API Manager. For instructions on
+1.  Set up reCaptcha with the Choreo API Manager. For instructions on
     how to do this and more information about reCaptcha, see [Setting Up
     ReCaptcha]({{base_path}}/install-and-setup/setup/security/logins-and-passwords/setting-up-recaptcha).
 2.  Start the API Manager. Sign in to the Management Console (`https://<APIM_Host>:<APIM_Port>/carbon`).

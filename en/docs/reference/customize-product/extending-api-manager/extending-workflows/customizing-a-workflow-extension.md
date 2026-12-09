@@ -1,6 +1,6 @@
 # Customizing a Workflow Extension
 
-Each workflow executor in the WSO2 API Manager is inherited from the **`org.wso2.carbon.apimgt.impl.workflow.WorkflowExecutor`** abstract class, which has the following abstract methods:
+Each workflow executor in the Choreo API Manager is inherited from the **`org.wso2.carbon.apimgt.impl.workflow.WorkflowExecutor`** abstract class, which has the following abstract methods:
 
 -   **`execute`**: contains the implementation of the workflow execution
 -   **`complete`**: contains the implementation of the workflow completion

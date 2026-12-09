@@ -1,13 +1,13 @@
 # Importing APIs Via Dev First Approach
 
-**WSO2 API Controller (apictl)** allows you to create and deploy APIs without using the Publisher Portal of the WSO2 API Manager (WSO2 API-M). You can use this feature to create an API **from scratch** or **using an existing Swagger or Open API specification** and then deploy it to the desired WSO2 API-M environment.
+The **API Controller command-line tool (`apictl`)** allows you to create and deploy APIs without using the Publisher Portal of the Choreo API Manager (Choreo API-M). You can use this feature to create an API **from scratch** or **using an existing Swagger or Open API specification** and then deploy it to the desired Choreo API-M environment.
 
 !!! info
     **Before you begin** 
 
     -   Make sure that the apictl is downloaded and initialized, if not, follow the steps in [Download and Initialize the apictl]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller/#download-and-initialize-the-apictl).
 
-    -   Make sure you already have added an environment using the apictl for the WSO2 API-M environment you plan to import the API to. 
+    -   Make sure you already have added an environment using the apictl for the Choreo API-M environment you plan to import the API to. 
 
         If not, follow the steps in [Add an Environment]({{base_path}}/install-and-setup/setup//api-controller/getting-started-with-wso2-api-controller#add-an-environment).
 
@@ -38,7 +38,7 @@
 
         -   Response    
             ```go
-            Initializing a new WSO2 API Manager project in /home/user/work/SampleAPI
+            Initializing a new Choreo API Manager project in /home/user/work/SampleAPI
             Project initialized
             Open README file to learn more
             ```
@@ -72,7 +72,7 @@
         -   Response
 
             ```go
-            Initializing a new WSO2 API Manager project in /home/user/work/PetstoreAPI
+            Initializing a new Choreo API Manager project in /home/user/work/PetstoreAPI
             Project initialized
             Open README file to learn more
             ```
@@ -145,7 +145,7 @@
 
             
         !!! note
-            You can define WSO2 API-M supported open API extensions for an API when defining a Swagger2 or OpenAPI3 specification to generate an API. These extensions can be used to define endpoint configurations, runtime configurations, resource level throttling, and API level throttling, transport-level security, CORS configurations and response cache configurations. The list of APIM supported OpenAPI extensions is as follows.
+            You can define Choreo API-M supported open API extensions for an API when defining a Swagger2 or OpenAPI3 specification to generate an API. These extensions can be used to define endpoint configurations, runtime configurations, resource level throttling, and API level throttling, transport-level security, CORS configurations and response cache configurations. The list of APIM supported OpenAPI extensions is as follows.
 
             <table>
                 <tbody>
@@ -360,7 +360,7 @@
     | Field                                        | Description                                             |
     |----------------------------------------------|---------------------------------------------------------|
     | `name`| The name of API without spaces.                         |
-    | `context`| Context of the API in WSO2 API-M with a leading slash. |
+    | `context`| Context of the API in Choreo API-M with a leading slash. |
     | `production_endpoints` | Production endpoints for API.                            |
     | `sandbox_endpoints`| Sandbox endpoint for API.                               |
 
@@ -464,7 +464,7 @@ After editing the mandatory fields in the API Project, you can import the API to
     !!! note
         **Changes to the import command with the revision support for APIs**  
         
-        - From WSO2 API-M 4.0.0 onwards, you have to create a new revision in order to deploy an API in a Gateway environment and 
+        - From Choreo API-M 4.0.0 onwards, you have to create a new revision in order to deploy an API in a Gateway environment and 
             **only a revision can be deployed in a Gateway environment**. 
         - With the import command of the apictl, if the API project has specified the deployment environments, the import 
             will first **update the current API of the API**.

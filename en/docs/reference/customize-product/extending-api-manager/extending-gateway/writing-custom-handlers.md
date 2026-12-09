@@ -50,7 +50,7 @@ Let's see what each handler does:
 ### Using APILogMessageHandler
 
 Message logging is handled by `APIManagerExtensionHandler`. `APILogMessageHandler` is a sample handler that comes with 
-WSO2 API Manager that can be used for logging.
+Choreo API Manager that can be used for logging.
 
 <div class="admonition info">
     <p class="admonition-title">Info</p>
@@ -124,7 +124,7 @@ extra security, logging database invocation or something else. This custom handl
 Let's see how you can write a custom handler and apply it to the API Manager. In this example, we extend the 
 authentication handler. Make sure your custom handler name is not the same as the name of an existing handler.
 
-WSO2 API Manager provides the OAuth2 bearer token as its default authentication mechanism. A sample implementation 
+Choreo API Manager provides the OAuth2 bearer token as its default authentication mechanism. A sample implementation 
 is <a href="{{base_path}}/assets/attachments/learn/api-authentication-handler.java" download>here</a>. Similarly, you can extend the API Manager to 
 support any custom authentication mechanism by writing your own authentication handler class.
 

@@ -1,11 +1,11 @@
 # Secure APIs with Legacy API Keys
 
 !!! warning "Deprecated"
-    Legacy API Keys are deprecated from WSO2 API Manager 4.7.0 onwards. It is recommended to use [API Keys]({{base_path}}/api-security/runtime/api-authentication/secure-apis-using-api-keys/) instead, which provide tighter security by scoping each key to a specific API. If you want to move to the new model, see [Migrating to the New API Key Feature](#migrating-to-the-new-api-key-feature).
+    Legacy API Keys are deprecated from Choreo API Manager 4.7.0 onwards. It is recommended to use [API Keys]({{base_path}}/api-security/runtime/api-authentication/secure-apis-using-api-keys/) instead, which provide tighter security by scoping each key to a specific API. If you want to move to the new model, see [Migrating to the New API Key Feature](#migrating-to-the-new-api-key-feature).
 
-A Legacy API key is the simplest form of application-based security that you can configure for an API. You can obtain a Legacy API key for a client application from WSO2 API Manager's Developer Portal, via the UI, or via REST APIs. Thereafter, the client application can use the API key to invoke the APIs that are secured with the API key security scheme.
+A Legacy API key is the simplest form of application-based security that you can configure for an API. You can obtain a Legacy API key for a client application from Choreo API Manager's Developer Portal, via the UI, or via REST APIs. Thereafter, the client application can use the API key to invoke the APIs that are secured with the API key security scheme.
 
-WSO2 API Manager uses an opaque token as the Legacy API key, and this opaque token is generated via the Developer Portal without communicating with the Key Manager.
+Choreo API Manager uses an opaque token as the Legacy API key, and this opaque token is generated via the Developer Portal without communicating with the Key Manager.
 
 When an API is invoked specifying a Legacy API key as the authentication method, the APIM Gateway performs the following two basic validations.
 
@@ -13,15 +13,15 @@ When an API is invoked specifying a Legacy API key as the authentication method,
 - IP and referrer validation
 
 !!! info
-      API keys, generated within the WSO2 API Manager developer portal without direct key manager communication, cannot be directly forwarded to the backend through the API Gateway for API requests. To grant backends access to user, application specific attributes during API calls, enable backend JWT generation. For detailed instructions on how to enable and utilize backend JWT generation for passing end-user attributes to the backend via the API Gateway, refer to [Passing End-User Attributes to the Backend via API Gateway]({{base_path}}/api-gateway/passing-enduser-attributes-to-the-backend-via-api-gateway/).
+      API keys, generated within the Choreo API Manager developer portal without direct key manager communication, cannot be directly forwarded to the backend through the API Gateway for API requests. To grant backends access to user, application specific attributes during API calls, enable backend JWT generation. For detailed instructions on how to enable and utilize backend JWT generation for passing end-user attributes to the backend via the API Gateway, refer to [Passing End-User Attributes to the Backend via API Gateway]({{base_path}}/api-gateway/passing-enduser-attributes-to-the-backend-via-api-gateway/).
 
 ## Validation of API subscriptions
 
-Subscription Validation is a mandatory step in the Legacy API key validation process. When an API is invoked using a Legacy API key, the WSO2 API Manager checks the Legacy API key against the subscription details associated with both the API and the corresponding application. Without successful subscription validation, the API call will be rejected.
+Subscription Validation is a mandatory step in the Legacy API key validation process. When an API is invoked using a Legacy API key, the Choreo API Manager checks the Legacy API key against the subscription details associated with both the API and the corresponding application. Without successful subscription validation, the API call will be rejected.
 
 ## Using Legacy API key to secure an API
 
-Follow the instructions below to use Legacy API key Authentication in WSO2 API Manager.
+Follow the instructions below to use Legacy API key Authentication in Choreo API Manager.
 
 The legacy API key option is disabled by default and can be enabled by adding the following configuration  to the `<APIM-HOME>/repository/conf/deployment.toml`
 
@@ -84,7 +84,7 @@ Invoke the API using the API key. You can use either of the following methods to
 
 After issuing a Legacy API key for an application, it can be used by anyone to invoke an API subscribed to the application. However, if an unauthorized party gets hold of the token, they can create unnecessary invocations to the APIs. To prevent this issue, you can define the authorized parties when generating a token. 
 
-WSO2 API Manager allows Legacy API keys to be restricted based on two approaches.
+Choreo API Manager allows Legacy API keys to be restricted based on two approaches.
 
 ### 1) IP address restriction
 

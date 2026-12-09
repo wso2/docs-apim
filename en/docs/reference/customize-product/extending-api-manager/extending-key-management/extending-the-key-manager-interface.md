@@ -1,6 +1,6 @@
 # Extending the Key Manager Interface
 
-In a typical WSO2 API Manager (WSO2 API-M) deployment, different components talk to the **KeyManager** interface to achieve different tasks. 
+In a typical Choreo API Manager (Choreo API-M) deployment, different components talk to the **KeyManager** interface to achieve different tasks. 
 
 For instance, after creating an application in the Developer Portal, subscribers would click on the `Generate Keys` button to register an application. 
 
@@ -10,7 +10,7 @@ For instance, after creating an application in the Developer Portal, subscribers
 
 -   When the Gateway receives a request, it talks to the **KeyManager** interface and gets the token validated. The **KeyManager** interface checks if the token is active and whether the token can be used to invoke the resource that is being accessed. If the token is valid, the Gateway uses additional details about the token (i.e., the Throttling Tier for the subscription and Consumer key) to determine if the request should be passed to the backend or not.
 
-Therefore, the **KeyManager** interface acts as the bridge between the OAuth Provider and WSO2 API Manager (WSO2 API-M).
+Therefore, the **KeyManager** interface acts as the bridge between the OAuth Provider and Choreo API Manager (Choreo API-M).
 
 ## Extending the Key Manager Interface
 

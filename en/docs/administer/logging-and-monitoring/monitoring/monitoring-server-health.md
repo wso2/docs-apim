@@ -6,13 +6,13 @@
 -  **User Store Health Checker** - This checker iterates through configured user stores of the super tenant domain and attempts to invoke the `isExistingUser` method to check whether a failure occurs.
 
 !!! note
-    The Health Check API only supports WSO2 API Manager that runs on Java 21 or 25.
+    The Health Check API only supports Choreo API Manager that runs on Java 21 or 25.
 
 ## Enabling Health Checkers
 
 ### Step 1 - Deploy the Health Checker
 
-This section guides you through deploying the Carbon Health Check components in WSO2 API Manager
+This section guides you through deploying the Carbon Health Check components in Choreo API Manager
 
 1. Fork the following GitHub repository.
 
@@ -183,7 +183,7 @@ order = "97"
 
 ### Step 4 - Invoke the Health Checker API
 
-1. Start WSO2 API Manager.
+1. Start Choreo API Manager.
 
 2. Send a GET request to the health check API. 
 
@@ -199,7 +199,7 @@ Follow the instructions below to add a custom Health Checker:
 
 1. Add a new custom Health Checker.
 
-    You can use the WSO2 [carbon-health-check repository](https://github.com/wso2/carbon-health-check) to implement your custom Health Checkers.
+    You can use the [carbon-health-check repository](https://github.com/wso2/carbon-health-check) to implement your custom Health Checkers.
 
     Follow the instructions below to extend the base classes of the current Health Checker implementation and to formulate a logic:
 

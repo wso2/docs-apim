@@ -2,7 +2,7 @@
 
 The new configuration model based on the toml format is introduced from API Manager 3.0.0 onwards. In older versions of the product, users had to modify different configuration files depending on the components related to the specific feature they were configuring. With this update, all configuration files have been merged to make configurations easier. Therefore, the `<API-M_HOME>/repository/conf/deployment.toml` file is the single source used to configure and tune the various features in API Manager.
 
-This document describes all the configuration parameters that are used in WSO2 API Manager. 
+This document describes all the configuration parameters that are used in Choreo API Manager. 
 
 ## Instructions for use
 
@@ -100,9 +100,9 @@ disable_restart_from_ui = false</code></pre>
                                         
                                     </div>
                                     <div class="param-description">
-                                        <p>Port offset allows you to run multiple WSO2 products, multiple instances of a WSO2 product, or multiple WSO2 product clusters on the same server or virtual machine (VM). 
+                                        <p>Port offset allows you to run multiple Choreo Labs products, multiple instances of a product, or multiple product clusters on the same server or virtual machine (VM). 
 
- Port offset defines the number by which all ports defined in the runtime such as the HTTP/S ports will be offset. For example, if the default HTTP port is 9443 and the port offset is 1, the effective HTTP port will be 9444. Therefore, for each additional WSO2 product instance, set the port offset to a unique value so that they can all run on the same server without any port conflicts.</p>
+ Port offset defines the number by which all ports defined in the runtime such as the HTTP/S ports will be offset. For example, if the default HTTP port is 9443 and the port offset is 1, the effective HTTP port will be 9444. Therefore, for each additional product instance, set the port offset to a unique value so that they can all run on the same server without any port conflicts.</p>
                                     </div>
                                 </div>
                             </div><div class="param">
@@ -1958,7 +1958,7 @@ expiry_time = "900s"
                                         
                                     </div>
                                     <div class="param-description">
-                                        <p>Enable the gateway token cache. WSO2 recommends to enable this feature by default. The token validation request checks with the cached value.</p>
+                                        <p>Enable the gateway token cache. Choreo Labs recommends to enable this feature by default. The token validation request checks with the cached value.</p>
                                     </div>
                                 </div>
                             </div><div class="param">
@@ -2091,7 +2091,7 @@ expiry_time = "15m"</code></pre>
                                         
                                     </div>
                                     <div class="param-description">
-                                        <p>Enable the Key Manager token cache. The token validation request checks with the value cached at the Key Manager. At any given time you should only have one cache enabled, which is either the Key Manager cache or the API Gateway cache. WSO2 does not recommend using both caches at the same time.</p>
+                                        <p>Enable the Key Manager token cache. The token validation request checks with the value cached at the Key Manager. At any given time you should only have one cache enabled, which is either the Key Manager cache or the API Gateway cache. Choreo Labs does not recommend using both caches at the same time.</p>
                                     </div>
                                 </div>
                             </div><div class="param">
@@ -4374,7 +4374,7 @@ organization = "carbon.super"
                                         
                                     </div>
                                     <div class="param-description">
-                                        <p>The gateway's registration token, in <code>&lt;token-id&gt;.&lt;plain-token&gt;</code> format. Choose any value for <code>&lt;token-id&gt;</code> (for example a UUID) and <code>&lt;plain-token&gt;</code> (for example a random string) - this token is defined here, not copied from the Admin Portal. Configure the same value as <code>GATEWAY_REGISTRATION_TOKEN</code> on the gateway. Reference it with WSO2's <code>$env{...}</code> syntax (as shown above) rather than a literal value in <code>deployment.toml</code>, especially when <code>deployment.toml</code> is checked into version control.</p>
+                                        <p>The gateway's registration token, in <code>&lt;token-id&gt;.&lt;plain-token&gt;</code> format. Choose any value for <code>&lt;token-id&gt;</code> (for example a UUID) and <code>&lt;plain-token&gt;</code> (for example a random string) - this token is defined here, not copied from the Admin Portal. Configure the same value as <code>GATEWAY_REGISTRATION_TOKEN</code> on the gateway. Reference it with the <code>$env{...}</code> syntax (as shown above) rather than a literal value in <code>deployment.toml</code>, especially when <code>deployment.toml</code> is checked into version control.</p>
                                     </div>
                                 </div>
                             </div><div class="param">
@@ -8342,7 +8342,7 @@ delay = "60"</code></pre>
                 <div class="superfences-content">
                     <div class="mb-config-example">
 <pre><code class="toml">[multi_tenancy.cloud_services]
-name = "WSO2 API Manager"
+name = "Choreo API Manager"
 default = true
 key = "AM"
 label = "API Manager"
@@ -9424,7 +9424,7 @@ re_indexing = 1</code></pre>
                                         </div>
                                     </div>
                                     <div class="param-description">
-                                        <p>Enable registry indexing, which indexes the APIs in the registry. Required only to be true on the API Publisher and Developer Portal nodes. WSO2 recommends disabling this on other nodes (Gateways, Traffic Managers, and Key Managers).</p>
+                                        <p>Enable registry indexing, which indexes the APIs in the registry. Required only to be true on the API Publisher and Developer Portal nodes. Choreo Labs recommends disabling this on other nodes (Gateways, Traffic Managers, and Key Managers).</p>
                                     </div>
                                 </div>
                             </div><div class="param">
@@ -16135,7 +16135,7 @@ UserCoreCacheTimeOut = 5 </code></pre>
                                         
                                     </div>
                                     <div class="param-description">
-                                        <p>Controls the number of users listed in the user store of a WSO2 product. This is useful when you have a large number of users and don't want to list them all. Setting this property to 0 displays all users.</p>
+                                        <p>Controls the number of users listed in the user store of the product. This is useful when you have a large number of users and don't want to list them all. Setting this property to 0 displays all users.</p>
                                     </div>
                                 </div>
                             </div><div class="param">
@@ -16173,7 +16173,7 @@ UserCoreCacheTimeOut = 5 </code></pre>
                                         
                                     </div>
                                     <div class="param-description">
-                                        <p>The username used to connect to the database and perform various operations. This user does not have to be an administrator in the user store or have an administrator role in the WSO2 product that you are using, but this user MUST have permissions to read the user list and users' attributes and to perform search operations on the user store. The value you specify is used as the DN ( Distinguish Name ) attribute of the user. This property is mandatory.</p>
+                                        <p>The username used to connect to the database and perform various operations. This user does not have to be an administrator in the user store or have an administrator role in the product that you are using, but this user MUST have permissions to read the user list and users' attributes and to perform search operations on the user store. The value you specify is used as the DN ( Distinguish Name ) attribute of the user. This property is mandatory.</p>
                                     </div>
                                 </div>
                             </div><div class="param">
@@ -16894,7 +16894,7 @@ key_password = "wso2carbon"</code></pre>
                             <code>[custom_keystore.APIKeyKeyStore]</code>
                             
                             <p>
-                                This includes configuration for custom Keystores in WSO2 API Manager 
+                                This includes configuration for custom Keystores in Choreo API Manager 
                             </p>
                         </div>
                         <div class="params-wrap">
@@ -16990,7 +16990,7 @@ key_password = "wso2carbon"</code></pre>
                                         
                                     </div>
                                     <div class="param-description">
-                                        <p>The private key password of the Keystore (WSO2 recommends that you maintain the identical Keystore password and key password due to known limitations).</p>
+                                        <p>The private key password of the Keystore (Choreo Labs recommends that you maintain the identical Keystore password and key password due to known limitations).</p>
                                     </div>
                                 </div>
                             </div>
@@ -18113,7 +18113,7 @@ queue_capacity = 50</code></pre>
                             <code>[synapse_artifact_generator_pool]</code>
                             
                             <p>
-                                This configuration is available from WSO2 API Manager (API-M) 4.0 - update level 368 onwards. Defines the settings for the dedicated thread pool used for parallel synapse artifact generation. Proper tuning of these parameters is recommended based on the Control Plane server's hardware (CPU cores, memory) and the expected load (number of APIs, artifact size).
+                                This configuration is available from Choreo API Manager (API-M) 4.0 - update level 368 onwards. Defines the settings for the dedicated thread pool used for parallel synapse artifact generation. Proper tuning of these parameters is recommended based on the Control Plane server's hardware (CPU cores, memory) and the expected load (number of APIs, artifact size).
                             </p>
                         </div>
                         <div class="params-wrap">
@@ -18346,7 +18346,7 @@ retry_max_attempts = 2
                             <code>[apim.aws_lambda]</code>
                             
                             <p>
-                                Configures the AWS Lambda backend integration for WSO2 API Manager.
+                                Configures the AWS Lambda backend integration for Choreo API Manager.
                             </p>
                         </div>
                         <div class="params-wrap">
@@ -18888,7 +18888,7 @@ disable_account_confirmation_validation_handler = false</code></pre>
                             <code>[authentication_policy]</code>
                             
                             <p>
-                                Defines the authentication policy settings for WSO2 API Manager.
+                                Defines the authentication policy settings for Choreo API Manager.
                             </p>
                         </div>
                         <div class="params-wrap">

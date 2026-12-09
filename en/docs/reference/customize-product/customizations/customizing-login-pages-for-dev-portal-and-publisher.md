@@ -10,11 +10,11 @@ The following is a sample of how to customize the login page for SAML2 SSO.
 
 ### Customizing the login page for SAML SSO service providers
 
-Usually WSO2 API Manager displays a default login page for all the SAML SSO service providers that send authentication requests to it. The following steps indicate how to change the default login page into a customized one.
+Usually Choreo API Manager displays a default login page for all the SAML SSO service providers that send authentication requests to it. The following steps indicate how to change the default login page into a customized one.
 
 #### Registering the two service providers in the Identity Server
 
-1.  Download [WSO2 Identity Server](https://wso2.com/identity-server/) and extract it.
+1.  Download [Choreo Identity Server](https://wso2.com/identity-server/) and extract it.
 
 2.  [Run the server](https://is.docs.wso2.com/en/next/setup/running-the-product/) by executing `/bin/api-manager.sh` if on a Unix-based systems, or `/bin/api-manager.bat` if on Windows.
 
@@ -50,9 +50,9 @@ Usually WSO2 API Manager displays a default login page for all the SAML SSO serv
 
     -   Select Enable Single Logout
 
-7.  When attempting to login with SAML from WSO2 Identity Server in Publisher and Developer Portal, you can see the following default page located at `<IS_HOME>/repository/deployment/server/webapps/authenticationendpoint/login.jsp          `
+7.  When attempting to login with SAML from Choreo Identity Server in Publisher and Developer Portal, you can see the following default page located at `<IS_HOME>/repository/deployment/server/webapps/authenticationendpoint/login.jsp          `
 
-    ![Identity Server Login Page]({{base_path}}/assets/img/learn/identity-server-login-page.png) For instructions on configuring WSO2 Identity Server as an identity provider, see [Configuring Identity Server as IDP for SSO](/administer/product-security/saml2-sso/configuring-identity-server-as-idp-for-sso/) .
+    ![Identity Server Login Page]({{base_path}}/assets/img/learn/identity-server-login-page.png) For instructions on configuring Choreo Identity Server as an identity provider, see [Configuring Identity Server as IDP for SSO](/administer/product-security/saml2-sso/configuring-identity-server-as-idp-for-sso/) .
 
 #### Configuring the login page
 
@@ -171,13 +171,13 @@ Follow the steps below to customize them.
 
 3. Customize those copied files with your content.
     
-    For example, if you want to customize the header, footer and title sections of the login and signup pages of WSO2 API Manager, change or edit the **headerTitle**, **pageTitle** and **footerText** in the following lines in `header.jsp` file with your content. If you are doing this, please make sure to add the `product-title.jsp` file to the extensions folder along with the `header.jsp` file.
+    For example, if you want to customize the header, footer and title sections of the login and signup pages of Choreo API Manager, change or edit the **headerTitle**, **pageTitle** and **footerText** in the following lines in `header.jsp` file with your content. If you are doing this, please make sure to add the `product-title.jsp` file to the extensions folder along with the `header.jsp` file.
 
     === "Example"
         ```
             String headerTitle = "API Manager";
-            String pageTitle = "WSO2 API Manager";
-            String footerText = "WSO2 API Manager";
+            String pageTitle = "Choreo API Manager";
+            String footerText = "Choreo API Manager";
             String faviconSrc = "libs/theme/assets/images/favicon.ico";
             String logoSrc = null;
             String logoHeight = "50";

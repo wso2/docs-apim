@@ -10,7 +10,7 @@ In the Developer Portal, these APIs will be the labelled as **PRE-RELEASED** and
 
 [![PRE-RELEASED to Developer Portal]({{base_path}}/assets/img/learn/prototype-api/prototype-api-devportal.png){: style="width:80%"}]({{base_path}}/assets/img/learn/prototype-api/prototype-api-devportal.png)
 
-WSO2 API Manager allows prototyping an API at two different stages. 
+Choreo API Manager allows prototyping an API at two different stages. 
 
 - At an initial stage, before implementing the actual backend, the backend responses can be mocked by changing the **Endpoint Type** of the Prototype API to **Mock Implementation**. You can use these APIs to get feedback before you start implementing the actual service.
 

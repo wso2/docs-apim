@@ -2,7 +2,7 @@
 
 You can view the Documents added to an API via the Developer Portal by following the below steps.
 
-1. Sign in to the WSO2 Developer Portal and click on the PizzaShackAPI version 1.0.0 API.
+1. Sign in to the Developer Portal and click on the PizzaShackAPI version 1.0.0 API.
 
      `https://<hostname>:9443/devportal`
 

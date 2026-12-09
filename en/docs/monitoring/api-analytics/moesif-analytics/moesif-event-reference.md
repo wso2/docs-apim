@@ -1,6 +1,6 @@
 # Analytics Event Reference
 
-WSO2 API Manager generates two types of analytics events that are sent to Moesif. This page lists the
+Choreo API Manager generates two types of analytics events that are sent to Moesif. This page lists the
 parameters carried by each.
 
 !!! note

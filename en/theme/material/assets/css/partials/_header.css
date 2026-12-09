@@ -41,7 +41,7 @@
 .md-header__topic {
   font-size: .8rem;
   position: relative;
-  top: -2px;
+  top: 0;
   left: -8px;
   transform: none !important;
   opacity: 1 !important;

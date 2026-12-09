@@ -1,22 +1,22 @@
 # Overview
 
-WSO2 API Manager enables you to expose and manage APIs across multiple gateway runtimes through a unified control plane. This single control plane model allows organizations to design, publish, govern, and secure APIs centrally, while deploying them to gateway runtimes that best align with their infrastructure, compliance, and operational needs.
+Choreo API Manager enables you to expose and manage APIs across multiple gateway runtimes through a unified control plane. This single control plane model allows organizations to design, publish, govern, and secure APIs centrally, while deploying them to gateway runtimes that best align with their infrastructure, compliance, and operational needs.
 
 With this capability, you can seamlessly work with different gateway types without compromising on governance, visibility, or lifecycle control.
 
 Supported gateway types include:
 
-- **Platform Gateway** – A lightweight, WSO2 gateway distribution that connects a self-hosted runtime to the API Manager Control Plane for centrally managed hybrid deployments.
-- **Classic Gateway (Universal)** – The traditional WSO2 API Manager gateway runtime with Synapse-based mediation and gateway capabilities.
+- **Platform Gateway** – A lightweight gateway distribution that connects a self-hosted runtime to the API Manager Control Plane for centrally managed hybrid deployments.
+- **Classic Gateway (Universal)** – The traditional Choreo API Manager gateway runtime with Synapse-based mediation and gateway capabilities.
 - **Third-Party Gateways** – Integration with supported external gateways, enabling centralized management of APIs deployed across heterogeneous environments.
 
 ---
 
-## WSO2 Gateways
+## Choreo Gateways
 
-WSO2 Gateways provide self-hosted runtimes that allow you to deploy APIs within your own infrastructure while maintaining centralized control from the API Manager control plane.
+Choreo Gateways provide self-hosted runtimes that allow you to deploy APIs within your own infrastructure while maintaining centralized control from the API Manager control plane.
 
-The **Platform Gateway** is designed for the WSO2 API Platform experience. It is a runtime that is registered from the Admin Portal, making it suitable for hybrid deployments where the runtime remains close to your services while management stays centralized.
+The **Platform Gateway** is designed for the Choreo API Platform experience. It is a runtime that is registered from the Admin Portal, making it suitable for hybrid deployments where the runtime remains close to your services while management stays centralized.
 
 The **Classic Gateway (Universal)** is the established API Manager gateway runtime. It is suitable when you need the traditional gateway behavior and Synapse-based mediation capabilities documented under Classic Gateway.
 
@@ -27,18 +27,18 @@ This model is ideal for organizations that require:
 - Isolation across network boundaries
 - Flexible deployment topologies (VM, Docker, Kubernetes)
 
-With WSO2 Gateways, you get the best of both worlds: **centralized API management** and **localized runtime execution**.
+With Choreo Gateways, you get the best of both worlds: **centralized API management** and **localized runtime execution**.
 
 For more information, see:
 
-- [Getting Started with WSO2 Platform Gateway]({{base_path}}/api-gateway/platform-gateway/getting-started/)
-- [Getting Started with WSO2 Classic Gateway]({{base_path}}/api-gateway/overview-of-the-api-gateway/)
+- [Getting Started with Platform Gateway]({{base_path}}/api-gateway/platform-gateway/getting-started/)
+- [Getting Started with Classic Gateway]({{base_path}}/api-gateway/overview-of-the-api-gateway/)
 
 ---
 
 ## Third-Party Gateways
 
-WSO2 API Manager also supports a federated gateway model, allowing you to manage APIs deployed on supported external gateway platforms.
+Choreo API Manager also supports a federated gateway model, allowing you to manage APIs deployed on supported external gateway platforms.
 
 This approach enables organizations to:
 
@@ -54,4 +54,4 @@ For more information, see:
 
 ## Related tutorials
 
-- [WSO2's Centralized API Management: The Single Control Plane for Multiple Gateways]({{base_path}}/tutorials/single-control-plane-for-multiple-gateways/)
+- [Choreo's Centralized API Management: The Single Control Plane for Multiple Gateways]({{base_path}}/tutorials/single-control-plane-for-multiple-gateways/)

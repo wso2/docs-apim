@@ -1,8 +1,8 @@
 # Publish Through Multiple API Gateways
 
-If you need to distribute the Gateway load that comes in, you can configure multiple API Gateway environments in WSO2 API Manager to publish to a single Developer Portal. This helps you to distribute the API Gateway load to multiple nodes and also gives you some logical separation (e.g., production vs. sandbox) between the APIs in the Developer Portal. When you publish an API through multiple Gateway environments, the APIs in the API Developer Portal will have different server hosts and ports.
+If you need to distribute the Gateway load that comes in, you can configure multiple API Gateway environments in Choreo API Manager to publish to a single Developer Portal. This helps you to distribute the API Gateway load to multiple nodes and also gives you some logical separation (e.g., production vs. sandbox) between the APIs in the Developer Portal. When you publish an API through multiple Gateway environments, the APIs in the API Developer Portal will have different server hosts and ports.
 
-In the following guide, let's set up three (3) WSO2 API Manager (WSO2 API-M) instances on the same server. 
+In the following guide, let's set up three (3) Choreo API Manager (Choreo API-M) instances on the same server. 
 
 -   **Instance 1** : Acts as the node that provides the Control Plane functionality, such as the Publisher, Developer Portal, and the Key Manager functionality.
 -   **Instance 2** : Acts as a production Gateway node.
@@ -286,13 +286,13 @@ Carry out the following instructions in the **second** and the **third** instanc
 
 ## Step 3 - Start the instances
 
-Start all the WSO2 API-M instances.
+Start all the Choreo API-M instances.
 
 Make sure to start instance 1 first before starting the other two instances.
 
 ## Step 4 - Publish an API via Multiple API Gateways
 
-1.  Sign in to the API Publisher in the **first** WSO2 API-M instance and click to edit an API.
+1.  Sign in to the API Publisher in the **first** Choreo API-M instance and click to edit an API.
 
 2.  Click **Deployments** and click **Deploy New Revision**.
 

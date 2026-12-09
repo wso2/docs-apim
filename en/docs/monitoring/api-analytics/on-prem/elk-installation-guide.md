@@ -4,16 +4,16 @@
 
 ### Analytics Data flow
 
-The new On-Premise Analytics solution for WSO2 API Manager will publish analytics data into a log file and that file will be used as the source for the analytics solution.
+The new On-Premise Analytics solution for Choreo API Manager will publish analytics data into a log file and that file will be used as the source for the analytics solution.
 
-ELK based WSO2 API Manager On-Premise Analytics deployment architecture has 4 main components.
+ELK based Choreo API Manager On-Premise Analytics deployment architecture has 4 main components.
 
 1. Filebeats
 2. Logstash
 3. Elasticsearch
 4. Kibana
 
-This section will cover the steps required to configure the WSO2 API-M and then publish it to an external ELK cluster. 
+This section will cover the steps required to configure the Choreo API-M and then publish it to an external ELK cluster. 
 
 !!! note
     The solution is developed on ELK 8.1.0 and will only be supported in Kibana versions 8.0.0 and higher.
@@ -313,7 +313,7 @@ Operation and API Policies of the APIs/API Products are loaded to the Analytics 
 
 Elastic search supports several [authentication modes](https://www.elastic.co/guide/en/kibana/8.1/kibana-authentication.html#basic-authentication) ranging from basic authentication to Single sign-on with several identity providers.
 
-In this section, we mainly focus on configuring single-sign-on with WSO2 API Manager via OpenID Connect. If you are looking for other supported authentication providers, refer the [ElasticSearch documentation](https://www.elastic.co/guide/en/kibana/current/kibana-authentication.html#basic-authentication).
+In this section, we mainly focus on configuring single-sign-on with Choreo API Manager via OpenID Connect. If you are looking for other supported authentication providers, refer the [ElasticSearch documentation](https://www.elastic.co/guide/en/kibana/current/kibana-authentication.html#basic-authentication).
 
 !!! info
     Note that you can either configure Basic Authentication or SSO with OpenID Connect.
@@ -324,20 +324,20 @@ In this section, we mainly focus on configuring single-sign-on with WSO2 API Man
 ElasticSearch supports basic authentication via an internal user store. If you need to set up basic authentication in ElasticSearch and Kibana, refer the [ElasticSearch documentation](https://www.elastic.co/guide/en/elasticsearch/reference/7.17/security-minimal-setup.html).
 
 
-#### Configure Single-Sign-On with WSO2 API Manager via OpenID Connect
+#### Configure Single-Sign-On with Choreo API Manager via OpenID Connect
 
-ElasticSearch/Kibana deployment can be configured to enable Single-sign-on with WSO2 API Manager via OpenID Connect. To set up SSO with WSO2 API Manager, follow the steps given below.
+ElasticSearch/Kibana deployment can be configured to enable Single-sign-on with Choreo API Manager via OpenID Connect. To set up SSO with Choreo API Manager, follow the steps given below.
 
 
 !!! info "Prerequisite"
     To enable Single-sign-on security features in ELK, an [ElasticSearch Platinum subscription](https://www.elastic.co/subscriptions) is required.
 
 
-##### Configure a service provider at WSO2 API Manager
+##### Configure a service provider at Choreo API Manager
 
-To enable SSO with WSO2 API Manager, a service provider needs to be created. Follow the steps given below to create a service provider.
+To enable SSO with Choreo API Manager, a service provider needs to be created. Follow the steps given below to create a service provider.
 
-1. Login to the WSO2 API Manager management console via `https://<API-M_HOST>:9443/carbon`.
+1. Login to the Management Console via `https://<API-M_HOST>:9443/carbon`.
 2. From the **Main**, click **Add** under the **Service Providers** section.
     
     <a href="{{base_path}}/assets/img/analytics/cloud/service-providers.png"><img src="{{base_path}}/assets/img/analytics/cloud/service-providers.png" width="30%" alt=""></a>
@@ -393,12 +393,12 @@ xpack.security.authc.realms.oidc.oidc1:
 
 ##### Configure Role Mapping for Kibana dashboard
 
-Once the above steps are completed, role mapping needs to be configured in Kibana to allow WSO2 API Manager users to access the dashboards in Kibana. For that follow the steps mentioned below.
+Once the above steps are completed, role mapping needs to be configured in Kibana to allow Choreo API Manager users to access the dashboards in Kibana. For that follow the steps mentioned below.
 
 
-###### Create Users and Roles in WSO2 API Manager
+###### Create Users and Roles in Choreo API Manager
 
-1. Login to WSO2 API Manager management console via `https://<API-M_HOST>:9443/carbon`.
+1. Login to the Management Console via `https://<API-M_HOST>:9443/carbon`.
 
 2. From the **Main** menu in the left panel, click **Add** under the **Users and Roles** section.
 
@@ -438,7 +438,7 @@ Once the above steps are completed, role mapping needs to be configured in Kiban
 
     <a href="{{base_path}}/assets/img/analytics/cloud/login-elastic.png"><img src="{{base_path}}/assets/img/analytics/cloud/login-elastic.png" width="50%" alt=""></a>
 
-6. This will navigate to the WSO2 API Manager login page. Try login with the previously created user credentials.
+6. This will navigate to the Choreo API Manager login page. Try login with the previously created user credentials.
 
     <a href="{{base_path}}/assets/img/analytics/cloud/login-apim.png"><img src="{{base_path}}/assets/img/analytics/cloud/login-apim.png" width="50%" alt=""></a>
 

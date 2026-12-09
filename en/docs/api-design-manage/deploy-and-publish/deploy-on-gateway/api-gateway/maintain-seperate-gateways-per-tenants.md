@@ -2,7 +2,7 @@
 
 ## Overview
 
-In enterprise environments, organizations often require isolated API gateway infrastructure for different business units, departments, or customer segments. WSO2 API Manager's multi-tenant architecture combined with its flexible gateway deployment options enables you to maintain separate Classic Gateways for single or multiple tenants, providing enhanced security, performance isolation, and operational independence.
+In enterprise environments, organizations often require isolated API gateway infrastructure for different business units, departments, or customer segments. Choreo API Manager's multi-tenant architecture combined with its flexible gateway deployment options enables you to maintain separate Classic Gateways for single or multiple tenants, providing enhanced security, performance isolation, and operational independence.
 
 This approach allows you to:
 

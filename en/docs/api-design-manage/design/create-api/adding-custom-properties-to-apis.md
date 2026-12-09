@@ -21,7 +21,7 @@ After the custom properties have been added, you can [retrieve them from the API
 
 ### Add custom properties via the API Publisher
 
-1.  Sign in to the WSO2 API Publisher.
+1.  Sign in to the API Publisher.
       
       `https://<hostname>:9443/publisher`
       

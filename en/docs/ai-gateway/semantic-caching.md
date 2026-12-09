@@ -1,6 +1,6 @@
 # Semantic Caching
 
-The Semantic Cache is a custom policy for the WSO2 API Manager Classic Gateway that provides intelligent, meaning-based caching for AI requests. Unlike traditional caches that rely on exact matches, the Semantic Cache uses vector embeddings to identify and serve responses for semantically similar queries. This reduces latency, lowers costs associated with calling backend AI models, and improves overall API performance.
+The Semantic Cache is a custom policy for the Choreo API Manager Classic Gateway that provides intelligent, meaning-based caching for AI requests. Unlike traditional caches that rely on exact matches, the Semantic Cache uses vector embeddings to identify and serve responses for semantically similar queries. This reduces latency, lowers costs associated with calling backend AI models, and improves overall API performance.
 
 ## Features
 
@@ -79,7 +79,7 @@ You can optionally specify a `ttl` property to control the time-to-live for cach
 
 ## How to Use
 
-Follow these steps to integrate the Semantic Cache policy into your WSO2 API Manager AI APIs:
+Follow these steps to integrate the Semantic Cache policy into your Choreo API Manager AI APIs:
 
 1. Log in to the API Publisher Portal at `https://<host>:<port>/publisher`.
 2. Select the API you want to configure.

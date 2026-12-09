@@ -1,6 +1,6 @@
 # Publishing Integrations to the API Manager
 
-A REST API artifact you create from WSO2 Integration Studio is exposed to consumers when you run it on the Micro Integrator runtime. If you want to control and manage this API, and also expose it to an API marketplace where it becomes discoverable to a wider community of consumers, you need to publish this REST API to the API management layer (API-M runtime) of the product.
+A REST API artifact you create from Choreo Integration Studio is exposed to consumers when you run it on the Micro Integrator runtime. If you want to control and manage this API, and also expose it to an API marketplace where it becomes discoverable to a wider community of consumers, you need to publish this REST API to the API management layer (API-M runtime) of the product.
 
 Follow the steps given below to publish REST APIs from the Micro Integrator to the API-M runtime.
 
@@ -9,7 +9,7 @@ Follow the steps given below to publish REST APIs from the Micro Integrator to t
 
 ## Prerequisites
 
-Develop a REST API artifact using WSO2 Integration Studio. This is your integration service with the mediation logic that will run on the Micro Integrator.
+Develop a REST API artifact using Choreo Integration Studio. This is your integration service with the mediation logic that will run on the Micro Integrator.
 
 !!! Tip
     For instructions on creating a new integration service, use the following documentation: 
@@ -19,7 +19,7 @@ Develop a REST API artifact using WSO2 Integration Studio. This is your integrat
 
 ## Step 1 - Update the service metadata
 
-When you create a REST API artifact from WSO2 Integration Studio, a **resources** folder with metadata files is created as shown below. This metadata is used by the API management runtime to generate the API proxy for the service.
+When you create a REST API artifact from Choreo Integration Studio, a **resources** folder with metadata files is created as shown below. This metadata is used by the API management runtime to generate the API proxy for the service.
 
 <img src="{{base_path}}/assets/img/integrate/tutorials/service-catalog/metadata-folder-service-catalog.png" width="400">
 

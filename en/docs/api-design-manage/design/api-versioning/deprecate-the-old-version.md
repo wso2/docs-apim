@@ -6,7 +6,7 @@ When you publish a new version of an API, you have to maintain the old versions 
     For more details on the API lifecycle stages, see [API lifecycle]({{base_path}}/api-design-manage/design/lifecycle-management/api-lifecycle/).
 
 
-1.  Sign in to the WSO2 API Publisher as a user who has the `publisher` role assigned to themselves.
+1.  Sign in to the API Publisher as a user who has the `publisher` role assigned to themselves.
 
      `https://<hostname>:9443/publisher`
 

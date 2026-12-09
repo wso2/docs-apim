@@ -1,6 +1,6 @@
 # JSON Threat Protection for Classic Gateway
 
-The JSON threat protector in WSO2 API Manager validates the request body of the JSON message based on pre-configured to 
+The JSON threat protector in Choreo API Manager validates the request body of the JSON message based on pre-configured to 
 thwart payload attacks.
 
 ### Detecting vulnerabilities before parsing the message

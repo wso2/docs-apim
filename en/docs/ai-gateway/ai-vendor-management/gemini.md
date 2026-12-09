@@ -1,6 +1,6 @@
 # Gemini
 
-Gemini is a **default AI Service Provider** in WSO2 API Manager that allows you to integrate with Google's advanced language models. For more information about Gemini, see the [Gemini API Documentation](https://ai.google.dev/docs).
+Gemini is a **default AI Service Provider** in Choreo API Manager that allows you to integrate with Google's advanced language models. For more information about Gemini, see the [Gemini API Documentation](https://ai.google.dev/docs).
 
 ## Configuring Gemini
 

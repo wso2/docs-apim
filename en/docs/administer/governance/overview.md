@@ -1,4 +1,4 @@
-# WSO2 API Management Governance
+# Choreo API Management Governance
 
 Governing how artifacts such as APIs and MCP Servers are managed throughout their lifecycle has become a critical priority for many modern organizations. It encompasses a set of processes, practices, roles, and responsibilities aimed at ensuring the effective and efficient management of these artifacts. Establishing a governance strategy is essential for maintaining consistency, security, and compliance in artifact development, management, and consumption.
 
@@ -12,4 +12,4 @@ Such a governance strategy provides the following benefits:
 - **Discoverability and Reusability** – Facilitates artifact cataloging and reuse to minimize redundant development efforts.
 - **Business Agility** – Accelerates artifact delivery, helping organizations meet customer and partner needs efficiently.
 
-WSO2 API Manager provides a range of governance capabilities, and this section outlines how to use them for effective governance.
+Choreo API Manager provides a range of governance capabilities, and this section outlines how to use them for effective governance.

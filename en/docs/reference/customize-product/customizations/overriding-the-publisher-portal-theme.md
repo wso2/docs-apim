@@ -198,7 +198,7 @@ The following is the Publisher app theme object merging with the React Material 
     "warningColor": "#ffc439",
     "title": {
       "prefix": "[Devportal]",
-      "sufix": "- WSO2 APIM"
+      "sufix": "- Choreo APIM"
     }
   }
 }

@@ -1,4 +1,4 @@
-# Access WSO2 API Manager through a custom proxy path
+# Access Choreo API Manager through a custom proxy path
 
 Adding a custom proxy path is useful when you have a proxy server
 fronting your product server. In this scenario, the "custom proxy path"

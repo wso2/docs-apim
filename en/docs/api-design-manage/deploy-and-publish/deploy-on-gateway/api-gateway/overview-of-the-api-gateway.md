@@ -2,11 +2,11 @@
 
 [![API-M overview]({{base_path}}/assets/img/learn/apim-overview.png){: style="width:60%"}]({{base_path}}/assets/img/learn/apim-overview.png)
 
-**WSO2 Classic Gateway** provides a runtime and a backend component (an API proxy) for API calls. It secures, protects, manages, and scales API calls by intercepting API requests and applying policies, such as throttling and security, using handlers and managing API statistics.
+**Classic Gateway** provides a runtime and a backend component (an API proxy) for API calls. It secures, protects, manages, and scales API calls by intercepting API requests and applying policies, such as throttling and security, using handlers and managing API statistics.
 
 Upon validation of a policy, the Gateway passes Web service calls to the actual backend. If the service call is a token request, the Gateway passes it directly to the Key Manager.
 
-After the API Manager server has started, you can access the Gateway using the Management Console [https://localhost:9443/carbon](https://localhost:9443/carbon). If you need to integrate a monitoring and analytics component to WSO2 API Manager, you can do so by configuring WSO2 API Manager Analytics. This component provides reports, statistics, and graphs on the APIs deployed in WSO2 API Manager. You can then configure alerts to monitor these APIs and detect unusual activity, manage locations via Geolocation statistics and carry out a detailed analysis of the logs.
+After the API Manager server has started, you can access the Gateway using the Management Console [https://localhost:9443/carbon](https://localhost:9443/carbon). If you need to integrate a monitoring and analytics component to Choreo API Manager, you can do so by configuring Choreo API Manager Analytics. This component provides reports, statistics, and graphs on the APIs deployed in Choreo API Manager. You can then configure alerts to monitor these APIs and detect unusual activity, manage locations via Geolocation statistics and carry out a detailed analysis of the logs.
 
 !!! Info    
     Although the Classic Gateway contains integration features, it is recommended not to use it for integration-specific tasks. Use it only for Gateway functionality related to API invocations. For example, if you want to call external services (e.g., SAP), use a separate Micro Integrator cluster for this purpose.

@@ -1,7 +1,7 @@
 # Create and Publish an API with Sequence as a Backend
 
 When using a sequence as a backend, you can execute any mediation logic which acts as a backend to the **REST API**.
-WSO2 API Manager has integrated the support for invoking **REST API** with custom mediation logic through WSO2 API Gateway. Follow the steps below to create and publish an API with Sequence as a Backend.
+Choreo API Manager has integrated the support for invoking **REST API** with custom mediation logic through API Gateway. Follow the steps below to create and publish an API with Sequence as a Backend.
 
 ## Step 1 - Create a REST API
 

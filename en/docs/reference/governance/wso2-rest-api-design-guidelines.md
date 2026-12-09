@@ -1,4 +1,4 @@
-# WSO2 REST API Design Guidelines
+# REST API Design Guidelines
 
 A set of guidelines focused on enforcing uniformity in API style, including naming conventions, formatting, and documentation to ensure clarity and maintainability across all APIs.
 

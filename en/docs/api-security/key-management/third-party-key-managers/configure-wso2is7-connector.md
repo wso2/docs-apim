@@ -1,27 +1,27 @@
-# Configure WSO2 IS Key Manager
+# Configure Choreo IS Key Manager
 
-WSO2 API Manager supports multiple Key Managers. As a result, WSO2 API Manager is prepacked with an inbuilt resident Key Manager, and it has the inbuilt capability of configuring **WSO2 Identity Server 7.x** (WSO2 IS 7.x) as a Key Manager.
+Choreo API Manager supports multiple Key Managers. As a result, Choreo API Manager is prepacked with an inbuilt resident Key Manager, and it has the inbuilt capability of configuring **Choreo Identity Server 7.x** (Choreo IS 7.x) as a Key Manager.
 
 !!! Note
-    **Role Based Authorization** based on the [WSO2 Identity Server 7 Role Based Authorization model](https://is.docs.wso2.com/en/7.0.0/guides/authorization/api-authorization/api-authorization/) is supported from WSO2 Identity Server 7.0.0.65 update level onwards.
+    **Role Based Authorization** based on the [Choreo Identity Server 7 Role Based Authorization model](https://is.docs.wso2.com/en/7.0.0/guides/authorization/api-authorization/api-authorization/) is supported from Choreo Identity Server 7.0.0.65 update level onwards.
 
-## Things to Note When Using WSO2 IS 7.x as a Key Manager
+## Things to Note When Using Choreo IS 7.x as a Key Manager
 
-Data models of WSO2 API Manager {{site_version}} and WSO2 Identity Server 7.x are different. Therefore, when using WSO2 API Manager
-{{site_version}} with WSO2 Identity Server 7.x as the key manager,
+Data models of Choreo API Manager {{site_version}} and Choreo Identity Server 7.x are different. Therefore, when using Choreo API Manager
+{{site_version}} with Choreo Identity Server 7.x as the key manager,
 
-- **Tenant sharing has to be configured.** Please refer [**Tenant sharing between WSO2 API Manager and WSO2 IS 7.x**]({{base_path}}/administer/multitenancy/tenant-sharing-with-wso2is7/)
-- To configure WSO2 IS 7.x as default key manager please refer [**Configuring WSO2 IS 7.x as the default key manager**]({{base_path}}/administer/multitenancy/tenant-sharing-with-wso2is7/#configuring-wso2-is-7x-as-the-default-key-manager).
+- **Tenant sharing has to be configured.** Please refer [**Tenant sharing between Choreo API Manager and Choreo IS 7.x**]({{base_path}}/administer/multitenancy/tenant-sharing-with-wso2is7/)
+- To configure Choreo IS 7.x as default key manager please refer [**Configuring Choreo IS 7.x as the default key manager**]({{base_path}}/administer/multitenancy/tenant-sharing-with-wso2is7/#configuring-choreo-is-7x-as-the-default-key-manager).
 
 
-Follow the steps given below to configure WSO2 IS 7.x as a Key Manager component.
+Follow the steps given below to configure Choreo IS 7.x as a Key Manager component.
 
-## Step 1 - Configure WSO2 IS 7.x
+## Step 1 - Configure Choreo IS 7.x
 
-1. Download and install [WSO2 Identity Server 7.x](https://wso2.com/identity-server/).
+1. Download and install [Choreo Identity Server 7.x](https://wso2.com/identity-server/).
      
       If you downloaded the archive, extract it.
-     `<IS7_HOME>` refers to the root folder of the extracted WSO2 IS 7.x.
+     `<IS7_HOME>` refers to the root folder of the extracted Choreo IS 7.x.
    
       <div class="admonition tip">
       <p class="admonition-title">Tip</p>
@@ -58,23 +58,23 @@ Follow the steps given below to configure WSO2 IS 7.x as a Key Manager component
     !!! Note
         **Before you begin:**
 
-        You need to import the public certificate of the WSO2 Identity Server 7.x to the truststore of the WSO2 API Manager, and vice-versa. For information on importing the certificates, see the [Importing certificates to the truststore]({{base_path}}/install-and-setup/setup/security/configuring-keystores/keystore-basics/creating-new-keystores/#step-3-importing-certificates-to-the-truststore) guide.
+        You need to import the public certificate of the Choreo Identity Server 7.x to the truststore of the Choreo API Manager, and vice-versa. For information on importing the certificates, see the [Importing certificates to the truststore]({{base_path}}/install-and-setup/setup/security/configuring-keystores/keystore-basics/creating-new-keystores/#step-3-importing-certificates-to-the-truststore) guide.
 
 3. Download [notification.event.handlers-2.1.3.11.jar]({{base_path}}/assets/attachments/administer/wso2is.notification.event.handlers-2.1.3.11.jar) and add it to `<IS_HOME>/repository/components/dropins`
 
-4. Start WSO2 Identity Server 7.x with a port offset.
+4. Start Choreo Identity Server 7.x with a port offset.
    portOffset is required only if you are running both API-M and IS 7.x in the same JVM.
 
       `sh wso2server.sh -DportOffset=1`
 
-## Step 2 - Configure WSO2 API Manager
+## Step 2 - Configure Choreo API Manager
 
 !!! Note
-    Configuration values given in this section are based on the assumption that, WSO2 IS 7.x runs on the same JVM as WSO2 APIM, with a port offset of 1 (i.e: `localhost:9444`).
+    Configuration values given in this section are based on the assumption that, Choreo IS 7.x runs on the same JVM as Choreo APIM, with a port offset of 1 (i.e: `localhost:9444`).
 
-* Start WSO2 API Manager.
+* Start Choreo API Manager.
 
-      `<APIM_HOME>` refers to the root folder of the extracted WSO2 APIM.
+      `<APIM_HOME>` refers to the root folder of the extracted Choreo APIM.
 
 * Sign in to the Admin Portal. 
  
@@ -84,7 +84,7 @@ Follow the steps given below to configure WSO2 IS 7.x as a Key Manager component
 
 * Click **Key Managers**.
 * Click **Add Key Manager** to add the configuration related to a new Key Manager.
-* Enter a **Name** and **Display Name**, and select **WSO2 Identity Server 7** as the **Key Manager Type**.
+* Enter a **Name** and **Display Name**, and select **Choreo Identity Server 7** as the **Key Manager Type**.
 * Under the **Key Manager Endpoints** section, provide the following values:
 
     !!! Note
@@ -113,13 +113,13 @@ Follow the steps given below to configure WSO2 IS 7.x as a Key Manager component
     | Configuration                                           | Value                                                                                                                                                                                                                                                                                                               |
     |---------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
     | Authentication Type                                     | API Manager supports either Basic Authentication (username, password) or Mutual SSL (using server wide certificate or tenant wide certificate).                                                                                                                                                                     |
-    | Identity Username (for Mutual SSL only)                 | You must provide the tenant-qualified username of a user in WSO2 IS 7.x, belonging to the same tenant domain, who has the required permissions to invoke the DCR, Introspection, API Resource Management, and Roles APIs. The WSO2 IS 7.x uses this user to perform authorization when processing related requests. |
-    | Certificate Type (for Mutual SSL only)                  | - Server-wide: Uses an existing certificate trusted by both API Manager and WSO2 IS 7.x truststores. <br> - Tenant-wide: Allows uploading a new certificate that is already trusted by WSO2 IS 7.x.                                                                                                                 |
+    | Identity Username (for Mutual SSL only)                 | You must provide the tenant-qualified username of a user in Choreo IS 7.x, belonging to the same tenant domain, who has the required permissions to invoke the DCR, Introspection, API Resource Management, and Roles APIs. The Choreo IS 7.x uses this user to perform authorization when processing related requests. |
+    | Certificate Type (for Mutual SSL only)                  | - Server-wide: Uses an existing certificate trusted by both API Manager and Choreo IS 7.x truststores. <br> - Tenant-wide: Allows uploading a new certificate that is already trusted by Choreo IS 7.x.                                                                                                                 |
     | Username (for Basic Auth only)                          | `admin`                                                                                                                                                                                                                                                                                                             |
     | Password  (for Basic Auth only)                         | `admin`                                                                                                                                                                                                                                                                                                             |
-    | WSO2 Identity Server 7 API Resource Management Endpoint | `https://localhost:9444/api/server/v1/api-resources`                                                                                                                                                                                                                                                                |
-    | WSO2 Identity Server 7 Roles Endpoint                   | `https://localhost:9444/scim2/v2/Roles`                                                                                                                                                                                                                                                                             |
-    | Create roles in WSO2 Identity Server 7                  | Enable this if you need to create roles in WSO2 Identity Server 7.                                                                                                                                                                                                                                                  |
+    | Choreo Identity Server 7 API Resource Management Endpoint | `https://localhost:9444/api/server/v1/api-resources`                                                                                                                                                                                                                                                                |
+    | Choreo Identity Server 7 Roles Endpoint                   | `https://localhost:9444/scim2/v2/Roles`                                                                                                                                                                                                                                                                             |
+    | Create roles in Choreo Identity Server 7                  | Enable this if you need to create roles in Choreo Identity Server 7.                                                                                                                                                                                                                                                  |
 
 [![select mutual-tls as authentication type]({{base_path}}/assets/img/administer/wso2-is-7-select-mutualtls-auth-type.png)]({{base_path}}/assets/img/administer/wso2-is-7-select-mutualtls-auth-type.png)
 
@@ -127,25 +127,25 @@ Follow the steps given below to configure WSO2 IS 7.x as a Key Manager component
     When configuring a key manager manually, keep in mind to provide tenant qualified URLs
 
 
-## Role Creation in WSO2 Identity Server 7.x
+## Role Creation in Choreo Identity Server 7.x
 
 !!! Note
-    Enabling role creation according to this convention is supported from WSO2 API Manager 4.4.0.5 and WSO2 Identity Server 7.0.0.81 update levels onwards.
+    Enabling role creation according to this convention is supported from Choreo API Manager 4.4.0.5 and Choreo Identity Server 7.0.0.81 update levels onwards.
 
-By default, roles are **not** created in WSO2 Identity Server 7.x, and it is assumed that the roles will be manually created by the user in WSO2 Identity Server 7.x. 
+By default, roles are **not** created in Choreo Identity Server 7.x, and it is assumed that the roles will be manually created by the user in Choreo Identity Server 7.x. 
 
-You can enable role creation in WSO2 Identity Server 7.x by enabling the **Create roles in WSO2 Identity Server 7** option in the **Connector Configurations** section. 
+You can enable role creation in Choreo Identity Server 7.x by enabling the **Create roles in Choreo Identity Server 7** option in the **Connector Configurations** section. 
 
-The following property should be enabled in WSO2 Identity Server 7.x, to be able to create `system_primary_<roleName>` roles.
+The following property should be enabled in Choreo Identity Server 7.x, to be able to create `system_primary_<roleName>` roles.
 
 ```toml
 [role_mgt]
 allow_system_prefix_for_role = true
 ```
 
-When enabled, the following naming conventions are followed when creating/accessing roles in WSO2 IS 7.x, corresponding to the types of WSO2 APIM roles.
+When enabled, the following naming conventions are followed when creating/accessing roles in Choreo IS 7.x, corresponding to the types of Choreo APIM roles.
 
-| Type of role in WSO2 API Manager             | Naming convention in WSO2 IS 7.x                           |
+| Type of role in Choreo API Manager             | Naming convention in Choreo IS 7.x                           |
 |----------------------------------------------|------------------------------------------------------------|
 | _PRIMARY_ roles (eg: `manager`)              | `system_primary_<roleName>` (eg: `system_primary_manager`) |
 | _Internal_ roles (eg: `Internal/publisher`)  | `<roleName>` (eg: `publisher`)                             |
@@ -154,22 +154,22 @@ When enabled, the following naming conventions are followed when creating/access
     **_Application_ roles** are not used.
 
 !!! note "Scope names containing `/`"
-    Scopes with `/` in the name cannot be updated or deleted in WSO2 IS 7.x by default. To manage them, tick **Manage scopes using the scope ID** under **Connector Configurations**.
+    Scopes with `/` in the name cannot be updated or deleted in Choreo IS 7.x by default. To manage them, tick **Manage scopes using the scope ID** under **Connector Configurations**.
 
     This requires the following U2 update levels:
 
     | Product                                     | Minimum U2 update level |
     |---------------------------------------------|-------------------------|
-    | WSO2 API Manager 4.7.0 (`wso2am`)           | 4.7.0.18                |
-    | WSO2 API Control Plane 4.7.0 (`wso2am-acp`) | 4.7.0.18                |
-    | WSO2 Identity Server 7.0.0                  | 7.0.0.177               |
-    | WSO2 Identity Server 7.1.0                  | 7.1.0.51                |
-    | WSO2 Identity Server 7.2.0                  | 7.2.0.18                |
-    | WSO2 Identity Server 7.3.0 and later        | Available from GA       |
+    | Choreo API Manager 4.7.0 (`wso2am`)           | 4.7.0.18                |
+    | API Control Plane 4.7.0 (`wso2am-acp`) | 4.7.0.18                |
+    | Choreo Identity Server 7.0.0                  | 7.0.0.177               |
+    | Choreo Identity Server 7.1.0                  | 7.1.0.51                |
+    | Choreo Identity Server 7.2.0                  | 7.2.0.18                |
+    | Choreo Identity Server 7.3.0 and later        | Available from GA       |
 
 ## UserInfo Endpoint
 
 The **UserInfo Endpoint** allows clients to verify the identity of the end-user based on the authentication performed by an authorization server, as well as to obtain basic profile information about the end-user. One of the following can be used as the **UserInfo Endpoint**:
 
 - `https://localhost:9444/scim2/Me`
-- `https://localhost:9444/keymanager-operations/user-info` - This should be used if WSO2 Identity Server 7.x is using a federated login for applications that are created by the WSO2 IS 7.x Key Manager, and the users are not stored in WSO2 IS 7.x. In order to use this, download the [`keymanager-operations.war`]({{base_path}}/assets/attachments/administer/wso2-is7-km/keymanager-operations.war) and place it in the `<IS7_HOME>/repository/deployment/server/webapps/` directory.
+- `https://localhost:9444/keymanager-operations/user-info` - This should be used if Choreo Identity Server 7.x is using a federated login for applications that are created by the Choreo IS 7.x Key Manager, and the users are not stored in Choreo IS 7.x. In order to use this, download the [`keymanager-operations.war`]({{base_path}}/assets/attachments/administer/wso2-is7-km/keymanager-operations.war) and place it in the `<IS7_HOME>/repository/deployment/server/webapps/` directory.

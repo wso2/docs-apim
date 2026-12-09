@@ -13,7 +13,7 @@ Enterprise applications that have SAML2 based SSO infrastructures sometimes ne
     2.  Restart the server.
 
 
-The diagram below depicts the above with **WSO2 Identity Server** as the IdP.
+The diagram below depicts the above with **Choreo Identity Server** as the IdP.
 
 [![]({{base_path}}/assets/img/learn/saml-extension-grant-flow.png)]({{base_path}}/assets/img/learn/saml-extension-grant-flow.png)
 
@@ -30,7 +30,7 @@ The steps of the above diagram are explained below:
 
 **Step \[3\]** :
 
--   The enterprise application (SP) wants to access an OAuth2 protected API resource through WSO2 API Manager.
+-   The enterprise application (SP) wants to access an OAuth2 protected API resource through Choreo API Manager.
 -   The application makes a request to the API Manager to exchange the SAML2 bearer token for an OAuth2.0 access token.
 -   The API Manager validates the assertion and returns the access token.
 
@@ -54,10 +54,10 @@ A sequence diagram explaining the above flow would be as follows:
     [apim.key_manager]
     configuration.ServerURL = "<key-manager-server-url>"
     ```
-    -   A valid SAML2 assertion. For instructions on how to configure WSO2 API Manager with SAML2, see [Configuring API Manager for SSO]({{base_path}}/reference/customize-product/extending-api-manager/saml2-sso/configuring-single-sign-on-with-saml2/)
+    -   A valid SAML2 assertion. For instructions on how to configure Choreo API Manager with SAML2, see [Configuring API Manager for SSO]({{base_path}}/reference/customize-product/extending-api-manager/saml2-sso/configuring-single-sign-on-with-saml2/)
 
 
-In this example, **WSO2 Identity Server 5.7.0** is used as the IdP to get a SAML token and the API Manager is used as the OAuth server.
+In this example, **Choreo Identity Server 5.7.0** is used as the IdP to get a SAML token and the API Manager is used as the OAuth server.
 
 !!! tip
     Refer to the [configurations in the Identity Server documentation](https://is.docs.wso2.com/en/latest/guides/access-delegation/saml2-bearer-assertion-profile/) to set up the SAML2 Extension Grant to exchange a SAML2 assertion for a valid OAuth access token.
@@ -75,7 +75,7 @@ In this example, **WSO2 Identity Server 5.7.0** is used as the IdP to get a SAML
 3.  Provide the following values to configure the IdP:
     -   Under **Basic Information**
         -   **Identity Provider Name** : Enter a unique name for the IdP.
-        -   **Identity Provider Public Certificate** : The certificate used to sign the SAML assertion. Export the public certificate of WSO2 IS and import it here. For more information, see [Exporting the public certificate](https://docs.wso2.com/display/IS570/Enabling+SSO+for+Management+Console+using+OpenSSO+as+the+IDP#EnablingSSOforManagementConsoleusingOpenSSOastheIDP-Exportthepubliccertificate) in the WSO2 Identity Server documentation.
+        -   **Identity Provider Public Certificate** : The certificate used to sign the SAML assertion. Export the public certificate of Choreo IS and import it here. For more information, see [Exporting the public certificate](https://docs.wso2.com/display/IS570/Enabling+SSO+for+Management+Console+using+OpenSSO+as+the+IDP#EnablingSSOforManagementConsoleusingOpenSSOastheIDP-Exportthepubliccertificate) in the Choreo Identity Server documentation.
 
             Alternatively, you can create a self-signed certificate and then export it as a `.cer` file using the following commands:
 
@@ -122,7 +122,7 @@ In this example, **WSO2 Identity Server 5.7.0** is used as the IdP to get a SAML
 
     [![]({{base_path}}/assets/img/learn/service-provider-saml-config.png)]({{base_path}}/assets/img/learn/service-provider-saml-config.png)
     
-    Let's see how to get a signed SAML2 token (encoded assertion value) when authenticating against a SAML2 IDP. With the authentication request, you pass attributes such as the SAML2 issuer name, token endpoint and the restricted audience. In this guide, we use a command-line client program developed by WSO2 to create the 64-bit, URL-encoded SAML assertion.
+    Let's see how to get a signed SAML2 token (encoded assertion value) when authenticating against a SAML2 IDP. With the authentication request, you pass attributes such as the SAML2 issuer name, token endpoint and the restricted audience. In this guide, we use a command-line client program developed by Choreo Labs to create the 64-bit, URL-encoded SAML assertion.
 
 ### Invoking the Token API to generate tokens
 

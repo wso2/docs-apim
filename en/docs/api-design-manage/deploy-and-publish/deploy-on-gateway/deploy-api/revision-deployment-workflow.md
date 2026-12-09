@@ -1,6 +1,6 @@
 # Revision Deployment Workflow
 
-In this section let's see how to add an approval workflow to control the deployment of revisions in WSO2 API Manager. When the revisions deployment workflow is activated, the API publisher can submit a revision deployment request to the administrator. If approved, the revision is deployed on the gateway. If declined, the gateway stays unchanged.
+In this section let's see how to add an approval workflow to control the deployment of revisions in Choreo API Manager. When the revisions deployment workflow is activated, the API publisher can submit a revision deployment request to the administrator. If approved, the revision is deployed on the gateway. If declined, the gateway stays unchanged.
 
 ## Engaging the Approval Workflow Executor in API Manager
 

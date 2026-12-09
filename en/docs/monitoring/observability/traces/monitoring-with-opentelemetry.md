@@ -1,6 +1,6 @@
 # Monitoring with OpenTelemetry
 
-WSO2 API Manager supports a deployment architecture that has distributed components. As a result, tracing a message is important to debug and observe a message path so that you know where it originates. This setup is known as distributed tracing. OpenTelemetry allows you to enable distributed tracing for WSO2 API Manager.
+Choreo API Manager supports a deployment architecture that has distributed components. As a result, tracing a message is important to debug and observe a message path so that you know where it originates. This setup is known as distributed tracing. OpenTelemetry allows you to enable distributed tracing for Choreo API Manager.
 
 OpenTelemetry is a single set of APIs and libraries that standardize how telemetry data such as traces, metrics and logs are collected, transmitted and managed. It provides a secure, vendor-neutral specification for instrumentation and offers a way for developers to follow the thread — to trace requests from beginning to end across touchpoints and understand distributed systems at scale. OpenTelemetry will also help to trace the message and identify the latencies that took place in each process or method. Thereby, OpenTelemetry will help you to carry out a time-related analysis, allowing for a multitude of ways to retrieve instrumented data. These are listed below:
 
@@ -170,7 +170,7 @@ For Elastic APM the URL can be taken from, `Edit Elastic APM integration -> Sett
 
 ## Using the Custom Tracer Implementation
 
-You can use any tracing server with a custom tracer implementation in WSO2 API Manager to publish your tracing data. let's implement a custom tracer in WSO2 API Manager for it using the instructions given below:
+You can use any tracing server with a custom tracer implementation in Choreo API Manager to publish your tracing data. let's implement a custom tracer in Choreo API Manager for it using the instructions given below:
 
 Implement the `org.wso2.carbon.apimgt.tracing.telemetry.APIMOpenTelemetry` interface and add your implementation. The following are the methods that the `APIMOpenTelemetry` interface uses to carry out various related operations.
 

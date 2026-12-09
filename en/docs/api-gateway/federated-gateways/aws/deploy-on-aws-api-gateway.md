@@ -1,7 +1,7 @@
 
 # Deploy API on AWS API Gateway
 
-From 4.5.0 release, WSO2 API Manager supports deploying APIs to AWS API Gateway. WSO2 API Manager is prepacked with an inbuilt AWS gateway connector and with the use of the connector it is capable of deploying/undeploying APIs created with WSO2 API Manager to AWS API Gateway.
+From 4.5.0 release, Choreo API Manager supports deploying APIs to AWS API Gateway. Choreo API Manager is prepacked with an inbuilt AWS gateway connector and with the use of the connector it is capable of deploying/undeploying APIs created with Choreo API Manager to AWS API Gateway.
 
 Follow the instructions given below to configure AWS API Gateway as a Federated API Gateway.
 
@@ -15,9 +15,9 @@ Follow the instructions given below to configure AWS API Gateway as a Federated 
     !!!note
         Note that it is not recommended to enter root credentials of the AWS account. Instead, create a new IAM user with the required permissions and use the credentials of the IAM user. For more information see [Best practices for managing AWS access keys](https://docs.aws.amazon.com/general/latest/gr/aws-access-keys-best-practices.html).
 
-## Step 2 : Register AWS API Gateway as a Federated Gateway in WSO2 API Manager
+## Step 2 : Register AWS API Gateway as a Federated Gateway in Choreo API Manager
 
-1. Start WSO2 API Manager.
+1. Start Choreo API Manager.
 
 2. Sign in to the Admin Portal.
 
@@ -43,7 +43,7 @@ Follow the instructions given below to configure AWS API Gateway as a Federated 
 
     `https://localhost:9443/admin`
 
-2. Register a third party KM following instructions in WSO2 documentation. In this guide we will setup Auth0 as the KM following the guide [Configure Auth0 as a Key Manager]({{base_path}}/api-security/key-management/third-party-key-managers/configure-auth0-connector/).
+2. Register a third party KM following the instructions in the documentation. In this guide we will setup Auth0 as the KM following the guide [Configure Auth0 as a Key Manager]({{base_path}}/api-security/key-management/third-party-key-managers/configure-auth0-connector/).
 
 ## Step 4 : Create and Design API
 
@@ -120,7 +120,7 @@ Please follow the steps below to configure the security for the API.
 
 ## Step 6 : Configure Security for the API
 
-1. In WSO2 API Publisher portal, navigate to the `Policies` section of the API created in Step 4 and move to the API level policies tab.
+1. In API Publisher portal, navigate to the `Policies` section of the API created in Step 4 and move to the API level policies tab.
 
 2. Attach the AWS OAuth2.0 policy to the API. Here you will have to provide the ARN of the Lambda function and the execution role created above.
 

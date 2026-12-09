@@ -1,6 +1,6 @@
 # Working with Databases
 
-WSO2 API Manager is shipped with an H2 database for storing data. These default databases are located in the `<API-M_HOME>/repository/database` directory of the product pack.
+Choreo API Manager is shipped with an H2 database for storing data. These default databases are located in the `<API-M_HOME>/repository/database` directory of the product pack.
 
 When setting up databases, you need to ensure that the setup matches the distributed deployment pattern that you implement. For more information, see [Understanding the Distributed Deployment of API Manager]({{base_path}}/install-and-setup/setup/distributed-deployment/understanding-the-distributed-deployment-of-wso2-api-m/).
 
@@ -8,7 +8,7 @@ When setting up databases, you need to ensure that the setup matches the distrib
 
 Explained below are the default databases which will be used within API Manager.
 
--   **AM database** (`WSO2AM_DB.mv.db`) : WSO2 API Manager has this database keeping its specific API-M related data.
+-   **AM database** (`WSO2AM_DB.mv.db`) : Choreo API Manager has this database keeping its specific API-M related data.
 -   **Shared database** (`WSO2SHARED_DB.mv.db`) : This database contains the registry and user management data.
 -   **Carbon database** (`WSO2CARBON_DB.mv.db`) : This database has the internal data related to the product. This data is stored in the embedded H2 database.
 
@@ -26,7 +26,7 @@ You simply have to set up new physical databases, point the product server to th
 
 ## Obtaining the Schema Scripts
 
-WSO2 API Manager ships schema scripts for all supported databases. Where you find them depends on your deployment type.
+Choreo API Manager ships schema scripts for all supported databases. Where you find them depends on your deployment type.
 
 === "Kubernetes"
 

@@ -1,14 +1,14 @@
 # Troubleshooting JMS scenarios
 
-The following sections will help you to resolve common problems encountered in JMS integration scenarios with WSO2 Micro Integrator.
+The following sections will help you to resolve common problems encountered in JMS integration scenarios with Choreo Micro Integrator.
 
 ## Exceptions related to client libraries
 
-You may encounter `ClassNotFoundExceptions` and `NoClassDefFoundExceptions` if you have not deployed all the required client libraries. The missing class should be available in one of the jar files deployed in `MI_HOME/lib` directory. WSO2 Micro Integrator comes with geronimo-jms library, which contains the javax.jms packages. Therefore, you do not have to deploy them again.
+You may encounter `ClassNotFoundExceptions` and `NoClassDefFoundExceptions` if you have not deployed all the required client libraries. The missing class should be available in one of the jar files deployed in `MI_HOME/lib` directory. Choreo Micro Integrator comes with geronimo-jms library, which contains the javax.jms packages. Therefore, you do not have to deploy them again.
 
 ## HTTP header conversion
 
-When forwarding HTTP traffic to a JMS queue using WSO2 Micro Integrator, you might get an error similar to the one given below.
+When forwarding HTTP traffic to a JMS queue using Choreo Micro Integrator, you might get an error similar to the one given below.
 
 ```bash
 ERROR JMSSender Error creating a JMS message from the axis message context
@@ -33,7 +33,7 @@ above.
 
 ## JMS property data type mismatch
 
-When WSO2 Micro Integrator attempts to forward a message over JMS, there are instances that the client libraries throw an exception saying the data type of a particular message property is invalid.  
+When Choreo Micro Integrator attempts to forward a message over JMS, there are instances that the client libraries throw an exception saying the data type of a particular message property is invalid.  
 
 This problem occurs when the developer uses the property mediator to manipulate property values set on the message. Certain implementations of JMS have data type restrictions on properties. But the property mediator always sets property values as strings.
 
@@ -47,14 +47,14 @@ to INTEGER.  If the type attribute of the property is not specifically set, it 
 
 ## Too-many-threads and out-of-memory issues
 
-With some JMS brokers, WSO2 Micro Integrator tends to spawn new worker threads indefinitely until it runs out of memory and crashes. This problem is caused by a bug in the underlying Axis2 engine. A simple workaround to this problem is to engage the property mediator of the  mediation sequence  as follows:
+With some JMS brokers, Choreo Micro Integrator tends to spawn new worker threads indefinitely until it runs out of memory and crashes. This problem is caused by a bug in the underlying Axis2 engine. A simple workaround to this problem is to engage the property mediator of the  mediation sequence  as follows:
 
 ```xml
 <property action="remove" name="transportNonBlocking" scope="axis2">
 ```
 
 This prevents the Micro Integrator from creating new worker threads indefinitely. You can use a jconsole like  JMX client to  monitor the active threads and
-memory consumption of WSO2 Micro Integrator.
+memory consumption of Choreo Micro Integrator.
 
 ## JMSUtils cannot locate destination
 
@@ -101,9 +101,9 @@ When one backend fails, the following state appears for all the threads as they 
 Once the backend is available again, the threads do not become active again
 
 This is because in the JMS transport, all the threads that use the same JMS session for communication are synchronized for thread safety.
-Therefore, if one thread obtains the shared JMS session object and waits to obtain another resource (i.e., a reconnection to IBM MQ), this results in a set of threads waiting on this monitor. This results in all the synapse threads being blocked. When all the threads are blocked in the connection pool, WSO2 MI stops responding to requests.
+Therefore, if one thread obtains the shared JMS session object and waits to obtain another resource (i.e., a reconnection to IBM MQ), this results in a set of threads waiting on this monitor. This results in all the synapse threads being blocked. When all the threads are blocked in the connection pool, Choreo MI stops responding to requests.
 
-In order to make sure that WSO2 MI recovers after the backend is fixed, specify a connection timeout by following the steps below.
+In order to make sure that Choreo MI recovers after the backend is fixed, specify a connection timeout by following the steps below.
 
 1. Open the `<MI_HOME>/bin/micro-integrator.sh` file.
 
@@ -118,4 +118,4 @@ In order to make sure that WSO2 MI recovers after the backend is fixed, specify 
     !!! info
         By default, the value of this parameter is `0` which results in the thread that tries to reconnect to IBM MQ keeps retrying, and remains blocked together with all the other threads that share the same JMS session. Here, you are specifying a timeout period of five seconds to reconnect to IBM MQ. So that all the threads in the thread pool are prevented from being blocked until the connection is successfully established. For more information about this parameter, see [IBM Knowledge Centre - TCP stanza of the client configuration file](https://www.ibm.com/support/knowledgecenter/SSFKSJ_9.1.0/com.ibm.mq.con.doc/q016910_.htm).
         
-3. Restart the WSO2 MI server.
+3. Restart the Choreo MI server.

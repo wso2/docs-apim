@@ -1,8 +1,8 @@
-# WSO2 Key Manager
+# Key Manager
 
 Production API deployments face authentication and authorization challenges: token management complexity, OAuth application lifecycle overhead, inconsistent security policies across providers, and the need for enterprise-grade access control systems.
 
-**WSO2 Key Manager** serves as the authentication and authorization service (STS) that the API Gateway and AI Gateway use to secure API runtimes within the WSO2 API Manager platform.
+**Key Manager** serves as the authentication and authorization service (STS) that the API Gateway and AI Gateway use to secure API runtimes within the Choreo API Manager platform.
 
 As the central security authority for API access, it enables:
 
@@ -15,7 +15,7 @@ As the central security authority for API access, it enables:
 
 ## Architecture
 
-WSO2 API Manager supports multiple key managers within a single tenant, enabling organizations to integrate various authorization servers simultaneously. Administrators can configure different key managers via the Admin Portal, making them available for application developers and API creators.
+Choreo API Manager supports multiple key managers within a single tenant, enabling organizations to integrate various authorization servers simultaneously. Administrators can configure different key managers via the Admin Portal, making them available for application developers and API creators.
 
 When an administrator adds a key manager through the Admin Portal:
 
@@ -95,7 +95,7 @@ The **Built-in Key Manager** provides comprehensive OAuth2 and OpenID Connect ca
 
 ## Third-Party Key Manager Integration
 
-**Third-Party Key Manager Integration** enables organizations to leverage existing enterprise identity providers while maintaining centralized API access control through WSO2 API Manager.
+**Third-Party Key Manager Integration** enables organizations to leverage existing enterprise identity providers while maintaining centralized API access control through Choreo API Manager.
 
 ### Use Third-Party Key Managers when you need
 - Integration with existing enterprise identity infrastructure
@@ -106,7 +106,7 @@ The **Built-in Key Manager** provides comprehensive OAuth2 and OpenID Connect ca
 ### Supported Third-Party Key Managers
 
 #### Enterprise Identity Providers
-- **[WSO2 Identity Server]({{base_path}}/api-security/key-management/third-party-key-managers/configure-wso2is7-connector/)**: Latest identity server with enhanced capabilities
+- **[Choreo Identity Server]({{base_path}}/api-security/key-management/third-party-key-managers/configure-wso2is7-connector/)**: Latest identity server with enhanced capabilities
 - **[Keycloak]({{base_path}}/api-security/key-management/third-party-key-managers/configure-keycloak-connector/)**: Open-source identity and access management solution
 - **[Okta]({{base_path}}/api-security/key-management/third-party-key-managers/configure-okta-connector/)**: Cloud-based identity service integration
 

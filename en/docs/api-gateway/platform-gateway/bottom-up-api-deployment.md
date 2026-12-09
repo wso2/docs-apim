@@ -1,10 +1,10 @@
 # Bottom-up API deployment
 
-This guide explains how to deploy a REST API directly to a Platform Gateway and have it automatically synced to an on-premises WSO2 API Manager 4.7.x Control Plane.
+This guide explains how to deploy a REST API directly to a Platform Gateway and have it automatically synced to an on-premises Choreo API Manager 4.7.x Control Plane.
 
 ## Overview
 
-When you deploy a REST API through the gateway controller's management REST API, the gateway automatically tracks it for bottom-up sync to an on-premises WSO2 API Manager 4.7.x instance, if the gateway is configured for on-premises Control Plane mode.
+When you deploy a REST API through the gateway controller's management REST API, the gateway automatically tracks it for bottom-up sync to an on-premises Choreo API Manager 4.7.x instance, if the gateway is configured for on-premises Control Plane mode.
 
 ### Understand deployment approaches
 
@@ -33,7 +33,7 @@ This guide focuses on bottom-up deployment.
 Before you begin, ensure that you have the following:
 
 - A running gateway controller, with its management API endpoint accessible (default: `http://localhost:9090/api/management/v1`).
-- An on-premises WSO2 API Manager 4.7.x instance, reachable from the gateway controller.
+- An on-premises Choreo API Manager 4.7.x instance, reachable from the gateway controller.
 - API Manager OAuth2 credentials for the gateway to authenticate with (either a client ID and secret, or a username and password).
 
 ## Configure the gateway controller

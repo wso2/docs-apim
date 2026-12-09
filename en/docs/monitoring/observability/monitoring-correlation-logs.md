@@ -1,15 +1,15 @@
 # Monitoring Correlation Logs
 
-Observability in WSO2 API Manager (WSO2 API-M) is really important to debug issues in a short period. WSO2 API-M facilitates observability by logging the following important points of the system with the time taken to achieve them. 
+Observability in Choreo API Manager (Choreo API-M) is really important to debug issues in a short period. Choreo API-M facilitates observability by logging the following important points of the system with the time taken to achieve them. 
 
 -   Method Calls
 -   External Calls (HTTP/HTTPS)
 -   Database Calls (JDBC and LDAP)
 
-Furthermore, when observability is enabled in WSO2 API-M, a random Correlation ID is generated within the WSO2 API-M for each transaction allowing you to correlate the latter three types of calls. Thereby, the requests and the responses that correspond to a specific API call will be logged under one Correlation ID making it easier to analyze the information. If required, you can provide a unique Correlation ID by adding the `activityid` in the header to the request sent to WSO2 API-M.
+Furthermore, when observability is enabled in Choreo API-M, a random Correlation ID is generated within the Choreo API-M for each transaction allowing you to correlate the latter three types of calls. Thereby, the requests and the responses that correspond to a specific API call will be logged under one Correlation ID making it easier to analyze the information. If required, you can provide a unique Correlation ID by adding the `activityid` in the header to the request sent to Choreo API-M.
 
 !!! note
-    Observability is not enabled by default as it slightly impacts WSO2 API Manager's performance.
+    Observability is not enabled by default as it slightly impacts Choreo API Manager's performance.
 
 ## Enabling Correlation Logs
 
@@ -24,7 +24,7 @@ Enabling observability at the server startup is simple in API Manager. All you n
 ```
 
 !!! tip
-    Alternatively, you can enable observability at the time of starting the WSO2 API-M server as follows:
+    Alternatively, you can enable observability at the time of starting the Choreo API-M server as follows:
     
     === "Linux/Mac OS"
         ```java
@@ -37,12 +37,12 @@ Enabling observability at the server startup is simple in API Manager. All you n
         ```
 
 !!! note
-    When observability is enabled in WSO2 API Manager, a separate log file named `correlation.log` is created in the `<API-M_HOME>/repository/logs` directory.
+    When observability is enabled in Choreo API Manager, a separate log file named `correlation.log` is created in the `<API-M_HOME>/repository/logs` directory.
 
 ### Enable Correlation Logs using the Devops REST API
 
 Devops REST API can be used to enable / disable correlation logs during the runtime and retrieve the correlation logs configurations. 
-For more instructions, see [WSO2 Devops API v0]({{base_path}}/reference/product-apis/devops-apis/devops-v0/devops-v0/#/paths/~1config~1correlation~1/get).
+For more instructions, see [Choreo Devops API v0]({{base_path}}/reference/product-apis/devops-apis/devops-v0/devops-v0/#/paths/~1config~1correlation~1/get).
 
 1. Enable / disable correlation log configurations.
    
@@ -147,7 +147,7 @@ In API Manager, by default, the important methods are marked with the `@MethodS
     <tr class="even">
     <td>correlationID</td>
     <td>
-        Each log contains a Correlation ID, which is unique to the HTTP request. A client can send a unique Correlation ID in the `activityID` header of the HTTP request. If this Correlation ID is missing in the incoming request, WSO2 API-M will generate a random Correlation ID for the request.<br/>
+        Each log contains a Correlation ID, which is unique to the HTTP request. A client can send a unique Correlation ID in the `activityID` header of the HTTP request. If this Correlation ID is missing in the incoming request, Choreo API-M will generate a random Correlation ID for the request.<br/>
         <strong>Example: </strong><code>a783f7c3-647f-4d10-9b72-106faa01bba8</code>
     </td>
     </tr>
@@ -197,7 +197,7 @@ In API Manager, by default, the important methods are marked with the `@MethodS
 
 ### External Call Logs
 
-You can enable Correlation logs in WSO2 API-M to track the complete round trip of an individual HTTP message, which means the monitoring of individual HTTP requests from the point that a message is received by WSO2 API-M until the corresponding response message is sent back to the original message sender (client → API-M → back-end → API-M → client). Thereby, you can use the correlation log file to monitor and analyze external calls in detail. The following are the two types of external call logs that can be tracked via observability in WSO2 API-M.
+You can enable Correlation logs in Choreo API-M to track the complete round trip of an individual HTTP message, which means the monitoring of individual HTTP requests from the point that a message is received by Choreo API-M until the corresponding response message is sent back to the original message sender (client → API-M → back-end → API-M → client). Thereby, you can use the correlation log file to monitor and analyze external calls in detail. The following are the two types of external call logs that can be tracked via observability in Choreo API-M.
 
 #### External call logs with API-M specific information
 
@@ -232,7 +232,7 @@ All external calls done by the API Manager are logged via this category. Note th
     <tr class="even">
     <td>correlationID</td>
     <td>
-        Each log contains a Correlation ID, which is unique to the HTTP request. A client can send a unique Correlation ID in the `activityID` header of the HTTP request. If this Correlation ID is missing in the incoming request, WSO2 API-M will generate a random Correlation ID for the request.<br/>
+        Each log contains a Correlation ID, which is unique to the HTTP request. A client can send a unique Correlation ID in the `activityID` header of the HTTP request. If this Correlation ID is missing in the incoming request, Choreo API-M will generate a random Correlation ID for the request.<br/>
         <strong>Example: </strong><code>a783f7c3-647f-4d10-9b72-106faa01bba8</code>
     </td>
     </tr>
@@ -253,7 +253,7 @@ All external calls done by the API Manager are logged via this category. Note th
     <tr class="odd">
     <td>callType</td>
     <td>
-        HTTP - The call type identifies logs that correspond to either the back-end latency or the round-trip latency states. Thereby, in the case of an individual request, one log will be recorded to identify the back-end latency, and another log for the round-trip latency. These logs are categorized using the HTTP call type because these logs relate to HTTP calls between WSO2 API-M and the external clients.
+        HTTP - The call type identifies logs that correspond to either the back-end latency or the round-trip latency states. Thereby, in the case of an individual request, one log will be recorded to identify the back-end latency, and another log for the round-trip latency. These logs are categorized using the HTTP call type because these logs relate to HTTP calls between Choreo API-M and the external clients.
     </td>
     </tr>
     <tr class="even">
@@ -391,7 +391,7 @@ In contrast to the information provided by the Synapse global handler level, the
     <tr class="even">
     <td>correlationID</td>
     <td>
-        Each log contains a Correlation ID, which is unique to the HTTP request. A client can send a unique Correlation ID in the `activityID` header of the HTTP request. If this Correlation ID is missing in the incoming request, WSO2 API-M will generate a random Correlation ID for the request.<br/>
+        Each log contains a Correlation ID, which is unique to the HTTP request. A client can send a unique Correlation ID in the `activityID` header of the HTTP request. If this Correlation ID is missing in the incoming request, Choreo API-M will generate a random Correlation ID for the request.<br/>
         <strong>Example: </strong><code>a783f7c3-647f-4d10-9b72-106faa01bba8</code>
     </td>
     </tr>
@@ -414,7 +414,7 @@ In contrast to the information provided by the Synapse global handler level, the
     <td>
         The following are the two possible call types:
         <ul>
-        <li><strong>HTTP</strong> - This call type identifies logs that correspond to either back-end latency or round-trip latency states. Thereby, in the case of an individual request, one log will be recorded to identify back-end latency, and another log for the round-trip latency. These logs are categorized using the HTTP call type because these logs relate to HTTP calls between WSO2 API-M and external clients.</li>
+        <li><strong>HTTP</strong> - This call type identifies logs that correspond to either back-end latency or round-trip latency states. Thereby, in the case of an individual request, one log will be recorded to identify back-end latency, and another log for the round-trip latency. These logs are categorized using the HTTP call type because these logs relate to HTTP calls between Choreo API-M and external clients.</li>
         <li><strong>HTTP State Transition</strong> - This call type identifies logs that correspond to the state transition in the HTTP transport related to a particular message.</li>
         </ul>
     </td>
@@ -422,7 +422,7 @@ In contrast to the information provided by the Synapse global handler level, the
     <tr class="even">
     <td>connectionName</td>
     <td>
-        This is a name that is generated to identify the connection between WSO2 API-M and the external client (back-end or message sender).<br/>
+        This is a name that is generated to identify the connection between Choreo API-M and the external client (back-end or message sender).<br/>
         <strong>Example: </strong><code>http-outgoing-1</code>
     </td>
     </tr>
@@ -436,19 +436,19 @@ In contrast to the information provided by the Synapse global handler level, the
     <tr class="even">
     <td>connectionURL</td>
     <td>
-        The connection URL of the external client to which the message is passed from WSO2 API-M.<br/>
+        The connection URL of the external client to which the message is passed from Choreo API-M.<br/>
         <strong>Example: </strong><code>https://localhost:9443/am/sample/pizzashack/v1/api/menu</code>
     </td>
     </tr>
     <tr class="odd">
     <td>httpState</td>
     <td>
-        Listed below are the state changes that a message goes through when it flows through WSO2 API-M, and when the message flows between WSO2 API-M and external clients. A new log is generated for the message to record each of the following states.
+        Listed below are the state changes that a message goes through when it flows through Choreo API-M, and when the message flows between Choreo API-M and external clients. A new log is generated for the message to record each of the following states.
         <ul>
         <li><strong>REQUEST_HEAD</strong>: All HTTP headers in the incoming request are being written to the backend.</li>
         <li><strong>REQUEST_BODY</strong>: The body of the incoming request is being written to the backend.</li>
         <li><strong>REQUEST_DONE</strong>: The request is completely received (content decoded) and written to the backend.</li>
-        <li><strong>BACKEND LATENCY</strong>: The response message is received by WSO2 API-M. This status corresponds to the total time taken by the backend to process the message.</li>
+        <li><strong>BACKEND LATENCY</strong>: The response message is received by Choreo API-M. This status corresponds to the total time taken by the backend to process the message.</li>
         <li><strong>RESPONSE_HEAD</strong>: All HTTP headers in the response message are being written to the client.</li>
         <li><strong>RESPONSE_BODY</strong>: The body of the response message is being written to the client.</li>
         <li><strong>RESPONSE_DONE</strong>: The response is completely received and written to the client.</li>
@@ -494,7 +494,7 @@ The database call logging for observability includes two types of DB calls, name
     <tr class="even">
     <td>correlationID</td>
     <td>
-        Each log contains a Correlation ID, which is unique to the HTTP request. A client can send a unique Correlation ID in the `activityID` header of the HTTP request. If this Correlation ID is missing in the incoming request, WSO2 API-M will generate a random Correlation ID for the request.<br/>
+        Each log contains a Correlation ID, which is unique to the HTTP request. A client can send a unique Correlation ID in the `activityID` header of the HTTP request. If this Correlation ID is missing in the incoming request, Choreo API-M will generate a random Correlation ID for the request.<br/>
         <strong>Example: </strong><code>a783f7c3-647f-4d10-9b72-106faa01bba8</code>
     </td>
     </tr>
@@ -580,7 +580,7 @@ The database call logging for observability includes two types of DB calls, name
     <tr class="even">
     <td>correlationID</td>
     <td>
-        Each log contains a Correlation ID, which is unique to the HTTP request. A client can send a unique Correlation ID in the `activityID` header of the HTTP request. If this Correlation ID is missing in the incoming request, WSO2 API-M will generate a random Correlation ID for the request.<br/>
+        Each log contains a Correlation ID, which is unique to the HTTP request. A client can send a unique Correlation ID in the `activityID` header of the HTTP request. If this Correlation ID is missing in the incoming request, Choreo API-M will generate a random Correlation ID for the request.<br/>
         <strong>Example: </strong><code>a783f7c3-647f-4d10-9b72-106faa01bba8</code>
     </td>
     </tr>
@@ -653,9 +653,9 @@ The database call logging for observability includes two types of DB calls, name
 
 Follow the instructions below to check the Correlation logs of a specific request sent:
 
-#### Step 1 - Setup WSO2 API-M
+#### Step 1 - Setup Choreo API-M
 
-Enable observability with WSO2 API-M and start the WSO2 API-M server as explained above.
+Enable observability with Choreo API-M and start the Choreo API-M server as explained above.
 
 #### Step 2 - Invoke an API
 
@@ -819,7 +819,7 @@ cat correlation.log | grep “correlationID” | grep “|ldap|” | cut -d “|
 
 ### Advanced Use Cases
 
-The following are the advanced use cases that you may run into when working with observability in WSO2 API-M.
+The following are the advanced use cases that you may run into when working with observability in Choreo API-M.
 
 #### Logging all methods
 

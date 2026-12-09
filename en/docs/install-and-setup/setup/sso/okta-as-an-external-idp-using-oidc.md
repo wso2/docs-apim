@@ -1,20 +1,20 @@
 # Using Okta as an External IDP with OIDC
 
-Follow the instructions below to connect Okta as a third-party Identity Provider to WSO2 API Manager.
+Follow the instructions below to connect Okta as a third-party Identity Provider to Choreo API Manager.
 
 ## Prerequisites
 
 Before you begin, make sure you do the following.
 
 1. Create an account in [https://developer.okta.com/](https://developer.okta.com/)
-2. Download the WSO2 API Manager distribution from [https://wso2.com/api-management/](https://wso2.com/api-management/).
-3. Enable the email domain on WSO2 API Manager.
+2. Download the Choreo API Manager distribution from [https://wso2.com/api-management/](https://wso2.com/api-management/).
+3. Enable the email domain on Choreo API Manager.
 
-     You need to enable this because Okta uses the email as the username by default. As the email domain is not enabled by default, you have to enable it to  use the email as the username in WSO2 API Manager. Once enabled, you can use your email or a normal username as your username.
+     You need to enable this because Okta uses the email as the username by default. As the email domain is not enabled by default, you have to enable it to  use the email as the username in Choreo API Manager. Once enabled, you can use your email or a normal username as your username.
 
      Follow the instructions below:
 
-     1. Unzip the WSO2 API Manager distribution.
+     1. Unzip the Choreo API Manager distribution.
      2. Open the `deployment.toml` file, which is located in the `<API-M_HOME>/repository/conf/` directory. 
      3. Add the following configuration.
 
@@ -23,7 +23,7 @@ Before you begin, make sure you do the following.
         enable_email_domain= true
         ```
 
-4. Start the WSO2 API Manager server.
+4. Start the Choreo API Manager server.
 
 ## Step 1 - Configure Okta
 
@@ -108,7 +108,7 @@ Before you begin, make sure you do the following.
 
 4. Add the claims that need to be returned from the ID Token in Okta. 
 
-     These claims will be used to map the user details with WSO2 API Manager for authentication and authorization purposes.
+     These claims will be used to map the user details with Choreo API Manager for authentication and authorization purposes.
 
      Let's add two claims that have the following details.
 
@@ -178,11 +178,11 @@ Before you begin, make sure you do the following.
 
 5. Add a role to the provisioned user in Okta.
 
-     This will enable WSO2 API Manager to map an internal role to the provisioned user. Edit the provisioned user's profile and add `any` as the Role.
+     This will enable Choreo API Manager to map an internal role to the provisioned user. Edit the provisioned user's profile and add `any` as the Role.
 
 ## Step 2 - Configure API Manager
 
-1. Sign in to the WSO2 API-M Management Console.
+1. Sign in to the Choreo API-M Management Console.
 
      `https://localhost:9443/carbon`.
 
@@ -213,9 +213,9 @@ Before you begin, make sure you do the following.
          
          <a href="{{base_path}}/assets/img/learn/okta-apim-add-role-name.png"><img src="{{base_path}}/assets/img/learn/okta-apim-add-role-name.png" width="50%"/></a>
 
-3. Add scope mapping via the WSO2 API Manager Admin Portal.
+3. Add scope mapping via the Choreo API Manager Admin Portal.
 
-    1. Sign in to the WSO2 API Manager Admin Portal.
+    1. Sign in to the Choreo API Manager Admin Portal.
     
          `https://localhost:9443/admin`
          
@@ -441,7 +441,7 @@ Before you begin, make sure you do the following.
 
 4. Add an Identity Provider.
 
-     1. Sign in to the WSO2 API-M Management Console.
+     1. Sign in to the Choreo API-M Management Console.
      
          `https://localhost:9443/carbon`. 
      
@@ -541,7 +541,7 @@ Before you begin, make sure you do the following.
 
 5. Update the Service Providers.
 
-    1. Click **Service Providers** -> **List** in the WSO2 API-M Management Console.
+    1. Click **Service Providers** -> **List** in the Choreo API-M Management Console.
         
         There are two service providers available by default; `apim_publisher` and `apim_devportal`. 
         

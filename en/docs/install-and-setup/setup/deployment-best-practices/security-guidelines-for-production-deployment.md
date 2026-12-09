@@ -1,6 +1,6 @@
 # Security Guidelines for Production Deployment
 
-Given below are the common security guidelines for deploying a WSO2 API Manager in a **production environment**.
+Given below are the common security guidelines for deploying a Choreo API Manager in a **production environment**.
 
 In addition, see the [production deployment checklist]({{base_path}}/install-and-setup/setup/deployment-best-practices/production-deployment-guidelines) and any other product-specific guidelines in the respective product's documentation.
 
@@ -26,41 +26,41 @@ Given below are the security guidelines for the API-M runtime.
 <tbody>
 <tr class="odd">
 <td><p>Apply security updates</p></td>
-<td><p>Apply all the security patches relevant to your product version. Use WSO2 Updates to get the latest security patches.</p>
+<td><p>Apply all the security patches relevant to your product version. Use Choreo Labs Updates to get the latest security patches.</p>
 <ul>
-<li>See <a href="https://updates.docs.wso2.com/en/latest/updates/overview/">WSO2 Updates</a> for details.</li>
+<li>See <a href="https://updates.docs.wso2.com/en/latest/updates/overview/">Choreo Labs Updates</a> for details.</li>
 </ul>
 <p><strong>Note the following:</strong></p>
 <ul>
-<li>WSO2 releases security patch notifications monthly via the Support Portal. However, WSO2 issues patches immediately to customers if there are highly 
+<li>Choreo Labs releases security patch notifications monthly via the Support Portal. However, Choreo Labs issues patches immediately to customers if there are highly 
 critical issues.</li>
-<li>WSO2 does not issue patches publicly for older product versions. Community users are encouraged to use the 
+<li>Choreo Labs does not issue patches publicly for older product versions. Community users are encouraged to use the 
 latest product version to receive all the security issues resolved until that particular product release.</li>
 </ul>
 </td>
 </tr>
 <tr class="even">
 <td><p>Change default keystores</p></td>
-<td><p>Change the default key stores and create new keys for all the cryptographic operations. WSO2 products, by default, come with a self-signed SSL key. As these keys are public, it is recommended to configure your own keys for security purposes. Consider the following guidelines when creating the keystores:</p>
+<td><p>Change the default key stores and create new keys for all the cryptographic operations. Choreo Labs products, by default, come with a self-signed SSL key. As these keys are public, it is recommended to configure your own keys for security purposes. Consider the following guidelines when creating the keystores:</p>
 <ul>
 <li><p>Select a key size of at least 2048 bits.</p></li>
 <li><p>Use an SHA256 certificate.</p></li>
-<li><p>Make sure that WSO2 default certificates do not exist in any of the keystores in your production environment. For example, be sure to delete the default public certificate in the default trust store that is shipped with the product.</p></li>
+<li><p>Make sure that the default certificates do not exist in any of the keystores in your production environment. For example, be sure to delete the default public certificate in the default trust store that is shipped with the product.</p></li>
 </ul>
-<p>For more information on recommendations for using keystores in WSO2 
+<p>For more information on recommendations for using keystores in Choreo Labs 
 products, see <a href="{{base_path}}/install-and-setup/setup/security/configuring-keystores/configuring-keystores-in-wso2-api-manager/#recommendations-for-setting-up-keystores">Recommendations for setting up keystores</a>.<br />
 For information on how to create and configure your own keys and keystores, see <a href="{{base_path}}/install-and-setup/setup/security/configuring-keystores/configuring-keystores-in-wso2-api-manager/">Creating New Keystores</a>.</p></td>
 </tr>
 <tr class="odd">
 <td>Encrypt passwords in configuration files</td>
-<td><p>WSO2 products use a tool called <strong>Secure Vault</strong> to encrypt the plain-text passwords in configuration files.</p>
+<td><p>Choreo Labs products use a tool called <strong>Secure Vault</strong> to encrypt the plain-text passwords in configuration files.</p>
 <p>See <a href="{{base_path}}/install-and-setup/setup/security/logins-and-passwords/working-with-encrypted-passwords/">Encrypting Passwords in Configuration Files</a> for instructions.</p></td>
 </tr>
 <tr class="even">
 <td><p>Change default ports</p>
 <p><br />
 </p></td>
-<td><p>For information on all the default ports used by WSO2 API Manager, see <a href="{{base_path}}/install-and-setup/setup/reference/default-product-ports/">Default Product Ports</a>. For example, the default HTTPS port is 9443 and the HTTP port is 9763. In addition, Axis2 services are exposed over the following ports: 8243 and 8280.</p>
+<td><p>For information on all the default ports used by Choreo API Manager, see <a href="{{base_path}}/install-and-setup/setup/reference/default-product-ports/">Default Product Ports</a>. For example, the default HTTPS port is 9443 and the HTTP port is 9763. In addition, Axis2 services are exposed over the following ports: 8243 and 8280.</p>
 <p>For information on changing a default port, see <a href="{{base_path}}/install-and-setup/setup/deployment-best-practices/changing-the-default-ports-with-offset">Changing the Default Ports with Offset</a>.</p></td>
 </tr>
 <tr class="odd">
@@ -73,7 +73,7 @@ See <a href="{{base_path}}/administer/managing-users-and-roles/managing-user-sto
 </tr>
 <tr class="even">
 <td><p>Always communicate (with external user stores) over TLS</p></td>
-<td><p>All connections from your WSO2 API Manager to external databases, userstores (LDAP), or other services, should be over TLS to ensure adequate network-level protection. Therefore, be sure to use external systems (user stores, databases) that are TLS-enabled.</p></td>
+<td><p>All connections from your Choreo API Manager to external databases, userstores (LDAP), or other services, should be over TLS to ensure adequate network-level protection. Therefore, be sure to use external systems (user stores, databases) that are TLS-enabled.</p></td>
 </tr>
 <tr class="odd">
 <td><p>Connect to data stores using a less privileged user</p></td>
@@ -118,8 +118,8 @@ Transport Level Security</a>.</p>
 </tr>
 <tr class="even">
 <td><p>Update the HTTP Response header &quot;Server&quot; value</p></td>
-<td><p>By default, all WSO2 products pass &quot;WSO2 Carbon Server&quot; as the server value in HTTP headers when 
-sending HTTP responses. This means that information about the WSO2 product stack is exposed through HTTP 
+<td><p>By default, all Choreo Labs products pass &quot;WSO2 Carbon Server&quot; as the server value in HTTP headers when 
+sending HTTP responses. This means that information about the product stack is exposed through HTTP 
 responses. It is recommended to change this by configuring the server name for relevant connectors via 
 <code>deployment.toml</code>.
 <p>For more information, see <a href="{{base_path}}/install-and-setup/setup/security/configuring-transport-level-security/">Configuring 
@@ -128,7 +128,7 @@ Transport Level Security</a>.</p>
 <tr class="odd">
 <td><p>Enabling HTTP Strict Transport Security Headers (HSTS)</p></td>
 <td><p>Be sure that HTTP Strict Transport Security (HSTS) is enabled for all the applications deployed in your server. This includes the management console, and any other web applications and/or Jaggery applications.</p>
-<p>Note that (for WSO2 products based on Carbon 4.4.11 or later versions, which implies API-M 2.1.0 and newer) HSTS is disabled for the applications with which the product is shipped by default. This is because HSTS validation can interrupt the development processes by validating signatures of self-signed certificates.</p>
+<p>Note that (for Choreo Labs products based on Carbon 4.4.11 or later versions, which implies API-M 2.1.0 and newer) HSTS is disabled for the applications with which the product is shipped by default. This is because HSTS validation can interrupt the development processes by validating signatures of self-signed certificates.</p>
 
 <p>To enable HSTS please follow the instructions <a href="{{base_path}}/install-and-setup/setup/deployment-best-practices/security-guidelines-for-production-deployment/#enable-http-strict-transport-security-hsts-headers">Enable HTTP Strict Transport Security (HSTS) Headers</a>.</p>
 
@@ -140,7 +140,7 @@ Transport Level Security</a>.</p>
 </tr>
 <tr class="odd">
 <td><p>Configure Content Security Policy (CSP) headers</p></td>
-<td><p>WSO2 API Manager application code follows secure coding practices and receives regular security updates. Content Security Policy (CSP) provides an additional layer of protection by restricting how the application is framed or embedded in the browser.</p>
+<td><p>Choreo API Manager application code follows secure coding practices and receives regular security updates. Content Security Policy (CSP) provides an additional layer of protection by restricting how the application is framed or embedded in the browser.</p>
 <p>It is recommended to configure the following CSP header at the Load Balancer (LB) level to secure framing behavior and reduce clickjacking risk:</p>
 <pre><code>Content-Security-Policy: frame-src 'self'; frame-ancestors 'self';</code></pre>
 <p>The above policy ensures the following:</p>
@@ -211,7 +211,7 @@ sure that hostname verification is enabled in the product startup script (<code
 <td><p>Restrict access to the management console</p>
 <p><br />
 </p></td>
-<td><p>Make sure that the permission for signing into the management console is granted only to the users that need to use the management console. For example, the majority of users only need to login to the connected service providers via the WSO2 product. Therefore, such users should not have permission to log into the management console.</p>
+<td><p>Make sure that the permission for signing into the management console is granted only to the users that need to use the management console. For example, the majority of users only need to login to the connected service providers via Choreo API Manager. Therefore, such users should not have permission to log into the management console.</p>
 <p>You need to make sure that only administrative users have access to the product's management console. Further, 
 instead of granting all permission to one administrator, you can distribute the responsibilities among administrators by assigning different permissions for conducting various tasks.</p>
 <p>For instructions, see <a href="{{base_path}}/administer/managing-users-and-roles/managing-user-roles/">Managing User Roles</a>.</p></td>
@@ -220,7 +220,7 @@ instead of granting all permission to one administrator, you can distribute the 
 <td><p>Enable log rotation and monitoring</p>
 <p><br />
 </p></td>
-<td><p>Ensure that you have a relevant log rotation scheme to manage logs. Log4J properties for WSO2 products can be 
+<td><p>Ensure that you have a relevant log rotation scheme to manage logs. Log4J properties for Choreo Labs products can be 
 configured in the <code>&lt;PRODUCT_HOME&gt;/repository/conf/log4j2.properties</code> file. Rollover based on a time period can be configured by changing the below configuration (Default value is 1 day).</p>
 <code>appender.CARBON_LOGFILE.policies.time.interval = 1</code>
 <p>You can also configure rollover based on log file size, and also it is possible to limit the number of backup 
@@ -257,7 +257,7 @@ been removed from Hotspot JVM.</p>
 <td><p>Use a separate admin user account to login into the system</p>
 <p><br />
 </p></td>
-<td><p>WSO2 recommends that you use two separate admin user accounts in production - one account for logging into the system and the other one as the system user doing configurations (for internal service communications).</p>
+<td><p>Choreo Labs recommends that you use two separate admin user accounts in production - one account for logging into the system and the other one as the system user doing configurations (for internal service communications).</p>
 <p>For more information regarding admin user accounts, see <a href="{{base_path}}/reference/config-catalog/#super-admin-configurations">super admin configurations</a>.</p>
 </td>
 </tr>
@@ -273,7 +273,7 @@ been removed from Hotspot JVM.</p>
 <td><p>Configure client authentication</p>
 <p><br />
 </p></td>
-<td><p>Client authentication is used to identify the application or client making a request to the WSO2 API Manager  REST APIs. By default, web applications provided with WSO2 API Manager use a set of default credentials for authentication. However, it is recommended to change these default credentials to enhance security. For more details see, <a href="{{base_path}}/install-and-setup/setup/deployment-best-practices/security-guidelines-for-production-deployment/#configure-client-authentication">Configure client authentication</a></p>
+<td><p>Client authentication is used to identify the application or client making a request to the Choreo API Manager  REST APIs. By default, web applications provided with Choreo API Manager use a set of default credentials for authentication. However, it is recommended to change these default credentials to enhance security. For more details see, <a href="{{base_path}}/install-and-setup/setup/deployment-best-practices/security-guidelines-for-production-deployment/#configure-client-authentication">Configure client authentication</a></p>
 </td>
 </tr>
 <tr class="odd">
@@ -466,21 +466,21 @@ This section provides the list of OS-level security guidelines for your producti
 </thead>
 <tbody>
 <tr class="odd">
-<td><p>Run WSO2 processes with a specific OS-level user</p></td>
-<td><p>Use a separate OS-level user to run WSO2 products. Make sure that the user is only granted the permissions required for running the product for that particular user. Do not use the root/administrator user of your OS because the root/administrator is granted all privileges by default.</p></td>
+<td><p>Run the server processes with a specific OS-level user</p></td>
+<td><p>Use a separate OS-level user to run Choreo Labs products. Make sure that the user is only granted the permissions required for running the product for that particular user. Do not use the root/administrator user of your OS because the root/administrator is granted all privileges by default.</p></td>
 </tr>
 <tr class="even">
 <td><p>Minimize software to avoid vulnerability</p></td>
-<td><p>Make sure that you only install the software/packages that are relevant to your WSO2 product's deployment. Also, continuously monitor the software that you install.</p>
-<p>For information on the minimum software that your WSO2 product will need, see <a href="{{base_path}}/install-and-setup/install/installation-prerequisites/#system-requirements">Installation Prerequisites</a>.</p></td>
+<td><p>Make sure that you only install the software/packages that are relevant to your Choreo API Manager deployment. Also, continuously monitor the software that you install.</p>
+<p>For information on the minimum software that Choreo API Manager will need, see <a href="{{base_path}}/install-and-setup/install/installation-prerequisites/#system-requirements">Installation Prerequisites</a>.</p></td>
 </tr>
 <tr class="odd">
 <td><p>Enable the Firewall</p></td>
-<td><p>Enable a firewall at the OS level (for example, <a href="https://help.ubuntu.com/community/IptablesHowTo">iptables</a>). This will provide protection for inbound and outbound connections of your WSO2 product. Make sure that you only open the required outbound and inbound ports from the OS-level firewall.</p></td>
+<td><p>Enable a firewall at the OS level (for example, <a href="https://help.ubuntu.com/community/IptablesHowTo">iptables</a>). This will provide protection for inbound and outbound connections of Choreo API Manager. Make sure that you only open the required outbound and inbound ports from the OS-level firewall.</p></td>
 </tr>
 <tr class="even">
 <td>Restrict access to TCP ports used for clustering</td>
-<td>Apply a firewall at the host-level to disallow access to TCP ports used for clustering (port 4000, 4001, … by default) from unrecognized hosts. These ports should be accessible only from other members of the WSO2 product cluster.</td>
+<td>Apply a firewall at the host-level to disallow access to TCP ports used for clustering (port 4000, 4001, … by default) from unrecognized hosts. These ports should be accessible only from other members of the cluster.</td>
 </tr>
 <tr class="odd">
 <td><p>Use Secure Shell(SSH)</p>
@@ -506,7 +506,7 @@ This section provides the list of OS-level security guidelines for your producti
 <td>Session Data Cleanup</td>
 <td>
 <div style="background-color:#ffffff; padding: 10px;">
-<p><strong>Note:</strong> This security guideline is only applicable to WSO2 API Manager.</p>
+<p><strong>Note:</strong> This security guideline is only applicable to Choreo API Manager.</p>
 
 <p>In a production environment, there is a possibility for a deadlock or a database lock to occur when running a session 
 data cleanup task in high load scenarios. To mitigate this, configure the following property to clean data in chunks.
@@ -515,7 +515,7 @@ data cleanup task in high load scenarios. To mitigate this, configure the follow
 <pre class="java" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence" style="brush: java; gutter: false; theme: Confluence"><code>[session_data]
 cleanup.clean_expired_session_data_in_chunks_of = 8192</code></pre>
 <p>For more information on configuring sessions in production, see <a href="https://is.docs.wso2.com/en/5.10
-.0/learn/authentication-session-persistence/">Authentication Session Persistence</a> in the WSO2 API Manager 
+.0/learn/authentication-session-persistence/">Authentication Session Persistence</a> in the Choreo API Manager 
 documentation.</p></div></td>
 </tr>
 <tr class="odd">
@@ -552,8 +552,8 @@ This section provides a list of security guidelines for configuring the network
 </tr>
 <tr class="odd">
 <td><p>Check open ports and services</p></td>
-<td><p>Periodically check for open ports using port scanning tools and make sure that only the necessary ports are open to both internal and external networks. Be sure that only the ports relevant to your WSO2 products are open for communication. If there are other ports started, be sure to monitor them.</p>
-<p>For the full list of ports in all WSO2 products, see <a href="{{base_path}}/install-and-setup/setup/reference/default-product-ports/">Default Product Ports</a>.</p></td>
+<td><p>Periodically check for open ports using port scanning tools and make sure that only the necessary ports are open to both internal and external networks. Be sure that only the ports relevant to Choreo API Manager are open for communication. If there are other ports started, be sure to monitor them.</p>
+<p>For the full list of ports in all Choreo Labs products, see <a href="{{base_path}}/install-and-setup/setup/reference/default-product-ports/">Default Product Ports</a>.</p></td>
 </tr>
 <tr class="even">
 <td><p>Configure device-level security</p></td>
@@ -570,8 +570,8 @@ This section provides a list of security guidelines for configuring the network
 <p>Block the <code>/services</code> and <code>/carbon</code> contexts from the DMZ</p></td>
 <td><p>Access to the &quot;/services&quot; and &quot;/carbon&quot; contexts should be blocked from the DMZ level (i.e., from the proxy server, load balancer and/or firewall).</p>
 <ul>
-<li>The &quot;/services&quot; context is used in WSO2 products to expose admin services. These admin services are used for performing administrative operations using SOAP requests.</li>
-<li>The &quot;/carbon&quot; context is used in WSO2 products to expose the management console (administration console) of the product. The management console is a user interface for performing some of the administrative operations of a product.</li>
+<li>The &quot;/services&quot; context is used in Choreo Labs products to expose admin services. These admin services are used for performing administrative operations using SOAP requests.</li>
+<li>The &quot;/carbon&quot; context is used in Choreo Labs products to expose the management console (administration console) of the product. The management console is a user interface for performing some of the administrative operations of a product.</li>
 <li>In addition to the &quot;/services&quot; and &quot;/carbon&quot; contexts, be sure to expose only the required applications in your product to users beyond the DMZ level in your network.</li>
 </ul>
 <p><strong>Note:</strong> </p>
@@ -599,7 +599,7 @@ This section provides a list of security guidelines for configuring the network
 ## Configure client authentication
 
 Client authentication is used to identify the application or the client that is making the request. 
-The web applications provided out of the box use a set of default credentials to authenticate with WSO2 API Manager  REST APIs that are marked as **secure** under the `ResourceAccessControl` tag of the `<APIM_HOME>/repository/conf/identity/identity.xml` file. 
+The web applications provided out of the box use a set of default credentials to authenticate with Choreo API Manager  REST APIs that are marked as **secure** under the `ResourceAccessControl` tag of the `<APIM_HOME>/repository/conf/identity/identity.xml` file. 
 
 Follow the steps below to change the default credentials.
 

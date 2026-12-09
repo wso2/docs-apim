@@ -8,7 +8,7 @@ Event Driven Architecture (EDA) allows changes to data and state, and interestin
 - Integrating persistent data stores in a streaming manner.
 - Processing event streams.
 
-To overcome the latter mentioned challenges WSO2 API Manager provides the capability of working with Streaming APIs.
+To overcome the latter mentioned challenges Choreo API Manager provides the capability of working with Streaming APIs.
 
 ??? info "Understanding the challenges faced when managing streaming endpoints"
 
@@ -41,7 +41,7 @@ The actions a **topic** allows you to do are "Subscribe" and/or "Publish".
 - **Subscribe** - A topic of this type allows traffic from the server (backend) to the client. 
 - **Publish** - A topic of this type allows traffic from the client to the server.
 
-The Streaming Integrator component in WSO2 API Manager (WSO2 API-M) supports Streaming APIs via the following main protocols, which are compatible with HTTP.
+The Streaming Integrator component in Choreo API Manager (Choreo API-M) supports Streaming APIs via the following main protocols, which are compatible with HTTP.
 
 - **[WebSocket](../../../../design/create-api/create-streaming-api/create-a-websocket-streaming-api)**
 - **[WebSub (WebHook)](../../../../design/create-api/create-streaming-api/create-a-websub-streaming-api)**

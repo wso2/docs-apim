@@ -1,6 +1,6 @@
 # Masking Sensitive Information in Logs
 
-There can be business sensitive information that is added to logs in the WSO2 product console and/or WSO2 Carbon log files. When these logs are analyzed, the information is exposed to those who check this.
+There can be business sensitive information that is added to logs in the product console and/or Choreo Carbon log files. When these logs are analyzed, the information is exposed to those who check this.
 
 To avoid this potential security pitfall, users can mask sensitive information from the log file at the time of logging. In this feature, you can define patterns that need to be masked from the logs. This is particularly useful in the case of credit card numbers, access tokens, etc.
 

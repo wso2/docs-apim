@@ -1,6 +1,6 @@
 # Securing Web portals
 
-The WSO2 API Manager runtime contains the following web portals/applications: **Management Console**, **API Publisher**, and the **Developer Portal**. See the topics given below to configure these portals for better security before you use them.
+The Choreo API Manager runtime contains the following web portals/applications: **Management Console**, **API Publisher**, and the **Developer Portal**. See the topics given below to configure these portals for better security before you use them.
 
 ## Update SSL certificates
 
@@ -59,7 +59,7 @@ The above example deployment.toml configuration illustrates how access to the ma
 
 ## Bypass Client Credentials by making PKCE Mandatory
 
-You can bypass the `Client Secret` in the Devportal and the Publisher web portals in WSO2 API Manager.  Follow the steps below:
+You can bypass the `Client Secret` in the Devportal and the Publisher web portals in Choreo API Manager.  Follow the steps below:
 
 - Bypass Client Secret for the web portal
 - Make PKCE mandatory for the web portal

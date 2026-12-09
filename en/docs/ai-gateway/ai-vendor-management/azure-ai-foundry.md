@@ -1,6 +1,6 @@
 # Azure AI Foundry
 
-Azure AI Foundry is a **default AI Service Provider** in WSO2 API Manager which has **Multi Model Provider** support that allows you to manage multiple AI models from various providers. This guide explains how to configure Azure AI Foundry by adding model families (providers) and their associated models within the API Manager. For more information about Azure AI Foundry, see the [Azure AI Foundry Documentation](https://learn.microsoft.com/azure/ai-studio/).
+Azure AI Foundry is a **default AI Service Provider** in Choreo API Manager which has **Multi Model Provider** support that allows you to manage multiple AI models from various providers. This guide explains how to configure Azure AI Foundry by adding model families (providers) and their associated models within the API Manager. For more information about Azure AI Foundry, see the [Azure AI Foundry Documentation](https://learn.microsoft.com/azure/ai-studio/).
 
 ## Configuring Azure AI Foundry
 

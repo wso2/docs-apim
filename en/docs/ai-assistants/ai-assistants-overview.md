@@ -1,6 +1,6 @@
 # AI Assistants
 
-WSO2 API Manager includes three AI-assisted capabilities that let API creators, publishers, and consumers work in natural language instead of navigating every screen manually:
+Choreo API Manager includes three AI-assisted capabilities that let API creators, publishers, and consumers work in natural language instead of navigating every screen manually:
 
 | Assistant | What it does |
 | :--- | :--- |
@@ -10,11 +10,11 @@ WSO2 API Manager includes three AI-assisted capabilities that let API creators, 
 
 ## Choose how the assistants are powered
 
-By default, all three assistants are backed by AI services that WSO2 hosts and manages for you. You can also deploy the AI services yourself.
+By default, all three assistants are backed by AI services that Choreo Labs hosts and manages for you. You can also deploy the AI services yourself.
 
 [![Choose how the AI Assistants are powered]({{base_path}}/assets/img/learn/ai-assistants/ai-assistants-deployment-options.png)]({{base_path}}/assets/img/learn/ai-assistants/ai-assistants-deployment-options.png)
 
-### 1. Use the WSO2-hosted AI services
+### 1. Use the Choreo Labs-hosted AI services
 
 This is the default, and it requires no additional setup. Each assistant's own guide covers how to use it:
 
@@ -24,7 +24,7 @@ This is the default, and it requires no additional setup. Each assistant's own g
 
 ### 2. Deploy your own AI services
 
-If your requirements go beyond the WSO2-hosted services, or you need to keep AI processing within your own environment, you can implement and deploy the AI services yourself. API Manager invokes your implementation through an API Gateway, as long as it follows the published OpenAPI contract for the assistant you're replacing.
+If your requirements go beyond the Choreo Labs-hosted services, or you need to keep AI processing within your own environment, you can implement and deploy the AI services yourself. API Manager invokes your implementation through an API Gateway, as long as it follows the published OpenAPI contract for the assistant you're replacing.
 
 See [Integrate a self-hosted AI service]({{base_path}}/reference/customize-product/extending-api-manager/extending-ai-services/#integrate-a-user-owned-ai-service) for the contracts, deployment steps, and configuration required.
 

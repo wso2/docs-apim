@@ -8,7 +8,7 @@ Once deployed to the Gateway, you can [test the REST type APIs via the Publisher
 ## Step 5 - Publish the API as a Prototype
 
 !!! important
-		- By default, from WSO2 API Manager 4.1.0 onwards, security is enabled for all the resources of the Prototype API. As a result, you need a subscription to invoke the API.
+		- By default, from Choreo API Manager 4.1.0 onwards, security is enabled for all the resources of the Prototype API. As a result, you need a subscription to invoke the API.
     - Skip this step if you have [disabled security](../../../../api-security/runtime/api-authentication/disable-security) for all the resources in the API.
 
 		Follow the instructions below to attach Business Plans to the API.

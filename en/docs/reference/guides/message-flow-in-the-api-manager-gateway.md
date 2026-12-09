@@ -11,7 +11,7 @@ The Gateway of an API Manager deployment is responsible for the main business fu
 
 ### The handlers
 
-The handlers are request and response interceptors. The list of API handlers in WSO2 API-M are as follows:
+The handlers are request and response interceptors. The list of API handlers in Choreo API-M are as follows:
 
 -   CORSRequestHandler
 -   APIAuthenticationHandler

@@ -4,7 +4,7 @@ When you implement CI/CD for your APIs, there are two approaches you can use.
 
 -   **Using the CLI**
 
-    WSO2 API Manager (WSO2 API-M) supports OpenAPI/Swagger specifications to create APIs. **WSO2 API Controller (apictl)** can generate projects with Swagger/OpenAPI specifications without using the API Publisher in WSO2 API-M. This powerful feature can be used to design pipelines that depend on Swagger/OpenAPI specifications.   
+    Choreo API Manager (Choreo API-M) supports OpenAPI/Swagger specifications to create APIs. The **API Controller command-line tool (`apictl`)** can generate projects with Swagger/OpenAPI specifications without using the API Publisher in Choreo API-M. This powerful feature can be used to design pipelines that depend on Swagger/OpenAPI specifications.   
 
     Based on the API Project generation, a powerful pipeline for API automation can be developed using OpenAPI/Swagger. This allows rapid API development and increases developer productivity.
 
@@ -15,18 +15,18 @@ When you implement CI/CD for your APIs, there are two approaches you can use.
 
 -   **Using the Publisher and CLI**
 
-    API Developers can use the API Publisher in WSO2 API-M to create APIs in a lower environment. CI/CD for WSO2 API-M relies on a Version Control system that acts as a Single Source of Truth for the pipeline. Therefore, after the API Developer exports the APIs from the lower environment, the API Developer can commit the exported API artifacts to a source code management repository, run the tests in the lower environment, promote the APIs to an upper environment and generate keys for promoted APIs. This process of promoting the API seamlessly to multiple environments can be automated via the apictl tool and other CI/CD tools (e.g., Jenkins, GitHub). The apictl tool makes this process simpler as it handles per environment-related configurations. 
+    API Developers can use the API Publisher in Choreo API-M to create APIs in a lower environment. CI/CD for Choreo API-M relies on a Version Control system that acts as a Single Source of Truth for the pipeline. Therefore, after the API Developer exports the APIs from the lower environment, the API Developer can commit the exported API artifacts to a source code management repository, run the tests in the lower environment, promote the APIs to an upper environment and generate keys for promoted APIs. This process of promoting the API seamlessly to multiple environments can be automated via the apictl tool and other CI/CD tools (e.g., Jenkins, GitHub). The apictl tool makes this process simpler as it handles per environment-related configurations. 
 
     **To migrate the existing APIs using the API Publisher via CI/CD** carry out the steps mentioned in <a href="#Step 1">1</a>, <a href="#Step 2">2</a>, <a href="#Step 3">3</a>, <a href="#Step 5">5</a>, <a href="#Step 6">6</a> and <a href="#Step 7">7</a> in sequential order, which is listed under the Building blocks for creating a CI/CD pipeline section.
 
 ## Building blocks for creating a CI/CD pipeline
 
-Let us check out the basic building blocks for creating a CI/CD pipeline with WSO2 API-M in sequential order.
+Let us check out the basic building blocks for creating a CI/CD pipeline with Choreo API-M in sequential order.
 
 <a name="Step 1"></a>
 ### Step 1 - Prepare the environments
 
-1.  Download and install WSO2 API-M in your environments.
+1.  Download and install Choreo API-M in your environments.
      
      For more information, see [Installation Prerequisites]({{base_path}}/install-and-setup/install/installation-prerequisites/).
 
@@ -34,7 +34,7 @@ Let us check out the basic building blocks for creating a CI/CD pipeline with WS
 
      For more information, see [Download and initialize the apictl]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller/#download-and-initialize-the-apictl).
 
-3.  Add WSO2 API-M environments using the `add env` command.
+3.  Add Choreo API-M environments using the `add env` command.
 
     !!! example
         === "Linux/Unix"
@@ -63,12 +63,12 @@ Let us check out the basic building blocks for creating a CI/CD pipeline with WS
 
 Now, you have added two different environments. Our end goal is to automate the API migration between the `dev` and `prod` environments. 
 Therefore, first, the API should be created with relevant information, create a new revision, deploy the revision in relevant gateways 
-and publish in the `dev` environment using the API Publisher in WSO2 API-M. 
-For more information on deploying an API in the WSO2 API-M, see the [Quick Start Guide](http://localhost:8000/getting-started/quick-start-guide/).   
+and publish in the `dev` environment using the API Publisher in Choreo API-M. 
+For more information on deploying an API in the Choreo API-M, see the [Quick Start Guide](http://localhost:8000/getting-started/quick-start-guide/).   
 
 For this example, let us use the [Swagger Petstore - OpenAPI 3.0](https://petstore3.swagger.io/). 
 
-  1.  Sign in to the WSO2 API Publisher.
+  1.  Sign in to the API Publisher.
 
       `https://<hostname>:9443/publisher` (e.g., `https://localhost:9443/publisher`)
   
@@ -107,7 +107,7 @@ For this example, let us use the [Swagger Petstore - OpenAPI 3.0](https://petsto
 
 The apictl can export an API as an archive from a lower environment (i.e., dev), which contains all the information to recreate the API on another upper environment (i.e., prod).
 
-1.  Sign in to the WSO2 API-M in the lower environment via the apictl.
+1.  Sign in to the Choreo API-M in the lower environment via the apictl.
 
     !!! example
         ``` bash
@@ -147,7 +147,7 @@ Execute the following command to directly generate the `PetstoreAPI` project usi
     apictl init SwaggerPetstore-1.0.0 --oas path/to/openapi.json
     ```
 
-- This generates an API project in the `SwaggerPetstore-1.0.0` directory using the provided specification. This project can be directly imported into the WSO2 API-M.
+- This generates an API project in the `SwaggerPetstore-1.0.0` directory using the provided specification. This project can be directly imported into the Choreo API-M.
 - To further fine tune API creation, an additional API Definition file can be used. This definition file supports detecting environment variables during the creation process. It can be combined with scripting to develop powerful tools for automating API Project creation.
 - Using this method, the Swagger/OpenAPI specification becomes a single source of truth for API deployment. By using the definition file, the automation servers can be configured to initialize API Projects from Swagger/OpenAPI specifications and also have custom parameter files. This reduces human intervention and boosts productivity.
 - For example, when an organization depends on a microservices architecture, this method can be utilized to create an automated pipeline to move Swagger/OpenAPI specifications to upper environments.
@@ -379,14 +379,14 @@ You can use the following alternative approach to promote a single API via CI/CD
         ```
 
     !!! note
-        - When the `--update` flag is present, WSO2 API-M will attempt to seamlessly update if an existing API is found with the same name and version. Here, the Current API (Working Copy) will get updated. Meanwhile, if you have specified deployment gateway environments related information (i. e, if the `deployment_environments.yaml` is specified inside the Source project, or if you have mentioned those details in the parameters file in the Deployment repository), a new revision will be created during the import. If the maximum number of revisions (5) reached for the API and `--rotate-revision` flag is present, the earliest revision for that API will be deleted and a new revision will be created.
-        - The import command prepares an API Project for WSO2 API-M by processing the parameter file. It determines which configuration should be processed to create an API Project by detecting the environment that has been used to import it. Note that, if you do not need to overwrite the parameters using the Deployment repository, no need to specify the `params` file path.
+        - When the `--update` flag is present, Choreo API-M will attempt to seamlessly update if an existing API is found with the same name and version. Here, the Current API (Working Copy) will get updated. Meanwhile, if you have specified deployment gateway environments related information (i. e, if the `deployment_environments.yaml` is specified inside the Source project, or if you have mentioned those details in the parameters file in the Deployment repository), a new revision will be created during the import. If the maximum number of revisions (5) reached for the API and `--rotate-revision` flag is present, the earliest revision for that API will be deleted and a new revision will be created.
+        - The import command prepares an API Project for Choreo API-M by processing the parameter file. It determines which configuration should be processed to create an API Project by detecting the environment that has been used to import it. Note that, if you do not need to overwrite the parameters using the Deployment repository, no need to specify the `params` file path.
         - For more information on importing an API to an environment, see [Import an API]({{base_path}}/install-and-setup/setup/api-controller/managing-apis-api-products/migrating-apis-to-different-environments/#import-an-api).
         - `apictl import-api` command has been deprecated from apictl 4.0.0 onwards. Instead use `apictl import api` as shown above.
 
     The above command will detect the target environment and provision the API to it.
 
-3.  Sign in to the WSO2 API Publisher.
+3.  Sign in to the API Publisher.
 
     `https://<hostname>:9444/publisher` (e.g., `https://localhost:9444/publisher`)
 
@@ -408,8 +408,8 @@ You can use the following alternative approach to promote a single API via CI/CD
 Follow the instructions below to generate a JWT/OAuth token for testing purposes using apictl in order to invoke an API or an [API Product]({{base_path}}/manage-apis/design/create-api-product/api-product-overview) by subscribing to it using a new application created by apictl.
 
 !!! tip
-    - Make sure that WSO2 API-M is started and the apictl is set up. For more information, see [Download and Initialize the apictl]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller/#download-and-initialize-the-apictl). 
-    - You should log in to the WSO2 API-M in the environment by following the instructions in [Login to an Environment]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller/#login-to-an-environment).
+    - Make sure that Choreo API-M is started and the apictl is set up. For more information, see [Download and Initialize the apictl]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller/#download-and-initialize-the-apictl). 
+    - You should log in to the Choreo API-M in the environment by following the instructions in [Login to an Environment]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller/#login-to-an-environment).
 
 Run any of the following apictl commands to get keys for the API/API Product.
 
@@ -642,4 +642,4 @@ Now, you know the building blocks of creating a CI/CD pipeline using apictl. By 
 an automated pipeline for API promotion between environments using either one of the latter mentioned approaches. 
 
 !!! More
-    Next let us use the above knowledge to create a [Jenkins CI/CD Pipeline with WSO2 API Management for a Dev First Approach]({{base_path}}/install-and-setup/setup/api-controller/building-jenkins-ci-cd-pipeline-for-dev-first-approach/).
+    Next let us use the above knowledge to create a [Jenkins CI/CD Pipeline with Choreo API Management for a Dev First Approach]({{base_path}}/install-and-setup/setup/api-controller/building-jenkins-ci-cd-pipeline-for-dev-first-approach/).

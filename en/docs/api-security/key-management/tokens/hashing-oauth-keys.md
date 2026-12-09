@@ -1,7 +1,7 @@
 # Hashing OAuth2 Access Tokens
 
 
-WSO2 API Manager allows enabling OAuth2 token hashing to protect OAuth2 keys (OAuth2 access tokens, refresh tokens, consumer secrets, and authorization codes) in the event of database security breach.  Once the token hashing is enabled, all the OAuth2 keys will be hashed and stored in the database.
+Choreo API Manager allows enabling OAuth2 token hashing to protect OAuth2 keys (OAuth2 access tokens, refresh tokens, consumer secrets, and authorization codes) in the event of database security breach.  Once the token hashing is enabled, all the OAuth2 keys will be hashed and stored in the database.
 
 Follow the instructions below to set up OAuth token hashing.
 

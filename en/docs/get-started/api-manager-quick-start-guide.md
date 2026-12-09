@@ -1,31 +1,31 @@
 # Quick Start Guide
 
-New to WSO2 API Manager? This guide will walk you through the basics.
+New to Choreo API Manager? This guide will walk you through the basics.
 
 In this step-by-step guide, you’ll learn how to create, publish, and invoke an API using the Publisher Portal and Developer Portal.
 
 ### Before you begin...
 
-Choose a deployment option to start the WSO2 API Manager All-in-one package. This package contains all core components in a single JVM for simplified deployment.
+Choose a deployment option to start the Choreo API Manager All-in-one package. This package contains all core components in a single JVM for simplified deployment.
 
 === "Run on VM"
 
-    Here's how you can download and run WSO2 API Manager All-in-one package locally on a VM:
+    Here's how you can download and run Choreo API Manager All-in-one package locally on a VM:
 
     1. Install [Java SE Development Kit (JDK)](https://adoptium.net/temurin/releases/?arch=any&version=21) version **21** and set the `JAVA_HOME` environment variable.
     
         !!! tip
             For more information on setting the `JAVA_HOME` environment variable for different operating systems, see [Setup and Install]({{base_path}}/install-and-setup/install/installing-the-product/installing-api-m-runtime/#setting-up-java_home)
     
-    2. Download WSO2 API-Manager All-in-one package.
+    2. Download Choreo API-Manager All-in-one package.
         - [Open Source Distribution](https://github.com/wso2/product-apim/releases/tag/v4.7.0)
-        - [WSO2 Official Distribution](https://wso2.com/api-manager/#)
+        - [Official Distribution](https://wso2.com/api-manager/#)
 
     3. Extract the downloaded zip file.
 
     4. Navigate to the `<API-M_HOME>/bin` folder from your command line.
     
-    5. To start WSO2 API Manager, execute the relevant command:
+    5. To start Choreo API Manager, execute the relevant command:
 
         === "On MacOS/Linux"
             ```bash
@@ -39,11 +39,11 @@ Choose a deployment option to start the WSO2 API Manager All-in-one package. Thi
 
 === "Run on Kubernetes"
 
-    To use Kubernetes (K8s) and Helm resources for container-based deployments of WSO2 API Manager (API-M), follow the steps in [Deploying API-M on Kubernetes using Helm Resources.]({{base_path}}/install-and-setup/setup/kubernetes-deployment/kubernetes/am-pattern-0-all-in-one/#step-1-set-up-basic-configurations)
+    To use Kubernetes (K8s) and Helm resources for container-based deployments of Choreo API Manager (API-M), follow the steps in [Deploying API-M on Kubernetes using Helm Resources.]({{base_path}}/install-and-setup/setup/kubernetes-deployment/kubernetes/am-pattern-0-all-in-one/#step-1-set-up-basic-configurations)
 
 ### What you'll build
 
-In this sample scenario, you'll implement the full lifecycle of an API using WSO2 API Manager.
+In this sample scenario, you'll implement the full lifecycle of an API using Choreo API Manager.
 
 <a href="{{base_path}}/assets/img/get_started/apim-qsg-diagram.png"><img src="{{base_path}}/assets/img/get_started/apim-qsg-diagram.png" width="60%"></a>
 
@@ -57,7 +57,7 @@ Let's get started...
 
 ### Step 1: Create, Deploy and Publish an API
 
-Follow the instructions below to create, deploy and publish an API via the Publisher Portal of WSO2 API-M.
+Follow the instructions below to create, deploy and publish an API via the Publisher Portal of Choreo API-M.
 
 1. Navigate to the Publisher Portal.
    
@@ -112,7 +112,7 @@ Follow the instructions below to create, deploy and publish an API via the Publi
 
 ### Step 2: Subscribe to the API
 
-Follow the instructions below to subscribe to the API via the Developer Portal of WSO2 API-M.
+Follow the instructions below to subscribe to the API via the Developer Portal of Choreo API-M.
 
 1. Navigate to the Developer Portal.
 
@@ -164,4 +164,4 @@ Follow the instructions below to invoke the created API.
 
      [![Successful response]({{base_path}}/assets/img/get_started/try-it-success.png)]({{base_path}}/assets/img/get_started/try-it-success.png)
 
-__Congratulations!__ With that, you've created, deployed, and published your first API. Next, you subscribed to it and put it to the test. Your journey with WSO2 API Manager has officially begun!
+__Congratulations!__ With that, you've created, deployed, and published your first API. Next, you subscribed to it and put it to the test. Your journey with Choreo API Manager has officially begun!

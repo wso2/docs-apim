@@ -1,8 +1,8 @@
-# WSO2 AI Gateway
+# AI Gateway
 
 Production AI deployments face critical challenges: runaway costs from misconfigured agents, reliability issues from provider outages, and security risks from unmonitored data flows to external models.
 
-**WSO2 AI Gateway** provides enterprise-grade AI infrastructure management within the WSO2 API Manager platform.
+**AI Gateway** provides enterprise-grade AI infrastructure management within the Choreo API Manager platform.
 
 As an intelligent intermediary between applications and AI services, it delivers:
 
@@ -95,7 +95,7 @@ This standardized approach enables structured AI workflows where AI agents can s
 
 ## Platform Capabilities
 
-Both gateway modes share WSO2 API Manager's enterprise platform capabilities:
+Both gateway modes share Choreo API Manager's enterprise platform capabilities:
 
 - **[Multi-Tenancy]({{base_path}}/administer/multitenancy/introduction-to-multitenancy/)**: Tenant isolation, usage billing, and custom policies per tenant
 - **[Enterprise Governance]({{base_path}}/api-design-manage/design/api-policies/overview/)**: Apply governance policies to AI service consumption and tool access
@@ -144,7 +144,7 @@ Implement [smart routing]({{base_path}}/ai-gateway/multi-model-routing/overview/
 
 ## Limitations
 
-Streaming is not supported for AI APIs when using the **WSO2 API Manager Classic Gateway**.
+Streaming is not supported for AI APIs when using the **Choreo API Manager Classic Gateway**.
 
 ## Next Steps
 

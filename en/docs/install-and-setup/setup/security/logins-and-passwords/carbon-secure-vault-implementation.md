@@ -1,6 +1,6 @@
 # Customizing Secure Vault
 
-WSO2 products are shipped with a Secure Vault implementation, which is a modified version of Synapse Secure Vault. This allows you to store encrypted passwords that are mapped to aliases instead of the actual passwords.
+Choreo Labs products are shipped with a Secure Vault implementation, which is a modified version of Synapse Secure Vault. This allows you to store encrypted passwords that are mapped to aliases instead of the actual passwords.
 
 You can implement your own Secure Vault configurations by changing the default **Secret Repository** and the **Secret Callback Handler**.
 

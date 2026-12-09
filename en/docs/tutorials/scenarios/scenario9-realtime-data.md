@@ -10,7 +10,7 @@ Quantis wants to provide real time location of their trains to their customers. 
 
 <img src="{{base_path}}/assets/img/tutorials/scenario-tutorials/scenario9.png" alt="Realtime Notifications" title="Realtime Notifications" width="60%" />
 
-WSO2 Streaming Integrator(SI) is a streaming data processing server that integrates streaming data and takes action based on streaming data. Quantis is planning to use Streaming Integrator to process the real time event data.
+Choreo Streaming Integrator(SI) is a streaming data processing server that integrates streaming data and takes action based on streaming data. Quantis is planning to use Streaming Integrator to process the real time event data.
 
 ## Step 1: Develop a service in Streaming Integrator
 

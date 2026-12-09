@@ -1,6 +1,6 @@
 # Monitoring API Logs
 
-WSO2 API-M enables a simple way to observe requests and responses going through the WSO2 API Gateway by introducing this light weight feature called API Logs. Since Correlation Logs cause lower performance on the API gateway, API Logs can be used to collect HTTP call logs without a considerable performance hit. There are 4 log levels where each log level has a set of properties.
+Choreo API-M enables a simple way to observe requests and responses going through the API Gateway by introducing this light weight feature called API Logs. Since Correlation Logs cause lower performance on the API gateway, API Logs can be used to collect HTTP call logs without a considerable performance hit. There are 4 log levels where each log level has a set of properties.
 
 <table>
     <tr>
@@ -85,7 +85,7 @@ Properties, listed above, are mostly used for debugging and users can decide the
 
 ## Configure API Logs using Devops REST API
 
-Devops REST API can be used to configure log level of APIs. It only allows the user with super admin permissions to invoke Devops REST API. For more instructions, see [WSO2 Devops API v0]({{base_path}}/reference/product-apis/devops-apis/devops-v0/devops-v0/).
+Devops REST API can be used to configure log level of APIs. It only allows the user with super admin permissions to invoke Devops REST API. For more instructions, see [Choreo Devops API v0]({{base_path}}/reference/product-apis/devops-apis/devops-v0/devops-v0/).
 
 1. Get log level details of APIs.
 

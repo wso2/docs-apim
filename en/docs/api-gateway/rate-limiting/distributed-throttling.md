@@ -1,6 +1,6 @@
 # Configure Distributed Throttling for API Manager
 
-In a distributed deployment of WSO2 API Manager with multiple Traffic Manager nodes, it is essential to maintain traffic counts at a global level to ensure all nodes have a consistent view of the current usage. This is achieved by connecting API Manager to a Redis or Valkey cluster, which is used to store and synchronize distributed counters across all Traffic Manager nodes.
+In a distributed deployment of Choreo API Manager with multiple Traffic Manager nodes, it is essential to maintain traffic counts at a global level to ensure all nodes have a consistent view of the current usage. This is achieved by connecting API Manager to a Redis or Valkey cluster, which is used to store and synchronize distributed counters across all Traffic Manager nodes.
 
 !!! important
     Ensure that the Redis or Valkey cluster is configured in replication mode. Sharded clusters are not supported for distributed throttling.
@@ -13,9 +13,9 @@ Follow the instructions below to configure a Redis cluster with API Manager:
 
 Refer to the [official Redis documentation](https://redis.io/docs/latest/operate/rc/rc-quickstart/) to set up and start the Redis server.
 
-#### Step 2 - Configure the Redis server with WSO2 API-M
+#### Step 2 - Configure the Redis server with Choreo API-M
 
-Follow the instructions below to configure the Redis server with WSO2 API Manager.
+Follow the instructions below to configure the Redis server with Choreo API Manager.
 
 1.  Open the `<API-M_HOME>/repository/conf/deployment.toml` file for both the control plane and traffic-manager components.
 
@@ -55,7 +55,7 @@ Follow the instructions below to configure the Redis server with WSO2 API Manage
     type = "loadbalance"
 
     ```
-#### Step 3 - Start the WSO2 API-M server
+#### Step 3 - Start the Choreo API-M server
 
 For more information, see [Running the API Manager Runtime]({{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/).
 

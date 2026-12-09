@@ -1,4 +1,4 @@
-A user store is the database where information of the users and/or user roles are stored. User information includes log-in name, password, first name, last name, e-mail etc. The WSO2 API Manager have an embedded H2 database by default for this purpose. 
+A user store is the database where information of the users and/or user roles are stored. User information includes log-in name, password, first name, last name, e-mail etc. The Choreo API Manager have an embedded H2 database by default for this purpose. 
 
 Permissions and other authorization related information is stored in a separate database called the user management database, which by default is H2 as well. However, users have the ability to connect to external user stores as well.
 

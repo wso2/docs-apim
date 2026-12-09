@@ -1,6 +1,6 @@
 # Default Product Ports
 
-This page describes the default ports used by each runtime of WSO2 API Manager.
+This page describes the default ports used by each runtime of Choreo API Manager.
 
 !!! Note
     If you [change the default runtime ports]({{base_path}}/install-and-setup/setup/deployment-best-practices/changing-the-default-ports-with-offset), most of the runtime ports change automatically based on the offset.

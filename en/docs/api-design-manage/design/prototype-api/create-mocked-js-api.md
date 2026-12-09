@@ -21,7 +21,7 @@ For this example, let's follow [steps 1 to 5 in the Create a REST API from an Op
 
 ## Step 2 - Implement the API
 
-The WSO2 API Manager Mock Implementation allows you to generate a mock payload based on an API definition that will mock the API responses. You can prototype an API using the inbuilt JavaScript engine without having to write the JavaScript implementation for each resource manually.
+The Choreo API Manager Mock Implementation allows you to generate a mock payload based on an API definition that will mock the API responses. You can prototype an API using the inbuilt JavaScript engine without having to write the JavaScript implementation for each resource manually.
 
 Follow the instructions below to add a mock implementation to the API:
 

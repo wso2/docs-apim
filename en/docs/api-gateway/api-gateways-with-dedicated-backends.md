@@ -1,19 +1,19 @@
 # Gateways with Dedicated Backends
 
-We can extend the [multiple gateway environments]({{base_path}}/api-gateway/maintaining-separate-production-and-sandbox-gateways) feature by utilizing parameterized endpoint capabilities of WSO2 API Manager to have each gateway point to a different back-end endpoint. Classic Gateway is the actual runtime of the APIs that are developed and published from the API Publisher. WSO2 API Manager is capable of publishing APIs to different Gateways where API users connect to those Classic Gateways in order to do the actual API calls through the applications to which they are subscribed.
+We can extend the [multiple gateway environments]({{base_path}}/api-gateway/maintaining-separate-production-and-sandbox-gateways) feature by utilizing parameterized endpoint capabilities of Choreo API Manager to have each gateway point to a different back-end endpoint. Classic Gateway is the actual runtime of the APIs that are developed and published from the API Publisher. Choreo API Manager is capable of publishing APIs to different Gateways where API users connect to those Classic Gateways in order to do the actual API calls through the applications to which they are subscribed.
 
 However, the API Publisher can only provide a single static endpoint for an API in the implementation. Therefore, the API call is directed to a single endpoint in whichever Gateway the API is deployed in, as depicted in the diagram below.
 
 [![Single endpoint]({{base_path}}/assets/img/learn/single-endpoint.png)]({{base_path}}/assets/img/learn/single-endpoint.png)
 
-However, in most situations, you would want to have each Gateway proxying to a dedicated backend API. To provide that capability, WSO2 API Manager provides the ability to specify parameterized endpoint URLs at the time of specifying the API endpoint URL. This URL is resolved at runtime with the details (host and port) specified at the startup of each Gateway. Each gateway then points to a dedicated backend API, as depicted in the diagram below.
+However, in most situations, you would want to have each Gateway proxying to a dedicated backend API. To provide that capability, Choreo API Manager provides the ability to specify parameterized endpoint URLs at the time of specifying the API endpoint URL. This URL is resolved at runtime with the details (host and port) specified at the startup of each Gateway. Each gateway then points to a dedicated backend API, as depicted in the diagram below.
 
 [![Dedicated endpoint]({{base_path}}/assets/img/learn/dedicated-endpoint.png)]({{base_path}}/assets/img/learn/dedicated-endpoint.png)
 ### Configuring Parameterized Endpoints
 
 Follow the steps below to configure a parameterized endpoint as the API endpoint.
 
-1.  Start the WSO2 API Manager server that includes the API Publisher component and create an API.
+1.  Start the Choreo API Manager server that includes the API Publisher component and create an API.
 2.  Go to the **Endpoints** tab of the API and replace the host and port of the API endpoint with `{uri.var.host}` and `{uri.var.port} ` respectively, as shown below.
 
     [![Dedicated backend definition]({{base_path}}/assets/img/learn/dedicated-backend-def.png)]({{base_path}}/assets/img/learn/dedicated-backend-def.png)

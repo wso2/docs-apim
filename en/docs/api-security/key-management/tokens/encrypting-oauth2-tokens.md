@@ -1,11 +1,11 @@
 # Encrypting OAuth2 Tokens 
 
-WSO2 API Manager provides the capability to encrypt OAuth2 tokens (OAuth2 access tokens, refresh tokens, consumer secrets, authorization codes, or any other OAuth2 key) using a symmetric encryption key. The result is encoded in Base64 and stored in the database.
+Choreo API Manager provides the capability to encrypt OAuth2 tokens (OAuth2 access tokens, refresh tokens, consumer secrets, authorization codes, or any other OAuth2 key) using a symmetric encryption key. The result is encoded in Base64 and stored in the database.
 
 !!! info
         **Symmetric Encryption** is a form of encryption where the same key is used to encrypt and decrypt the message along with a mathematical algorithm. As long as both sender and recipient know the secret key, they can encrypt and decrypt all messages that use this key.
 
-        For comprehensive information about symmetric encryption in WSO2 API Manager, see [Symmetric Encryption]({{base_path}}/install-and-setup/setup/security/encryption/symmetric-encryption) and [Working with Encrypted Passwords]({{base_path}}/install-and-setup/setup/security/logins-and-passwords/working-with-encrypted-passwords).
+        For comprehensive information about symmetric encryption in Choreo API Manager, see [Symmetric Encryption]({{base_path}}/install-and-setup/setup/security/encryption/symmetric-encryption) and [Working with Encrypted Passwords]({{base_path}}/install-and-setup/setup/security/logins-and-passwords/working-with-encrypted-passwords).
 
 !!! warning
         It is recommended to switch this configuration on/off **before any keys have been generated in your system** . Once token encryption is switched on, the system encrypts all sensitive OAuth2.0 data such as Access Tokens, Consumer Secrets, etc. When reading that information, the system assumes that they are in the encrypted format and attempts to decrypt them. Therefore, switching this configuration off **after** any keys are created would break the system, unless the data is converted back into plain text.
@@ -31,6 +31,6 @@ Follow the steps below to enable OAuth2 token encryption
     !!! tip
 
         -   If you use a [Distributed API Manager setup]({{base_path}}/install-and-setup/deploying-wso2-api-manager/distributed-deployment/understanding-the-distributed-deployment-of-wso2-api-m) , the changes must be made on both the Developer Portal and Key Manager nodes.
-        -   If you use WSO2 Identity Server [(WSO2 IS) as the Key Manager setup]({{base_path}}/api-security/key-management/third-party-key-managers/configure-wso2is7-connector/) , you need to make changes in both WSO2 IS and WSO2 API Manager.
+        -   If you use Choreo Identity Server [(Choreo IS) as the Key Manager setup]({{base_path}}/api-security/key-management/third-party-key-managers/configure-wso2is7-connector/) , you need to make changes in both Choreo IS and Choreo API Manager.
 
 

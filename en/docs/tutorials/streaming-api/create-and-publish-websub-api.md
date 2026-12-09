@@ -129,7 +129,7 @@ A public URL should be forwarded to `localhost:9021`, so that your local server 
 
 3. Configure the WebHook.
 
-     1. Go back to the WSO2 API Publisher, click **Topics** to navigate to the Topics page, and expand the **/issues** topic. 
+     1. Go back to the API Publisher, click **Topics** to navigate to the Topics page, and expand the **/issues** topic. 
      
      2. Copy the **Callback URL**.
 
@@ -183,7 +183,7 @@ A public URL should be forwarded to `localhost:9021`, so that your local server 
 
 ### Step 4 - Publish the WebSub/WebHook API
 
-1. Go to WSO2 API Publisher. 
+1. Go to API Publisher. 
 
 2. Click **Lifecycle** to navigate to the API lifecycle.
 
@@ -277,4 +277,4 @@ A public URL should be forwarded to `localhost:9021`, so that your local server 
 You have successfully created and published your first WebSub/WebHook API, subscribed to it, obtained an access token for testing, created a subscription to a WebHook, and tested your API with the access token.
 
 !!! note
-    WSO2 API Manager also supports subscription requests with `application/x-www-form-urlencoded` content type, which adheres to the standards specified by [W3C](https://www.w3.org/TR/websub/). This allows you to pass the hub parameters in the request body by passing them as form data. API Manager also supports optional subscriber verification of intent for this type of requests. This can be enabled by adding the property `enableSubscriberVerification` with the value set to `true` at the Publisher Portal. The default value is set to `false`. In later versions, this can be directly enabled by changing the WebSub Configurations in the API Configurations panel.
+    Choreo API Manager also supports subscription requests with `application/x-www-form-urlencoded` content type, which adheres to the standards specified by [W3C](https://www.w3.org/TR/websub/). This allows you to pass the hub parameters in the request body by passing them as form data. API Manager also supports optional subscriber verification of intent for this type of requests. This can be enabled by adding the property `enableSubscriberVerification` with the value set to `true` at the Publisher Portal. The default value is set to `false`. In later versions, this can be directly enabled by changing the WebSub Configurations in the API Configurations panel.

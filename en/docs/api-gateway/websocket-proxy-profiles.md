@@ -1,8 +1,8 @@
 # Configure WebSocket Proxy Profiles
 
 !!! note
-    - This feature is available in WSO2 API Manager 4.7.0 starting from update level 6.
-    - This feature is available in WSO2 API Manager Universal Gateway 4.7.0 starting from update level 6.
+    - This feature is available in Choreo API Manager 4.7.0 starting from update level 6.
+    - This feature is available in Choreo API Manager Universal Gateway 4.7.0 starting from update level 6.
 
 ## Overview
 
