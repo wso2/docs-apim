@@ -91,7 +91,7 @@ The Semantic Cache supports Zilliz, Milvus, and AWS ElastiCache as vector databa
     "jedis.pool.max_idle" = 5
     ```
 
-    AWS ElastiCache is supported with the Valkey 9.1.0 and Valkey 8.2.0 engines.
+    This configuration has been tested with AWS ElastiCache for Valkey 8.2.0 and 9.1.0.
 
 You can optionally specify a `ttl` property to control the time-to-live for cached entries. If not set, the default TTL is 3600 seconds.
 
