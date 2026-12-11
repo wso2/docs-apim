@@ -123,7 +123,9 @@ The gateway only attempts a sync when all of the following are true:
 
 ### Editing a synced API in API Manager
 
-For a bottom-up API, the gateway is the source of truth: once synced, the API is visible in the Publisher in read-only mode. Make changes to a bottom-up API through the gateway's management REST API — the next sync run re-imports the definition into API Manager with overwrite enabled.
+For a bottom-up API, the gateway is the source of truth. Once synced, the API appears in the Publisher as a discovered API, and the Publisher disables **Deploy New Revision** and **Undeploy** for it, because the gateway controls deployment.
+
+The Publisher still lets you edit the API's other details, but don't — the next sync run re-imports the definition from the gateway with overwrite enabled, which discards those edits. For example, a description added in the Publisher is cleared the next time the gateway syncs the API. Make all changes to a bottom-up API through the gateway's management REST API instead.
 
 ## Deploy a REST API
 
@@ -286,7 +288,8 @@ A successful response looks like this. Use the `apiKey.apiKey` value as `<api-ke
     "createdAt": "2026-04-26T10:30:00Z",
     "createdBy": "admin",
     "expiresAt": null
-  }
+  },
+  "remainingApiKeyQuota": 9
 }
 ```
 
@@ -304,9 +307,15 @@ Once the sync completes, the API is available in API Manager.
 
 1. Sign in to the Publisher Portal at `https://<apim-host>:9443/publisher`.
 2. On the **APIs** page, search for **PetStore API**.
-3. Open the API and confirm that its version is `v1.0`, its context is `/petstore`, and it's deployed to the gateway you configured in `APIP_GW_CONTROLLER_CONTROLPLANE_GATEWAY_NAME`.
+3. Open the API and confirm on the **Overview** page that its version is `v1.0`, its context is `/petstore`, and its gateway type is **Platform Gateway**. A synced API is labeled **Discovered API**.
 
-The API appears in read-only mode, because the gateway is its source of truth. For details, see [Editing a synced API in API Manager](#editing-a-synced-api-in-api-manager).
+    ![Synced API overview in the Publisher Portal]({{base_path}}/assets/img/api-gateway/platform-gateway/bottom-up-publisher-overview.png)
+
+4. Go to **Deployments** and confirm that the API is deployed to the gateway you configured in `APIP_GW_CONTROLLER_CONTROLPLANE_GATEWAY_NAME`. The gateway creates a new revision on each sync run.
+
+    ![Synced API deployments in the Publisher Portal]({{base_path}}/assets/img/api-gateway/platform-gateway/bottom-up-publisher-deployments.png)
+
+Because the gateway owns deployment for a bottom-up API, **Deploy New Revision** and **Undeploy** are disabled in the Publisher. For details, see [Editing a synced API in API Manager](#editing-a-synced-api-in-api-manager).
 
 **Verify with the Publisher REST API**
 
@@ -489,15 +498,19 @@ curl -X PUT http://localhost:9090/api/management/v1/rest-apis/PetStoreAPI \
   --data-binary @petstore-api-updated.yaml
 ```
 
-If you're not sure which local file matches what's deployed, retrieve the current definition from the gateway first:
+If you're not sure which local file matches what's deployed, retrieve the current definition from the gateway first. The gateway returns it as JSON, so send it back with `Content-Type: application/json`:
 
 ```bash
 curl -X GET http://localhost:9090/api/management/v1/rest-apis/PetStoreAPI \
+  -H "Authorization: Basic ${BASE64_CREDENTIALS}" -o petstore-api-current.json
+
+curl -X PUT http://localhost:9090/api/management/v1/rest-apis/PetStoreAPI \
+  -H "Content-Type: application/json" \
   -H "Authorization: Basic ${BASE64_CREDENTIALS}" \
-  -H "Accept: application/yaml" -o petstore-api-current.yaml
+  --data-binary @petstore-api-current.json
 ```
 
-The retrieved definition includes a server-managed `status` section. Remove it before sending the file back in a `PUT` request.
+The retrieved definition includes a server-managed `status` section. You can leave it in place — the gateway ignores it on update.
 
 ## Troubleshooting
 
@@ -525,7 +538,7 @@ export APIP_GW_CONTROLLER_CONTROLPLANE_APIM_OAUTH2_CLIENT_SECRET=...
 
 ```bash
 curl -k https://<apim-host>:9443/internal/gateway/.well-known
-# Expected: {"gatewayPath": "/internal/data/v1"}
+# Expected: {"gatewayPath":"internal/data/v1","controlPlane":{"type":"APIM","version":"4.7.0"}}
 ```
 
 If this fails, verify network connectivity and firewall rules to the API Manager host, and check whether `insecure_skip_verify` is needed for your TLS setup.
@@ -574,7 +587,11 @@ Expected response:
 
 ```json
 {
-  "gatewayPath": "/internal/data/v1"
+  "gatewayPath": "internal/data/v1",
+  "controlPlane": {
+    "type": "APIM",
+    "version": "4.7.0"
+  }
 }
 ```
 
