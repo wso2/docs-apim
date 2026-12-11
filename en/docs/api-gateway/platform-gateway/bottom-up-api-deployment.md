@@ -111,7 +111,7 @@ When you deploy a REST API through the gateway controller:
 
 1. The API is deployed to the gateway immediately, and is available for routing, API key creation, and request processing.
 2. If `controller.controlplane.host` is configured and the gateway is connected to an on-premises API Manager instance, the gateway syncs the API to the Control Plane.
-3. The sync status is tracked in the gateway database as `pending`, `success`, or `failed`, with up to three automatic retries on failure.
+3. The sync status is tracked in the gateway database as `pending`, `success`, or `failed`. The API remains available on the gateway regardless of sync status. See [Track sync status](#track-sync-status) for the retry behavior and how to monitor it.
 
 ### Conditions for sync
 
@@ -120,13 +120,6 @@ The gateway only attempts a sync when all of the following are true:
 - An API Manager Control Plane connection is configured.
 - The gateway's WebSocket connection to the Control Plane is active.
 - The Control Plane is detected as running in on-premises mode (through its `.well-known` endpoint).
-
-### If sync fails
-
-- The API remains available on the gateway regardless of sync status.
-- Each sync run makes up to three immediate retry attempts. If all three fail, the sync status is marked `failed`, with error details recorded.
-- A new sync run is triggered automatically whenever you create, update, or delete the API, and whenever the gateway reconnects to the Control Plane. There's no separate periodic retry timer.
-- To trigger a sync run on demand, update the API with its current definition.
 
 ### Editing a synced API in API Manager
 
@@ -164,6 +157,7 @@ spec:
         key: X-API-Key
         in: header
 
+    # https://wso2.com/api-platform/policy-hub/policies/basic-ratelimit
     - name: basic-ratelimit
       version: v1
       params:
@@ -477,7 +471,16 @@ The gateway tracks the API Manager sync state internally, and you can monitor it
 | `success` | Successfully synced to API Manager | `Bottom-up sync: API synced successfully` |
 | `failed` | Sync failed after three retries | `Bottom-up sync: all retries exhausted` |
 
-See [If sync fails](#if-sync-fails) for when the gateway automatically starts a new sync run. To trigger one manually, update the API with its current definition — use the file that holds the latest definition, so that the retry doesn't revert an earlier change:
+### If sync fails
+
+The API remains available on the gateway regardless of sync status. When a sync run doesn't succeed, the gateway retries as follows:
+
+- Each sync run makes up to three immediate retry attempts. If all three fail, the sync status is marked `failed`, with error details recorded.
+- A new sync run is triggered automatically whenever you create, update, or delete the API, and whenever the gateway reconnects to the Control Plane. There's no separate periodic retry timer.
+
+### Trigger a sync run manually
+
+To start a sync run on demand, update the API with its current definition — use the file that holds the latest definition, so that the retry doesn't revert an earlier change:
 
 ```bash
 curl -X PUT http://localhost:9090/api/management/v1/rest-apis/PetStoreAPI \
@@ -553,7 +556,7 @@ The following entries are logged at `debug` level only, so they appear in the ga
 - `Failed to resolve gateway path from well-known endpoint, falling back to configured URL` — can't reach API Manager.
 - `Resolved WebSocket connect URL from well-known endpoint` — on-premises mode detected.
 
-If the gateway isn't connected, wait for the periodic automatic reconnection, or trigger a sync immediately by updating the API with its current definition.
+If the gateway isn't connected, wait for the periodic automatic reconnection, or [trigger a sync run manually](#trigger-a-sync-run-manually).
 
 ### "Access token not found"
 
