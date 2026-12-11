@@ -39,7 +39,7 @@ Before you begin, ensure that you have the following:
 
 ## Configure the gateway controller
 
-The shipped `config.toml` already has a `[controller.controlplane]` section with environment-variable interpolation for every field — set the values through environment variables (for example, in `api-platform.env`) rather than editing `config.toml` directly:
+The shipped `config.toml` already has a `[controller.controlplane]` section with environment-variable interpolation for the fields shown below — set the values through environment variables (for example, in `api-platform.env`) rather than editing `config.toml` directly:
 
 ```toml
 [controller.server]
@@ -55,9 +55,11 @@ token = '{% raw %}{{ env "APIP_GW_CONTROLLER_CONTROLPLANE_TOKEN" "" }}{% endraw 
 # For bottom-up sync to on-prem APIM
 host = '{% raw %}{{ env "APIP_GW_CONTROLLER_CONTROLPLANE_HOST" "" }}{% endraw %}'
 
-# Defaults to true. Skips TLS certificate verification for the connection to
-# the Control Plane, which is useful when it uses a self-signed certificate.
-# Set to false in production once the gateway trusts the issuing CA.
+# Skips TLS certificate verification for the connection to the Control Plane.
+# The shipped template falls back to true, so set
+# APIP_GW_CONTROLLER_CONTROLPLANE_INSECURE_SKIP_VERIFY=false and configure the
+# gateway to trust the issuing CA. Use true only for local testing against a
+# self-signed certificate.
 insecure_skip_verify = '{% raw %}{{ env "APIP_GW_CONTROLLER_CONTROLPLANE_INSECURE_SKIP_VERIFY" "true" }}{% endraw %}'
 
 # OAuth2 credentials (choose one option)
@@ -92,10 +94,14 @@ Set the values for the environment variables used above, for example in `api-pla
 ```bash
 APIP_GW_CONTROLLER_CONTROLPLANE_TOKEN=<registration-token>
 APIP_GW_CONTROLLER_CONTROLPLANE_HOST=<apim-host>:9443
+APIP_GW_CONTROLLER_CONTROLPLANE_INSECURE_SKIP_VERIFY=false
 APIP_GW_CONTROLLER_CONTROLPLANE_APIM_OAUTH2_CLIENT_ID=<clientId>
 APIP_GW_CONTROLLER_CONTROLPLANE_APIM_OAUTH2_CLIENT_SECRET=<clientSecret>
 APIP_GW_CONTROLLER_CONTROLPLANE_GATEWAY_NAME=onprem-gw
 ```
+
+!!! warning
+    Set `APIP_GW_CONTROLLER_CONTROLPLANE_INSECURE_SKIP_VERIFY=false` and make the gateway trust the CA that issued the API Manager certificate. Set it to `true` only for local testing against a self-signed certificate — the value is omitted from the shipped `api-platform.env`, and the template then falls back to `true`, which disables certificate verification.
 
 ## How it works
 
@@ -225,19 +231,38 @@ curl -X POST http://localhost:9090/api/management/v1/rest-apis \
   --data-binary @petstore-api.yaml
 ```
 
-A successful response looks like this:
+A successful response returns `201 Created` with the stored `RestApi` resource — the definition you sent, plus a server-managed `status` section:
 
 ```json
 {
-  "uuid": "api-uuid-12345",
-  "displayName": "PetStore API",
-  "version": "v1.0",
-  "context": "/petstore",
-  "origin": "gateway_api",
-  "desiredState": "deployed",
-  "createdAt": "2026-04-26T10:30:00Z"
+  "apiVersion": "gateway.api-platform.wso2.com/v1",
+  "kind": "RestApi",
+  "metadata": {
+    "name": "PetStoreAPI"
+  },
+  "spec": {
+    "displayName": "PetStore API",
+    "version": "v1.0",
+    "context": "/petstore",
+    "upstream": {
+      "main": {
+        "url": "https://petstore.example.com"
+      }
+    },
+    "policies": [],
+    "operations": []
+  },
+  "status": {
+    "id": "PetStoreAPI",
+    "state": "deployed",
+    "createdAt": "2026-04-26T10:30:00Z",
+    "updatedAt": "2026-04-26T10:30:00Z",
+    "deployedAt": "2026-04-26T10:30:00Z"
+  }
 }
 ```
+
+The `policies` and `operations` arrays are abbreviated here; the response echoes the ones you sent.
 
 !!! note
     To confirm the Control Plane sync status, check the gateway controller logs for `Bottom-up sync: starting` and `Bottom-up sync: API synced successfully` entries. If the sync fails, the log includes the error detail, and the gateway retries automatically.
@@ -279,7 +304,19 @@ curl http://localhost:8080/petstore/pet/123 \
 
 #### Step 4: Verify the API in the on-premises API Manager (optional)
 
-Once the sync completes, the API is available in API Manager. You can check this using the [Publisher REST API v4]({{base_path}}/reference/product-apis/publisher-apis/publisher-v4/publisher-v4/).
+Once the sync completes, the API is available in API Manager.
+
+**Verify in the Publisher Portal**
+
+1. Sign in to the Publisher Portal at `https://<apim-host>:9443/publisher`.
+2. On the **APIs** page, search for **PetStore API**.
+3. Open the API and confirm that its version is `v1.0`, its context is `/petstore`, and it's deployed to the gateway you configured in `APIP_GW_CONTROLLER_CONTROLPLANE_GATEWAY_NAME`.
+
+The API appears in read-only mode, because the gateway is its source of truth. For details, see [Editing a synced API in API Manager](#editing-a-synced-api-in-api-manager).
+
+**Verify with the Publisher REST API**
+
+You can also check the API using the [Publisher REST API v4]({{base_path}}/reference/product-apis/publisher-apis/publisher-v4/publisher-v4/). The following commands use `-k`, because the API Manager instance in this guide uses a self-signed certificate. Omit it when the certificate is issued by a trusted CA.
 
 `<apim-token>` is an OAuth2 access token for the Publisher API, scoped to `apim:api_view`. Get one using the same client ID and secret configured for the gateway:
 
@@ -363,9 +400,13 @@ When you update an API:
 3. The gateway automatically re-syncs the API to the on-premises API Manager instance.
 4. Once sync completes, the gateway and API Manager both reflect the updated version.
 
+To watch the re-sync, follow the logs of the running gateway controller. For the Docker Compose distribution, run the following from the gateway distribution directory:
+
 ```bash
-tail -f gateway-controller.log | grep "Bottom-up sync"
+docker compose logs -f gateway-controller | grep "Bottom-up sync"
 ```
+
+For other deployments, use the equivalent log command — for example, `kubectl logs -f <gateway-controller-pod>` on Kubernetes.
 
 ## Manage API keys
 
@@ -436,14 +477,24 @@ The gateway tracks the API Manager sync state internally, and you can monitor it
 | `success` | Successfully synced to API Manager | `Bottom-up sync: API synced successfully` |
 | `failed` | Sync failed after three retries | `Bottom-up sync: all retries exhausted` |
 
-See [If sync fails](#if-sync-fails) for when the gateway automatically starts a new sync run. To trigger one manually, update the API with its current definition:
+See [If sync fails](#if-sync-fails) for when the gateway automatically starts a new sync run. To trigger one manually, update the API with its current definition — use the file that holds the latest definition, so that the retry doesn't revert an earlier change:
 
 ```bash
 curl -X PUT http://localhost:9090/api/management/v1/rest-apis/PetStoreAPI \
   -H "Content-Type: application/yaml" \
   -H "Authorization: Basic ${BASE64_CREDENTIALS}" \
-  --data-binary @petstore-api.yaml
+  --data-binary @petstore-api-updated.yaml
 ```
+
+If you're not sure which local file matches what's deployed, retrieve the current definition from the gateway first:
+
+```bash
+curl -X GET http://localhost:9090/api/management/v1/rest-apis/PetStoreAPI \
+  -H "Authorization: Basic ${BASE64_CREDENTIALS}" \
+  -H "Accept: application/yaml" -o petstore-api-current.yaml
+```
+
+The retrieved definition includes a server-managed `status` section. Remove it before sending the file back in a `PUT` request.
 
 ## Troubleshooting
 
