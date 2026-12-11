@@ -125,7 +125,7 @@ The gateway only attempts a sync when all of the following are true:
 
 For a bottom-up API, the gateway is the source of truth. Once synced, the API appears in the Publisher as a discovered API, and the Publisher disables **Deploy New Revision** and **Undeploy** for it, because the gateway controls deployment.
 
-The Publisher still lets you edit the API's other details, but don't — the next sync run re-imports the definition from the gateway with overwrite enabled, which discards those edits. For example, a description added in the Publisher is cleared the next time the gateway syncs the API. Make all changes to a bottom-up API through the gateway's management REST API instead.
+Make all other changes to a bottom-up API through the gateway's management REST API. Changes made on the API Manager side don't survive: each sync run re-imports the definition from the gateway with overwrite enabled, so a description edited through the Publisher REST API, for example, is cleared the next time the gateway syncs the API.
 
 ## Deploy a REST API
 
