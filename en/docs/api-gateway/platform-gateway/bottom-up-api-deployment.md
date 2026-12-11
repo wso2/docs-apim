@@ -556,7 +556,7 @@ The following entries are logged at `debug` level only, so they appear in the ga
 - `Failed to resolve gateway path from well-known endpoint, falling back to configured URL` — can't reach API Manager.
 - `Resolved WebSocket connect URL from well-known endpoint` — on-premises mode detected.
 
-If the gateway isn't connected, wait for the periodic automatic reconnection, or [trigger a sync run manually](#trigger-a-sync-run-manually).
+While the gateway is disconnected, no sync runs — a manual update applies the change to the gateway but doesn't start a sync. Restore the connection first: fix the underlying cause and wait for the periodic automatic reconnection, which starts a new sync run on its own. If the API is still out of sync after the gateway reconnects, [trigger a sync run manually](#trigger-a-sync-run-manually).
 
 ### "Access token not found"
 
