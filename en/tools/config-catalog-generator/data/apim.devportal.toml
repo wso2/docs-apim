@@ -12,3 +12,4 @@ enable_forum = true
 enable_legacy_api_keys = true
 mode = "HYBRID"
 url_generation_secret = "your_secret"
+validate_application_owner_in_user_store = true

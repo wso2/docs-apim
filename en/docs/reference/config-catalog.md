@@ -4855,6 +4855,7 @@ enable_forum = true
 enable_legacy_api_keys = true
 mode = "HYBRID"
 url_generation_secret = "your_secret"
+validate_application_owner_in_user_store = true
 </code></pre>
                     </div>
                 </div>
@@ -5136,6 +5137,27 @@ url_generation_secret = "your_secret"
                                     </div>
                                     <div class="param-description">
                                         <p>Secret key used to sign the WSDL URLs of SOAP APIs that are generated via the Developer Portal. If this is not configured, a random key is generated at each server startup, so previously generated URLs become invalid after a restart and are not valid across nodes in a clustered deployment. Use a randomly generated string of at least 32 characters (for example, generated using <code>openssl rand -base64 32</code>) and encrypt it using Secure Vault.</p>
+                                    </div>
+                                </div>
+                            </div><div class="param">
+                                <div class="param-name">
+                                  <span class="param-name-wrap"> <code>validate_application_owner_in_user_store</code> </span>
+                                </div>
+                                <div class="param-info">
+                                    <div>
+                                        <p>
+                                            <span class="param-type string"> boolean </span>
+                                            
+                                        </p>
+                                        <div class="param-default">
+                                            <span class="param-default-value">Default: <code>false</code></span>
+                                        </div>
+                                        <div class="param-possible">
+                                            <span class="param-possible-values">Possible Values: <code>true, false</code></span>
+                                        </div>
+                                    </div>
+                                    <div class="param-description">
+                                        <p>When the owner of an application is changed through the Admin Portal or the Admin REST API, only allow the change if the new owner exists in the user store. If this is disabled, users who do not exist in the user store can be set as the owner if they had logged in to the Developer Portal before. When enabled, users who are not provisioned to the user store (federated users - JIT provisioning disabled) cannot be set as application owners.</p>
                                     </div>
                                 </div>
                             </div>
