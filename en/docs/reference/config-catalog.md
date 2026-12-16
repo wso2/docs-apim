@@ -6918,6 +6918,64 @@ If a token is revoked, the notification will be sent to the JMS topic. Write a c
 
 
 
+## API-M token validation
+
+
+<div class="mb-config-catalog">
+    <section>
+        <div class="mb-config-options">
+            <div class="superfences-tabs">
+            
+            <input name="128" type="checkbox" id="_tab_128">
+                <label class="tab-selector" for="_tab_128"><i class="icon fa fa-code"></i></label>
+                <div class="superfences-content">
+                    <div class="mb-config-example">
+<pre><code class="toml">[apim.token.validation]
+enforce_type_header_validation = true</code></pre>
+                    </div>
+                </div>
+                <div class="doc-wrapper">
+                    <div class="mb-config">
+                        <div class="config-wrap">
+                            <code>[apim.token.validation]</code>
+                            
+                            <p>
+                                Enforces validation of the JWT <code>typ</code> header when a JWT is presented as an access token. When enabled, the Gateway accepts a JWT only if its header carries <code>typ: at+jwt</code> (RFC 9068), so JWTs that are not access tokens, such as OpenID Connect ID tokens, are rejected with an Invalid Credentials (900901) error.
+                            </p>
+                        </div>
+                        <div class="params-wrap">
+                            <div class="param">
+                                <div class="param-name">
+                                  <span class="param-name-wrap"> <code>enforce_type_header_validation</code> </span>
+                                </div>
+                                <div class="param-info">
+                                    <div>
+                                        <p>
+                                            <span class="param-type string"> boolean </span>
+                                            
+                                        </p>
+                                        <div class="param-default">
+                                            <span class="param-default-value">Default: <code>false</code></span>
+                                        </div>
+                                        <div class="param-possible">
+                                            <span class="param-possible-values">Possible Values: <code>true</code>, <code>false</code></span>
+                                        </div>
+                                    </div>
+                                    <div class="param-description">
+                                        <p>Set to <code>true</code> to accept only JWTs with the <code>at+jwt</code> type header as access tokens. Disabled by default for backward compatibility. Before enabling it, make sure every Key Manager that issues JWT access tokens for your APIs sets the <code>typ: at+jwt</code> header (the Resident Key Manager does). Access tokens issued without this header, including tokens issued before the header was introduced, will be rejected once this is enabled.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+
+
 ## API-M Event Hub configurations
 
 
