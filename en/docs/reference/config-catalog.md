@@ -5468,11 +5468,11 @@ enforce_type_header_validation = true</code></pre>
                                             <span class="param-default-value">Default: <code>false</code></span>
                                         </div>
                                         <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>true</code>, <code>false</code></span>
+                                            <span class="param-possible-values">Possible Values: <code>true,false</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
-                                        <p>Set to <code>true</code> to accept only JWTs with the <code>at+jwt</code> type header as access tokens. Disabled by default for backward compatibility. Before enabling it, make sure every Key Manager that issues JWT access tokens for your APIs sets the <code>typ: at+jwt</code> header (the Resident Key Manager does). Access tokens issued without this header, including tokens issued before the header was introduced, will be rejected once this is enabled. For this version, this configuration is available through WSO2 Updates 2.0; update the product to the latest update level before using it.</p>
+                                        <p>Set to true to accept only JWTs with the &#39;at+jwt&#39; type header as access tokens. Disabled by default for backward compatibility. Before enabling it, make sure every Key Manager that issues JWT access tokens for your APIs sets the &#39;typ: at+jwt&#39; header (the Resident Key Manager does). Access tokens issued without this header, including tokens issued before the header was introduced, will be rejected once this is enabled. For this version, this configuration is available through WSO2 Updates 2.0; update the product to the latest update level before using it.</p>
                                     </div>
                                 </div>
                             </div>
