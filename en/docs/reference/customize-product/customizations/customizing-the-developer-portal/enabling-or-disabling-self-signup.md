@@ -2,7 +2,7 @@
 
 #### Disabling Self Signup
 
-In a multi-tenanted API Manager setup, self-signup to the Developer Portal works out-of-the-box for all the tenants, including the super tenant. **In order to disable self-signup for a particular tenant, follow the steps below.**.
+In a multi-tenanted API Manager setup, self-signup to the Developer Portal works out-of-the-box for all the tenants, including the super tenant. **In order to disable self-signup for a particular tenant, follow the steps below.**
 
 1. Sign in to the management console ( `https://<HostName>:9443/carbon` ) as tenant admin.
 
