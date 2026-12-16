@@ -26,8 +26,8 @@ public class SimpleClassMediator extends AbstractMediator {
     public SimpleClassMediator(){}
 
     public boolean mediate(MessageContext mc) {
-        // Do something useful..
-        // Implementation of Reading the properly values of Message context and modifying request / logging properties
+        // Do something useful.
+        // Implementation of reading the property values of the message context and modifying the request / logging properties
         return true;
     }
 
