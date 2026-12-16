@@ -1970,6 +1970,27 @@
             "exampleFile": "apim.token.revocation.toml"
         },
         {
+            "title": "API-M token validation",
+            "options": [
+                {
+                    "name": "apim.token.validation",
+                    "required": false,
+                    "description": "Enforces validation of the JWT <code>typ</code> header when a JWT is presented as an access token. When enabled, the Gateway accepts a JWT only if its header carries <code>typ: at+jwt</code> (RFC 9068), so JWTs that are not access tokens, such as OpenID Connect ID tokens, are rejected with an Invalid Credentials (900901) error.",
+                    "params": [
+                        {
+                            "name": "enforce_type_header_validation",
+                            "type": "boolean",
+                            "required": false,
+                            "default": "false",
+                            "possible": "true,false",
+                            "description": "Set to true to accept only JWTs with the 'at+jwt' type header as access tokens. Disabled by default for backward compatibility. Before enabling it, make sure every Key Manager that issues JWT access tokens for your APIs sets the 'typ: at+jwt' header (the Resident Key Manager does). Access tokens issued without this header, including tokens issued before the header was introduced, will be rejected once this is enabled. For this version, this configuration is available through WSO2 Updates 2.0; update the product to the latest update level before using it."
+                        }
+                    ]
+                }
+            ],
+            "exampleFile": "apim.token.validation.toml"
+        },
+        {
             "title": "Enable Notifications",
             "options": [
                 {
