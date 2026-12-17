@@ -6940,7 +6940,7 @@ enforce_type_header_validation = true</code></pre>
                             <code>[apim.token.validation]</code>
                             
                             <p>
-                                Enforces validation of the JWT <code>typ</code> header when a JWT is presented as an access token. When enabled, the Gateway accepts a JWT only if its header carries <code>typ: at+jwt</code> (RFC 9068), so JWTs that are not access tokens, such as OpenID Connect ID tokens, are rejected with an Invalid Credentials (900901) error.
+                                Enforces validation of the JWT <code>typ</code> header when a JWT is presented as an access token. When enabled, the Gateway accepts a JWT only if its header carries <code>typ: at+jwt</code> (RFC 9068), so JWTs that are not access tokens are rejected.
                             </p>
                         </div>
                         <div class="params-wrap">
@@ -6962,7 +6962,7 @@ enforce_type_header_validation = true</code></pre>
                                         </div>
                                     </div>
                                     <div class="param-description">
-                                        <p>Set to true to accept only JWTs with the &#39;at+jwt&#39; type header as access tokens. Disabled by default for backward compatibility. Before enabling it, make sure every Key Manager that issues JWT access tokens for your APIs sets the &#39;typ: at+jwt&#39; header (the Resident Key Manager does). Access tokens issued without this header, including tokens issued before the header was introduced, will be rejected once this is enabled.</p>
+                                        <p>Set to true to accept only JWTs with the &#39;at+jwt&#39; type header as access tokens. Disabled by default. Before enabling it, make sure every Key Manager that issues JWT access tokens for your APIs sets the &#39;typ: at+jwt&#39; header. Access tokens issued without this header will be rejected once this is enabled.</p>
                                     </div>
                                 </div>
                             </div>
