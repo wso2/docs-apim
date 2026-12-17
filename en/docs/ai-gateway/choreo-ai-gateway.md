@@ -2,7 +2,7 @@
 
 We recommend the **[Choreo AI Gateway](https://choreolabs.com/documentation/ai-agent-management/ai-gateway/latest/)**, managed through the **[Choreo AI & Agent Control Plane](https://choreolabs.com/documentation/ai-agent-management/ai-agent-control-plane/latest/)**, for all new AI APIs and MCP Servers.
 
-This page explains what the new AI Gateway is, how it fits with the AI & Agent Control Plane, and how to move existing AI APIs and MCP Servers from the API Manager AI Gateway.
+This page explains what the new AI Gateway is, how it fits with the AI & Agent Control Plane, and how to move existing AI APIs and MCP Servers from the Choreo API Manager AI Gateway.
 
 ## How the two AI Gateways compare
 
