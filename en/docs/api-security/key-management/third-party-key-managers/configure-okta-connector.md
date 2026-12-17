@@ -1,6 +1,6 @@
 # Configure Okta as a Key Manager
 
-It is possible to integrate the WSO2 API Manager with an external Identity and Access Management server (IAM) using the Okta OAuth Authorization Server to manage the OAuth clients and tokens that are required by WSO2 API Manager. WSO2 API Manager has inbuilt support to consume APIs exposed by Okta OAuth.
+It is possible to integrate the Choreo API Manager with an external Identity and Access Management server (IAM) using the Okta OAuth Authorization Server to manage the OAuth clients and tokens that are required by Choreo API Manager. Choreo API Manager has inbuilt support to consume APIs exposed by Okta OAuth.
 
 Follow the instructions below to configure Okta as a third-party Key Manager:
 
@@ -98,9 +98,9 @@ Follow the instructions below to configure Okta as a third-party Key Manager:
      [![Okta authorization server settings]({{base_path}}/assets/img/administer/okta-authorization-server-settings.png)]({{base_path}}/assets/img/administer/okta-authorization-server-settings.png)
 
 
-## Step 2 - Configure WSO2 API Manager
+## Step 2 - Configure Choreo API Manager
 
-1. Start WSO2 API Manager.
+1. Start Choreo API Manager.
 
 2. Sign in to the Admin Portal.
 

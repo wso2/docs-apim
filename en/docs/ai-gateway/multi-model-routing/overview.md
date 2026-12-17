@@ -1,6 +1,6 @@
 # Multi-Model Routing
 
-AI APIs often require flexibility in routing requests to multiple models within the same AI provider. The Multi-Model Routing feature in WSO2 API Manager enables API creators to define and enforce routing strategies for distributing requests across different AI models. This ensures efficient resource utilization, enhances reliability, and optimizes performance.
+AI APIs often require flexibility in routing requests to multiple models within the same AI provider. The Multi-Model Routing feature in Choreo API Manager enables API creators to define and enforce routing strategies for distributing requests across different AI models. This ensures efficient resource utilization, enhances reliability, and optimizes performance.
 
 With Multi-Model Routing, API designers can configure either of the following routing strategies:
 

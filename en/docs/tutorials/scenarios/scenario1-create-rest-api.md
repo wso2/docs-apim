@@ -8,9 +8,9 @@ This tutorial is part of a series that guides you through all the capabilities o
 
 Coltrain is one of the railway companies that is partnered up with GOGO Train to provide better service to their customers. Coltrain already has some internally managed APIs deployed in-house and these are managed by their internal development team. One of the APIs is a train schedule retrieval API, which is intended for the public community to get the Coltrain schedules. Currently, this API is exposed to the public and the Coltrain development team faces challenges in maintaining and handling the high load for the API. 
 
-By exposing this API through WSO2 API Manager, Coltrain expects to get the full benefits of an API Management solution such as API lifecycle management, security, rate limiting, etc. and decouple the maintenance overhead from the internal teams. 
+By exposing this API through Choreo API Manager, Coltrain expects to get the full benefits of an API Management solution such as API lifecycle management, security, rate limiting, etc. and decouple the maintenance overhead from the internal teams. 
 
-WSO2 API manager provides capability to import OAS definitions and create the API using that. 
+Choreo API Manager provides capability to import OAS definitions and create the API using that. 
 
 <img src="{{base_path}}/assets/img/tutorials/scenario-tutorials/scenario1.png" title="Import OAS definition to API-M" width="630"/>
     
@@ -29,9 +29,9 @@ You will receive the following response.
 
 ```
 
-This indicates that the backend is working fine. Next, let’s expose this API through WSO2 API Manager. 
+This indicates that the backend is working fine. Next, let’s expose this API through Choreo API Manager. 
 
-## Step 2: Expose the API through WSO2 API Manager
+## Step 2: Expose the API through Choreo API Manager
 
 1. Log on to https://localhost:9443/publisher/apis using a Coltrain publisher user. Use user as `apiprovider@coltrain.com` and password as `user123`.
 2. Select **Import Open API** option under **REST API** section
@@ -63,7 +63,7 @@ To implement this, follow the steps below.
 
 4. Save the API.
 
-Before Publishing the API, Coltrain developers want to test this API. WSO2 API Manager provides a Test console to test the API while it is in the development stage.
+Before Publishing the API, Coltrain developers want to test this API. Choreo API Manager provides a Test console to test the API while it is in the development stage.
 
 ## Step 4: Deploy the API in the Gateway
 

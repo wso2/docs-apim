@@ -1,6 +1,6 @@
 # Tutorials Overview
 
-The tutorials of WSO2 API Manager guide you to get hands-on experience with product capabilities.
+The tutorials of Choreo API Manager guide you to get hands-on experience with product capabilities.
 
 ## Scenario Tutorials
 

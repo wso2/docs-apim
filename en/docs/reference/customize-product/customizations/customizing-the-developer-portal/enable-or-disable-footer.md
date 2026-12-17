@@ -32,7 +32,7 @@ The `defaultTheme.js` file has all the parameters defining the look and feel of 
 | dangerMode | boolean | When true, injects raw HTML via `dangerouslySetInnerHTML` and sets `contentEditable` (unsafe if HTML isn't sanitized). Default: false. |
 | active | boolean | Footer is visible if true (default). Hidden if false. |
 | footerHTML | string | HTML to render in the footer; overrides `text`. Normally rendered via `HTMLRender`; with `dangerMode` it is injected raw and editable. Leave empty to use `text` or the default. |
-| text | string | Leave empty to show the default WSO2 text. Provide custom text to display your own content. |
+| text | string | Leave empty to show the default Choreo Labs text. Provide custom text to display your own content. |
 | background | string | Set the background color of the footer (CSS color value, e.g., `#000`). |
 | color | string | Set the font color for the footer text (CSS color value, e.g., `#fff`). |
 | height | integer | Height of the footer in pixels. Default: 50. |

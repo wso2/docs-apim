@@ -19,10 +19,10 @@ You can either configure the recaptcha for a tenant, or configure it globally.
 
 ## Configuring self-registration with reCaptcha for a specific tenant
 
-1.  Set up reCaptcha with the WSO2 API Manager. For instructions on
+1.  Set up reCaptcha with the Choreo API Manager. For instructions on
     how to do this and more information about reCaptcha, see [Setting Up
     ReCaptcha]({{base_path}}/install-and-setup/setup/security/logins-and-passwords/setting-up-recaptcha).
-2.  Start the WSO2 API Manager and log in to the management console.
+2.  Start the Choreo API Manager and log in to the management console.
 3.  Click on **List** under **Identity Providers** on the **Main** tab.
 4.  Click **Resident Identity Provider**.
 5.  Expand the **Account Management Policies** tab and then expand the
@@ -31,7 +31,7 @@ You can either configure the recaptcha for a tenant, or configure it globally.
     self registration flow.  
     ![self-registration-enable-recaptcha]({{base_path}}/assets/img/learn/api-security/recaptcha/self-registration-enable-recaptcha.png)
 7.  You have now successfully configured reCaptcha for the self
-    registration flow. Start the WSO2 API Manager and log in to the
+    registration flow. Start the Choreo API Manager and log in to the
     **My Account** using the following link:
     <https://localhost:9443/myaccount>
 

@@ -1,6 +1,6 @@
 # AWS Bedrock Guardrail
 
-The **AWS Bedrock Guardrail** is a custom Synapse mediator for **WSO2 API Manager Classic Gateway**, designed to enforce safeguards using the **AWS Bedrock Guardrails Service**.
+The **AWS Bedrock Guardrail** is a custom Synapse mediator for **Choreo API Manager Classic Gateway**, designed to enforce safeguards using the **AWS Bedrock Guardrails Service**.
 
 This policy strengthens AI API safety by validating both incoming AI API requests and GenAI responses against the AWS Bedrock Guardrails Service and applies the corresponding actions: **Allow, Block, or Mask**.
 
@@ -33,7 +33,7 @@ The AWS Bedrock Guardrails Service identifies PII in the given content that viol
 ## How to Use
 
 !!! important
-    ℹ️ Note: You need an AWS Bedrock Guardrail resource to use this policy. Follow the [prerequisites](http://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prereq.html) section from Amazon Bedrock Guardrails and configure the secrets in WSO2 API Manager to enable this policy.
+    ℹ️ Note: You need an AWS Bedrock Guardrail resource to use this policy. Follow the [prerequisites](http://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prereq.html) section from Amazon Bedrock Guardrails and configure the secrets in Choreo API Manager to enable this policy.
 
     Add the following to the `$APIM_HOME/repository/conf/deployment.toml` file:
 

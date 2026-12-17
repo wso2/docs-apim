@@ -1,6 +1,6 @@
 #Gateway Policies
 
-In WSO2 API Manager, managing Global Level Policies within the gateway infrastructure is made easier. This streamlines policy handling, eliminating the need for administrators to manually create XML-type policy files. This feature facilitates a user-friendly approach to handling policies, eliminates the requirement for manual XML creation and placement in specific directories, and enhances control by providing a clear interface for creating, deploying, and undeploying policies, offering administrators better control over policy management.
+In Choreo API Manager, managing Global Level Policies within the gateway infrastructure is made easier. This streamlines policy handling, eliminating the need for administrators to manually create XML-type policy files. This feature facilitates a user-friendly approach to handling policies, eliminates the requirement for manual XML creation and placement in specific directories, and enhances control by providing a clear interface for creating, deploying, and undeploying policies, offering administrators better control over policy management.
 
 !!! note
     Policies added globally using the older approach: creating XML files following the naming pattern `WSO2AM--Ext--<DIRECTION>` and saving them in the `<API-M_HOME>/repository/deployment/server/synapse-configs/default/sequences` directory, will not be overridden by the global policies added through the UI. Policies applied via manual file addition will take precedence over the policies deployed through the UI.
@@ -12,7 +12,7 @@ In WSO2 API Manager, managing Global Level Policies within the gateway infrastru
 
 Follow the instructions provided below to create a gateway policy:
 
-1. Sign in to the WSO2 API Publisher.
+1. Sign in to the API Publisher.
 
     `https://<hostname>:9443/publisher`
 

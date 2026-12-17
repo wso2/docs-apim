@@ -2,7 +2,7 @@
 
 In contrast to the usual one-way SSL authentication where a client verifies the identity of the server, in mutual SSL the server validates the identity of the client so that both parties trust each other. This builds a system that has very tight security and avoids any requests made to the client with regard to providing its username/password, as long as the server is aware of the certificates that belong to the client.
 
-The following section explains as to how the APIs in WSO2 API Manager can be secured using mutual SSL in addition to OAuth2.
+The following section explains as to how the APIs in Choreo API Manager can be secured using mutual SSL in addition to OAuth2.
 
 !!! note
       Mutual SSL/TLS is a security protocol that ensures both the client and the server authenticate with each other. It builds on the standard SSL/TLS protocol used in HTTPS to add an additional layer of security. Hence from APIM 4.0.0 onwards, when using Mutual SSL to invoke APIs, **it is a must to use HTTPS as the transport**.

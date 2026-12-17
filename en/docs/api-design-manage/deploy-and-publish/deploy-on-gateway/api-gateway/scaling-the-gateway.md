@@ -10,11 +10,11 @@ For key validation, the Gateway can usually handle 3,000 transactions per second
 -   When the cache is enabled at the Key Manager and disabled at the Gateway, you can have only one Gateway per Key Manager.
 -   If both caches are disabled (not recommended), even with only one Gateway per Key Manager, the system may not be able to handle the load, as the Key Manager will only be able to handle 500 TPS.
 
-For more information, see [Key cache]({{base_path}}/administer/product-configurations/configuring-caching/#key-cache) in the WSO2 API Manager documentation.
+For more information, see [Key cache]({{base_path}}/administer/product-configurations/configuring-caching/#key-cache) in the Choreo API Manager documentation.
 
 ### Scaling Gateways and Traffic Managers
 
-Based on performance tests conducted at WSO2 Labs, a single Traffic Manager (TM) can handle approximately 20,000 events per second under standard conditions. The recommended deployment ratio is 10 API Gateways per TM to maintain optimal performance. These results were obtained using 5 APIs, 10 Applications, and the default throttling policies shipped with WSO2 API Manager.
+Based on performance tests conducted at Choreo Labs, a single Traffic Manager (TM) can handle approximately 20,000 events per second under standard conditions. The recommended deployment ratio is 10 API Gateways per TM to maintain optimal performance. These results were obtained using 5 APIs, 10 Applications, and the default throttling policies shipped with Choreo API Manager.
 
 **Things to Consider When Deploying the TM:**
 

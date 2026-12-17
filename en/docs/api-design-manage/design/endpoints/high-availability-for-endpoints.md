@@ -2,7 +2,7 @@
 
 ## Configuring Load Balancing Endpoints
 
-When using WSO2 API Manager, you can configure load balancing endpoints via the API Publisher.
+When using Choreo API Manager, you can configure load balancing endpoints via the API Publisher.
 
 1. When you [create an API]({{base_path}}/api-design-manage/design/create-api/create-rest-api/create-a-rest-api), to configure load balancing endpoints go to the edit view of the API, click **Endpoint** to view the Endpoint page.
 
@@ -67,7 +67,7 @@ When using WSO2 API Manager, you can configure load balancing endpoints via the 
 5. Click **SAVE**.
 
 ## Configuring Failover Group of Endpoints
-When using WSO2 API Manager, you can configure failover group endpoints via the API Publisher.
+When using Choreo API Manager, you can configure failover group endpoints via the API Publisher.
 
 1. When you [create an API]({{base_path}}/api-design-manage/design/create-api/create-rest-api/create-a-rest-api), to configure failover endpoints go to the edit view of the API, click **Endpoint** to view the Endpoint page.
 

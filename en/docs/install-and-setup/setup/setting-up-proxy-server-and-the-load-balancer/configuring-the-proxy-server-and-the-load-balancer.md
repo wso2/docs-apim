@@ -1,6 +1,6 @@
 # Configuring the Proxy Server and the Load Balancer
 
-A load balancer or reverse proxy is required to map external traffic with ports and URLs that WSO2 API Manager (WSO2 API-M) uses internally. 
+A load balancer or reverse proxy is required to map external traffic with ports and URLs that Choreo API Manager (Choreo API-M) uses internally. 
 
 Follow the instructions below to configure load balancing together with reverse proxying.
 
@@ -53,7 +53,7 @@ Carry out the following steps to configure the load balancer to front multiple 
 1.  Install NGINX in a server configured in your cluster.
 
     !!! note
-        The NGINX version that you need to install varies based on the WSO2 API-M components that the load balancer is fronting.
+        The NGINX version that you need to install varies based on the Choreo API-M components that the load balancer is fronting.
 
     <table>
     <thead>
@@ -118,7 +118,7 @@ Carry out the following steps to configure the load balancer to front multiple 
 
     **Single node**:
 
-    -   The placeholder {node-ip-address} corresponds to the IP address of the backend node in which the WSO2 API-M server is running.
+    -   The placeholder {node-ip-address} corresponds to the IP address of the backend node in which the Choreo API-M server is running.
     -   In the sample configuration given below, the hostname api.am.wso2.com is used to access an all-in-one instance of the API-M runtime and gw.am.wso2.com is used to invoke APIs. Only HTTPS is allowed.
 
     **Active-Active**
@@ -437,7 +437,7 @@ hostname = "<loadbalancer_hostname>""
 
 ### Step 4 - Configure the dynamic callback origin
 
-When you have a custom URL configured for WSO2 API-M client applications (Publisher/ Developer Portal/ Admin Portal), the callback origin also has to be changed dynamically according to the X-Forwarded-For header in a typical scenario.
+When you have a custom URL configured for Choreo API-M client applications (Publisher/ Developer Portal/ Admin Portal), the callback origin also has to be changed dynamically according to the X-Forwarded-For header in a typical scenario.
 
 The following instructions are optional if you do not have a custom URL configured.
 

@@ -1,6 +1,6 @@
 # Overview
 
-WSO2 API Manager is a fully open-source API management platform that supports the complete API lifecycle. It enables organizations to design, secure, publish, and analyze APIs while providing developers with a rich marketplace experience. It also provides enterprise-grade security, advanced gateway capabilities, and AI-powered features.
+Choreo API Manager is a fully open-source API management platform that supports the complete API lifecycle. It enables organizations to design, secure, publish, and analyze APIs while providing developers with a rich marketplace experience. It also provides enterprise-grade security, advanced gateway capabilities, and AI-powered features.
 
 ## Core Capabilities
 <hr style="border: 0; border-top: 1px solid #ccc; margin-top: -10px; margin-bottom: 20px;">
@@ -41,7 +41,7 @@ Enterprise-grade AI infrastructure management with dual gateway modes:
 Deploy APIs across multiple gateway types with centralized management:
 
 - **Classic Gateway (Universal)**: Enterprise-grade API gateway with rate limiting, response caching, threat protection, policies, and scalability
-- **Kubernetes Gateway Integration**: API Manager as Control Plane for WSO2 Kubernetes Gateway deployments
+- **Kubernetes Gateway Integration**: API Manager as Control Plane for Kubernetes Gateway deployments
 - **Federated Gateways**: Deploy and discover APIs on AWS API Gateway, Azure API Gateway, Kong Gateway, and Envoy Gateway
 - **Multiple Environments**: Production, sandbox, and custom gateway environments
 - **Gateway Policies**: Transformations, mediations, custom handlers, and policy enforcement
@@ -56,7 +56,7 @@ Multi-layered security with flexible authentication and authorization:
 
 - **Authentication Methods**: OAuth 2.0, API Keys, Mutual SSL, Basic Authentication, and Certificate-Bound Access Tokens
 - **Authorization**: Role-based access control (RBAC), OAuth scopes, XACML policies, and application scopes
-- **Key Manager Integration**: Built-in key manager plus third-party support for WSO2 Identity Server, Keycloak, Okta, Auth0, PingFederate, ForgeRock, and Azure AD
+- **Key Manager Integration**: Built-in key manager plus third-party support for Choreo Identity Server, Keycloak, Okta, Auth0, PingFederate, ForgeRock, and Azure AD
 - **Threat Protection**: Regular expression, JSON, and XML threat protectors, plus bot detection
 - **OPA Validation**: Open Policy Agent integration for policy-based validation
 - **Security Audit**: Design-time security audits and runtime validation
@@ -118,7 +118,7 @@ Complete lifecycle management with compliance controls:
 - **Lifecycle States**: CREATED, PRE-RELEASED, PUBLISHED, BLOCKED, DEPRECATED, and RETIRED
 - **Custom Lifecycles**: Tailor lifecycle states to organizational needs
 - **Workflows**: Human approval processes for API state changes, subscriptions, and applications
-- **Governance Framework**: Rule-based validation with WSO2 API Management Guidelines, REST API Design Guidelines, and OWASP Top 10 compliance
+- **Governance Framework**: Rule-based validation with API Management Guidelines, REST API Design Guidelines, and OWASP Top 10 compliance
 - **CI/CD Support**: APIOps with apictl for environment promotion and automation
 - **API Discovery**: Automatic API discovery from federated gateways
 

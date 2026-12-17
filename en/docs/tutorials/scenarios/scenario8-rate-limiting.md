@@ -12,7 +12,7 @@ While analyzing the traffic patterns and data, the GOGO DevOps team noticed that
 
 ## Step 1: Apply a rate limiting policy.
 
-WSO2 API Manager provides various levels of rate limiting. For this case, let’s apply Subscription Rate Limiting Policy and Maximum Throughput for the backend for **PassengerInfoAPI**.
+Choreo API Manager provides various levels of rate limiting. For this case, let’s apply Subscription Rate Limiting Policy and Maximum Throughput for the backend for **PassengerInfoAPI**.
 
 To create a Subscription Rate Limiting Policy, do the following.
 

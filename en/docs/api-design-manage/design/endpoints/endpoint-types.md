@@ -1,6 +1,6 @@
 # Endpoint Types
 
-An Endpoint is a specific destination for a message such as an address, WSDL, a failover group, a load-balance group etc. WSO2 API Manager supports a range of different endpoint types, allowing the API Gateway to connect with advanced types of backends.
+An Endpoint is a specific destination for a message such as an address, WSDL, a failover group, a load-balance group etc. Choreo API Manager supports a range of different endpoint types, allowing the API Gateway to connect with advanced types of backends.
 
 <table>
 <tr>
@@ -37,7 +37,7 @@ An Endpoint is a specific destination for a message such as an address, WSDL, a 
 </div></li>
 </td>
 </tr>
-<tr><td>AWS Lambda</td><td>An AWS Lambda endpoint can be used to invoke AWS Lambda functions through WSO2 API Gateway. For more information on creating APIs with AWS Lambda endpoint, see <a href="{{base_path}}/tutorials/create-and-publish-awslambda-api/">Create and Publish an AWS Lambda API</a>.</td>
+<tr><td>AWS Lambda</td><td>An AWS Lambda endpoint can be used to invoke AWS Lambda functions through API Gateway. For more information on creating APIs with AWS Lambda endpoint, see <a href="{{base_path}}/tutorials/create-and-publish-awslambda-api/">Create and Publish an AWS Lambda API</a>.</td>
 </tr>
 </table>
 

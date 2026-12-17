@@ -4,7 +4,7 @@
 provided by Google that can be used for protection against spam or other
 forms of internet abuse by verifying whether a user is a human or a
 robot. It comes in the form of a widget. The following section guides
-you through setting up reCaptcha with the WSO2 Identity Server and how
+you through setting up reCaptcha with the Choreo Identity Server and how
 to use it in different scenarios.
 
 ### How it works
@@ -26,7 +26,7 @@ Follow the steps provided below to configure this.
 2. You will see the window shown below. Fill in the fields to register
    your API Manager domain and click **Register**. The following
     are sample values:
-    -   **Label:** WSO2 API Manager
+    -   **Label:** Choreo API Manager
     -   Select the reCAPTCHA V2 or Invisible reCAPTCHA option.
     -   **Domains:** is.apim.com  
 
@@ -78,7 +78,7 @@ Follow the steps provided below to configure this.
 
 5. Enable reCAPTCHA from the Carbon console. (**Identity Providers** -> **Resident** -> **Login Attempts Security** -> **reCaptcha for SSO Login** -> **Always prompt reCaptcha)**   ![configuring-recaptcha-from-carbon-console]({{base_path}}/assets/img/learn/api-security/recaptcha/configuring-recaptcha-from-carbon-console.png)
 
-6. Restart the WSO2 API Manager Publisher portal.
+6. Restart the Choreo API Manager Publisher portal.
 
 You have successfully set up reCaptcha for your site. You can now
 configure reCaptcha with any of the following:

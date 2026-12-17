@@ -1,10 +1,10 @@
 # Custom AI Service Providers
 
-You can integrate **WSO2 API Manager** with custom AI Service Providers to consume their services via AI APIs. This guide walks you through configuring a custom AI Service Provider to manage and track AI model interactions efficiently.
+You can integrate **Choreo API Manager** with custom AI Service Providers to consume their services via AI APIs. This guide walks you through configuring a custom AI Service Provider to manage and track AI model interactions efficiently.
 
 ## Step 1 - Add a new Custom AI Service Provider
 
-Navigate to the **AI Service Providers** section in the WSO2 API Manager admin portal sidebar, and click **Add AI Service Provider**.
+Navigate to the **AI Service Providers** section in the Choreo API Manager admin portal sidebar, and click **Add AI Service Provider**.
 
 [![Add AI Service Provider]({{base_path}}/assets/img/learn/ai-gateway/custom-ai-vendor/add-ai-vendor.png)]({{base_path}}/assets/img/learn/ai-gateway/custom-ai-vendor/add-ai-vendor.png)
 

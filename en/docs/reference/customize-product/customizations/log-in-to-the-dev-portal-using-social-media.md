@@ -1,6 +1,6 @@
 # Log in to the Developer Portal using Social Media
 
-You can integrate WSO2 Identity Server with WSO2 API Manager and use your social media credentials to log in to the Developer Portal and Publisher. This tutorial shows you how to integrate Facebook authentication and log in to the Developer Portal. Before following these steps, [configure WSO2 Identity Server as a Key Manager with API Manager]({{base_path}}/install-and-setup/deploying-wso2-api-manager/distributed-deployment/configuring-wso2-identity-server-as-a-key-manager/).
+You can integrate Choreo Identity Server with Choreo API Manager and use your social media credentials to log in to the Developer Portal and Publisher. This tutorial shows you how to integrate Facebook authentication and log in to the Developer Portal. Before following these steps, [configure Choreo Identity Server as a Key Manager with API Manager]({{base_path}}/install-and-setup/deploying-wso2-api-manager/distributed-deployment/configuring-wso2-identity-server-as-a-key-manager/).
 
 !!! note
         Note that the Facebook application development UI might be slightly different from the demonstrated UIs in this tutorial due to the frequent updates in the Facebook Developer Portal.
@@ -30,7 +30,7 @@ You can integrate WSO2 Identity Server with WSO2 API Manager and use your social
 
     ![Setup facebook login product]({{base_path}}/assets/img/learn/web-facebook-login-app.png)
 
-9.  Add the `serverURL` of WSO2 Identity Server (which is configured with `offset` = 1) <https://localhost:9444/> and click **Save** and **Continue** .
+9.  Add the `serverURL` of Choreo Identity Server (which is configured with `offset` = 1) <https://localhost:9444/> and click **Save** and **Continue** .
 
     !!! info
         If you have changed the hostname of identity server use that instead of `localhost`.
@@ -74,9 +74,9 @@ Now you have configured Facebook as your Identity Provider.
 
 ### Configure Facebook login with Identity Server
 
-Let's see how to configure WSO2 Identity Server to work with Facebook for user authentication, so that when you try to login to the Publisher or Developer Portal, WSO2 Identity Server will redirect to Facebook to do the authentication. For this purpose you have to configure WSO2 Identity Server by [adding a new identity provider](https://is.docs.wso2.com/en/5.10.0/learn/adding-and-configuring-an-identity-provider/)
+Let's see how to configure Choreo Identity Server to work with Facebook for user authentication, so that when you try to login to the Publisher or Developer Portal, Choreo Identity Server will redirect to Facebook to do the authentication. For this purpose you have to configure Choreo Identity Server by [adding a new identity provider](https://is.docs.wso2.com/en/5.10.0/learn/adding-and-configuring-an-identity-provider/)
 
-1.  Log in to the [Management Console](https://is.docs.wso2.com/en/5.10.0/setup/running-the-product/#accessing-the-management-console) of WSO2 Identity Server as the admin user.
+1.  Log in to the [Management Console](https://is.docs.wso2.com/en/5.10.0/setup/running-the-product/#accessing-the-management-console) of Choreo Identity Server as the admin user.
 2.  Go to the **Identity** section under the **Main** tab. Click **Add** under **Identity Providers** and enter following details.
 
     | Identity provider Name | Alias                                 |
@@ -130,7 +130,7 @@ We need to acquire the identity information by configuring claims to use Authent
     |-----------------------------|-------------------------------------|
     | {first}{last}               | Internal/subscriber                 |
 
-6.  The following are some common attribute names. You can map these names to any suitable **Local Claim URI**. (Local Claim is a set of standard claim values which are local to the WSO2 Identity Server)
+6.  The following are some common attribute names. You can map these names to any suitable **Local Claim URI**. (Local Claim is a set of standard claim values which are local to the Choreo Identity Server)
     - `id`
     - `email`
     - `name`
@@ -151,7 +151,7 @@ To federate logging in to the Publisher and Developer Portal with Facebook, you 
         You have to allow the usage of email addresses as usernames, to use email addresses. For instructions, see [Setting up an e-mail login]({{base_path}}/install-and-setup/setup/security/logins-and-passwords/maintaining-logins-and-passwords/#setup-an-e-mail-login).
 
 
-1.  Go to the **Management Console** of WSO2 Identity Server (`https://localhost:9444/carbon`) and click on **Service Providers**.
+1.  Go to the **Management Console** of Choreo Identity Server (`https://localhost:9444/carbon`) and click on **Service Providers**.
 
 2.  Click **Edit** to edit the `apim_publisher`.
 
@@ -170,7 +170,7 @@ To federate logging in to the Publisher and Developer Portal with Facebook, you 
 !!! warning
         Make sure to copy the **org.wso2.carbon.identity.application.authenticator.facebook-5.x.x.jar** found in `<IS_HOME>/repository/components/dropins` directory to `<API-M_HOME>/repository/components/dropins` directory. Then **restart** the API-M server before testing Facebook Authentication.
 
-1.  Access the Publisher via `https://localhost:9443/publisher` . Observe the request redirect to the WSO2 IS login page and then Facebook login page.
+1.  Access the Publisher via `https://localhost:9443/publisher` . Observe the request redirect to the Choreo IS login page and then Facebook login page.
 
 2.  Enter the username and password of your facebook account.
 

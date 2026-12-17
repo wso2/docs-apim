@@ -1,6 +1,6 @@
 # API Documentation YAML Representation
 
-For governing each API's documentation, the WSO2 API Manager arranges API documentation metadata in the following structured manner:
+For governing each API's documentation, the Choreo API Manager arranges API documentation metadata in the following structured manner:
 
 
 ```yaml

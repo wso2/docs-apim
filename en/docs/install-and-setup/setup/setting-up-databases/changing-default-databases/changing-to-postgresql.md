@@ -1,10 +1,10 @@
 # Changing to PostgreSQL
 
-By default, WSO2 API Manager uses the embedded H2 database as the database for storing user management and registry data. Given below are the  instructions you need to follow in order to use PostgreSQL for this purpose.
+By default, Choreo API Manager uses the embedded H2 database as the database for storing user management and registry data. Given below are the  instructions you need to follow in order to use PostgreSQL for this purpose.
 
 ## Setting up PostgreSQL
 
-The following sections describe how to set up PostgreSQL database to replace the default H2 database in your WSO2 product.
+The following sections describe how to set up PostgreSQL database to replace the default H2 database in Choreo API Manager.
 
 - [Setting up the database and users](#setting-up-the-database-and-users)
 - [Setting up the drivers](#setting-up-the-drivers)
@@ -47,7 +47,7 @@ Follow the  instructions below to set up the PostgreSQL database and users.
 
 ### Setting up the drivers
 
-1. Unzip the WSO2 API Manager pack. Let's refer to it as `<API-M_HOME>`.
+1. Unzip the Choreo API Manager pack. Let's refer to it as `<API-M_HOME>`.
 
 1. Download the [PostgreSQL JDBC driver](https://jdbc.postgresql.org/download/).
 
@@ -81,7 +81,7 @@ Follow the  instructions below to set up the PostgreSQL database and users.
     ERROR ApplicationRegistry org.wso2.andes.kernel.AndesException: Connecting to database failed with jndi lookup : WSO2MBStoreDB. data source username : wso2carbon. SQL Error message : General error: java.lang.ArrayIndexOutOfBoundsException
     ```
 
-     1. Replace the MB store database with the default H2 MB store database from a fresh WSO2 API-M distribution.
+     1. Replace the MB store database with the default H2 MB store database from a fresh Choreo API-M distribution.
 
      2. Restart the server.
 
@@ -99,7 +99,7 @@ A datasource is used to establish the connection to a database. By default, `W
 After setting up the PostgreSQL database to replace the default H2 database, either change the default configurations of the `WSO2_SHARED_DB` and `WSO2AM_DB` datasources, or configure a new datasource to point it to the new database as explained below.
 
 !!! note
-    **If you are configuring API-M in a distributed setup**, do the changes in all the WSO2 API-M components.
+    **If you are configuring API-M in a distributed setup**, do the changes in all the Choreo API-M components.
 
 Follow the instructions below to change the type of the default datasource.
 
@@ -155,7 +155,7 @@ Follow the instructions below to change the type of the default datasource.
     | **minIdle**            | The minimum number of active connections that can remain idle in the pool without extra ones being created, or enter zero to create none.                                                                                                                                                                                                    |
     | **testOnBorrow**       | The indication of whether objects will be validated before being borrowed from the pool. If the object fails to validate, it will be dropped from the pool, and another attempt will be made to borrow another.                                                                                                                              |
     | **validationInterval** | The indication to avoid excess validation, and only run validation at the most, at this frequency (time in milliseconds). If a connection is due for validation but has been validated previously within this interval, it will not be validated again.                                                                                      |
-    | **defaultAutoCommit**  | This property is **not** applicable to the Carbon database in WSO2 products because auto committing is usually handled at the code level, i.e., the default auto commit configuration specified for the RDBMS driver will be effective instead of this property element. Typically, auto committing is enabled for RDBMS drivers by default. When auto committing is enabled, each SQL statement will be committed to the database as an individual transaction, as opposed to committing multiple statements as a single transaction.|                                                              
+    | **defaultAutoCommit**  | This property is **not** applicable to the Carbon database in Choreo Labs products because auto committing is usually handled at the code level, i.e., the default auto commit configuration specified for the RDBMS driver will be effective instead of this property element. Typically, auto committing is enabled for RDBMS drivers by default. When auto committing is enabled, each SQL statement will be committed to the database as an individual transaction, as opposed to committing multiple statements as a single transaction.|                                                              
     | **commitOnReturn**     | If `defaultAutoCommit =false`, then you can set `commitOnReturn =true`, so that the pool can complete the transaction by calling the commit on the connection as it is returned to the pool. However, If `rollbackOnReturn =true` then this attribute is ignored. The default value is false.|
     | **rollbackOnReturn**   | If `defaultAutoCommit =false`, then you can set `rollbackOnReturn =true` so that the pool can terminate the transaction by calling rollback on the connection as it is returned to the pool. The default value is false.|
     

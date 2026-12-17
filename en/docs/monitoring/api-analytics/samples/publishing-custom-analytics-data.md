@@ -8,7 +8,7 @@ title: Publishing Custom Analytics Events Data - API Manager Documentation
 
 Instead of publishing already available analytics events data, it is also possible to publish custom analytics data with the existing event schema. This guide will explain the steps required to do it.
 
-This section will cover the steps required to create a sample and configure the created sample with WSO2 API-M.
+This section will cover the steps required to create a sample and configure the created sample with Choreo API-M.
 
 ## Creating the Sample
 
@@ -94,7 +94,7 @@ Build the project using,
 
 ## Configuring the Sample
 
-This section will cover the steps required to configure WSO2 API-M Gateway for the sample created above. The steps covered are adding the .jar file, configuring the deployment.toml file, and enabling the logs. `<APIM_HOME>` refers to the root folder of the extracted WSO2 APIM.
+This section will cover the steps required to configure the API Gateway for the sample created above. The steps covered are adding the .jar file, configuring the deployment.toml file, and enabling the logs. `<APIM_HOME>` refers to the root folder of the extracted Choreo APIM.
 
 1. Add the .jar file created in the target directory after building the project.
 

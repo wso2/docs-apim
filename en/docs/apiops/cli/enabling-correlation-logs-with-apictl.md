@@ -1,14 +1,14 @@
 # Enabling Correlation Logs with apictl
 
-**WSO2 API Controller (apictl)** allows you to enable/disable correlation logs in WSO2 API Manager (WSO2 API-M) without a server restart. (For more information on correlation logs support in WSO2 API-M, see [Monitoring Correlation Logs]({{base_path}}/monitoring/observability/monitoring-correlation-logs)) 
+The **API Controller command-line tool (`apictl`)** allows you to enable/disable correlation logs in Choreo API Manager (Choreo API-M) without a server restart. (For more information on correlation logs support in Choreo API-M, see [Monitoring Correlation Logs]({{base_path}}/monitoring/observability/monitoring-correlation-logs)) 
 
 ## Get the correlation logging components in an environment
 
 Follow the instructions below to get the correlation logging components in an environment using apictl:
 
-1.  Make sure that the WSO2 API-M is started and the apictl is set up.   
+1.  Make sure that the Choreo API-M is started and the apictl is set up.   
 For more information, see [Download and Initialize the apictl]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller/#download-and-initialize-the-apictl).
-2.  Log in to the WSO2 API-M in the environment by following the instructions in [Login to an Environment]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller/#login-to-an-environment).
+2.  Log in to the Choreo API-M in the environment by following the instructions in [Login to an Environment]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller/#login-to-an-environment).
 3.  Run the corresponding apictl command below to get the correlation logging components in an environment.
 
     1. Get the correlation logging components in an environment.
@@ -51,9 +51,9 @@ For more information, see [Download and Initialize the apictl]({{base_path}}/ins
 
 Follow the instructions below to set the correlation configs for a correlation logging component in an environment using apictl:
 
-1.  Make sure that the WSO2 API-M is started and the apictl is set up.   
+1.  Make sure that the Choreo API-M is started and the apictl is set up.   
 For more information, see [Download and Initialize the apictl]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller/#download-and-initialize-the-apictl).
-2.  Log in to the WSO2 API-M in the environment by following the instructions in [Login to an Environment]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller/#login-to-an-environment).
+2.  Log in to the Choreo API-M in the environment by following the instructions in [Login to an Environment]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller/#login-to-an-environment).
 3.  Run the corresponding apictl command below to set the correlation configs for a correlation logging component in an environment.
 
     1. Set the correlation configs for a correlation logging component in an environment.

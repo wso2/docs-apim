@@ -17,11 +17,11 @@ In summary, each trust chain entry in a keystore contains the following:
 The usage of a truststore aligns with this concept of trust explained above. A truststore is just another repository that is protected by a password (similar to a keystore), which stores digital certificates. These certificates can be either of the following:
 
 - Certificates of trusted third parties with which a software system intends to communicate directly.
-- Certificates of reputed certificate signing authorities (CA) that can be used to validate the identity of untrusted third parties that are being contacted. For example, consider a scenario where the exact certificate of the third party that the WSO2 server is attempting to contact is not in the truststore. In this scenario, if the third party has a CA-signed certificate and one of the certificates of its trust chain is already included in the WSO2 server's truststore, the trust is automatically granted and a successful SSL connection is established between the WSO2 server and the third party.
+- Certificates of reputed certificate signing authorities (CA) that can be used to validate the identity of untrusted third parties that are being contacted. For example, consider a scenario where the exact certificate of the third party that the server is attempting to contact is not in the truststore. In this scenario, if the third party has a CA-signed certificate and one of the certificates of its trust chain is already included in the server's truststore, the trust is automatically granted and a successful SSL connection is established between the server and the third party.
 
 ## Default keystore and truststore
 
-All WSO2 products including WSO2 API Manager are by default shipped with a keystore file and truststore file (stored in the `<PRODUCT_HOME>/repository/resources/security/` directory):
+All Choreo Labs products including Choreo API Manager are by default shipped with a keystore file and truststore file (stored in the `<PRODUCT_HOME>/repository/resources/security/` directory):
 
 - **wso2carbon.jks:** This is the default keystore, which contains a private key and the self-signed public key certificate.
 - **client-truststore.jks:** This is the default truststore, which contains certificates of reputed CAs that can validate the identity of third party systems. This truststore also contains the self-signed certificate of the default wso2carbon.jks keystore.
@@ -33,6 +33,6 @@ All WSO2 products including WSO2 API Manager are by default shipped with a keyst
 - Ensuring the integrity of the messages communicated with external parties (such as JWT, SAML, OIDC id\_token signing)
 
 !!! note
-    The default keystore that is shipped with WSO2 API Manager (wso2carbon.jks) is by default configured for all of the above purposes. However, in a production environment, it is advised to set up several different keystores with separate trust chains for the above use cases.
+    The default keystore that is shipped with Choreo API Manager (wso2carbon.jks) is by default configured for all of the above purposes. However, in a production environment, it is advised to set up several different keystores with separate trust chains for the above use cases.
     Go through the [Recommendations for setting up keystores]({{base_path}}/install-and-setup/setup/security/configuring-keystores/configuring-keystores-in-wso2-api-manager/#recommendations-for-setting-up-keystores) for more information.
 

@@ -1,6 +1,6 @@
 # Refresh Token Grant
 
-The refresh token grant can be used when the current access token is expired or when a new access token is needed. With this grant type, the refresh token acts as a credential and is issued to the client by the authorization server. Issuing a refresh token is optional and if the authorization server issues a refresh token, it is included when issuing an access token. WSO2 Identity Server issues refresh tokens for all other grant types other than the **implicit and client credentials grant types**, as recommended by the OAuth 2.0 specification.
+The refresh token grant can be used when the current access token is expired or when a new access token is needed. With this grant type, the refresh token acts as a credential and is issued to the client by the authorization server. Issuing a refresh token is optional and if the authorization server issues a refresh token, it is included when issuing an access token. Choreo Identity Server issues refresh tokens for all other grant types other than the **implicit and client credentials grant types**, as recommended by the OAuth 2.0 specification.
 
 !!! note
     
@@ -80,7 +80,7 @@ The parameters required to invoke the following API are as follows:
 
 - The token to be revoked
 
-- <code>base64Encode(clientId:clientSecret)</code> - Use a base64 encoder to encode your client ID and client secret in the format - `<clientId>:<clientSecret>`. WSO2 does not recommend the use of online base64 encoders for this purpose.
+- <code>base64Encode(clientId:clientSecret)</code> - Use a base64 encoder to encode your client ID and client secret in the format - `<clientId>:<clientSecret>`. Choreo Labs does not recommend the use of online base64 encoders for this purpose.
 
 === "Format"
     ``` java
@@ -124,9 +124,9 @@ The parameters required to invoke the following API are as follows:
 
 - The token to be revoked.
 
-- `base64Encode(clientId:clientSecret)` - Use a base64 encoder to encode your client ID and client secret in the format: `<clientId>:<clientSecret>`. WSO2 does not recommend the use of online base64 encoders for this purpose.
+- `base64Encode(clientId:clientSecret)` - Use a base64 encoder to encode your client ID and client secret in the format: `<clientId>:<clientSecret>`. Choreo Labs does not recommend the use of online base64 encoders for this purpose.
 
-- `token_type_hint -` This parameter is **optional**. If you do not specify this parameter, then WSO2 API Manager will search in both key spaces (access token and refresh token) and if it finds a matching token then it will be revoked. Therefore, if this parameter is not specified the token revocation process takes longer. However, if you specify this parameter then it will only search in the respective token key space, hence the token revocation process is much faster.
+- `token_type_hint -` This parameter is **optional**. If you do not specify this parameter, then Choreo API Manager will search in both key spaces (access token and refresh token) and if it finds a matching token then it will be revoked. Therefore, if this parameter is not specified the token revocation process takes longer. However, if you specify this parameter then it will only search in the respective token key space, hence the token revocation process is much faster.
 
 === "Format"
     ``` java

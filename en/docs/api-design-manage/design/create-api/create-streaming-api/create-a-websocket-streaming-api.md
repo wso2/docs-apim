@@ -2,11 +2,11 @@
 
 ## Overview
 
-A WebSocket API is a streaming API in WSO2 API Manager that is implemented based on the [WebSocket](https://www.w3.org/TR/websockets/) protocol specification, which is compatible with HTTP. The WebSocket protocol supports full-duplex communication over a channel that is established once. Therefore, WebSocket protocols allow a continuous two-way communication between the server and the client.
+A WebSocket API is a streaming API in Choreo API Manager that is implemented based on the [WebSocket](https://www.w3.org/TR/websockets/) protocol specification, which is compatible with HTTP. The WebSocket protocol supports full-duplex communication over a channel that is established once. Therefore, WebSocket protocols allow a continuous two-way communication between the server and the client.
 
-You can create a WebSocket API from scratch in WSO2 API-M and export the WebSocket APIs that are created within WSO2 API-M as AsyncAPI definitions. Alternatively, you can also import [existing AsyncAPI definitions to create SSE APIs in WSO2 API-M]({{base_path}}/design/create-api/create-streaming-api/create-a-streaming-api-from-an-asyncapi-definition).
+You can create a WebSocket API from scratch in Choreo API-M and export the WebSocket APIs that are created within Choreo API-M as AsyncAPI definitions. Alternatively, you can also import [existing AsyncAPI definitions to create SSE APIs in Choreo API-M]({{base_path}}/design/create-api/create-streaming-api/create-a-streaming-api-from-an-asyncapi-definition).
 
-This section guides you through the process of creating a WebSocket API from scratch in which you can expose a WebSocket backend via WSO2 API Manager. After the API is created, you will be able to create independent channels to connect to each topic in the API. These topics can be mapped to different channels in the backend. As a result, the user can maintain multiple channels with the API to exchange different types of events simultaneously.
+This section guides you through the process of creating a WebSocket API from scratch in which you can expose a WebSocket backend via Choreo API Manager. After the API is created, you will be able to create independent channels to connect to each topic in the API. These topics can be mapped to different channels in the backend. As a result, the user can maintain multiple channels with the API to exchange different types of events simultaneously.
 
 ## How it works
 
@@ -26,7 +26,7 @@ Follow the instructions below to create a WebSocket API using the basic flow:
 ### Step 1 - Design a WebSocket API
 
 !!! note "Defining port offset"
-    If you apply a port offset to WSO2 API Manager, the Developer Portal UI **will not get updated automatically**.
+    If you apply a port offset to Choreo API Manager, the Developer Portal UI **will not get updated automatically**.
   
     ??? note "Add the following configuration to explicitly configure port offset"
         1. Navigate to the `deployment.toml` file.
@@ -85,7 +85,7 @@ Follow the instructions below to create a WebSocket API using the basic flow:
                                  <span class="aui-icon aui-icon-small aui-iconfont-approve confluence-information-macro-icon"></span>
                                  <div class="confluence-information-macro-body">
                                      <p>You can define the API's version as a parameter of its context by
-          adding the <code>{version}</code> into the context. For example, <code>{version}/websocket</code>. The WSO2 API-M
+          adding the <code>{version}</code> into the context. For example, <code>{version}/websocket</code>. The Choreo API-M
           assigns the actual version of the API to the <code>{version}</code> parameter internally. For example,
                                          <code>ws://localhost:9099/1.0.0/websocket</code>. Note that the version appears before the context, allowing you to
           group your APIs based on the versions.</p>
@@ -200,7 +200,7 @@ Now, you have successfully created and configured a Streaming API. Next, let's [
 
 ## End-to-end tutorial
 
-Learn more by trying out an end-to-end tutorial on <a href="{{base_path}}/tutorials/streaming-api/create-and-publish-websocket-api">Creating and Publishing a WebSocket API</a>, which uses the default Streaming Provider that works with WSO2 API Manager, namely the WSO2 Streaming Integrator.
+Learn more by trying out an end-to-end tutorial on <a href="{{base_path}}/tutorials/streaming-api/create-and-publish-websocket-api">Creating and Publishing a WebSocket API</a>, which uses the default Streaming Provider that works with Choreo API Manager, namely the Choreo Streaming Integrator.
 
 Once you create and publish a WebSocket API, you can also <a href="{{base_path}}/deploy-and-publish/deploy-on-gateway/deploy-api/deploy-an-api/">deploy the API you created</a>.
 

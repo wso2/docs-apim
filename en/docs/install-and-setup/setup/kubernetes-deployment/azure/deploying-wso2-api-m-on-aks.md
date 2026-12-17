@@ -1,20 +1,20 @@
-# Deploying WSO2 API Manager on Azure AKS
+# Deploying Choreo API Manager on Azure AKS
 
-This guide provides a step-by-step approach to deploying WSO2 API Manager on Azure Kubernetes Service (AKS). This deployment follows the standard WSO2 Kubernetes architecture, extended to use Azure-specific services such as Azure Database for PostgreSQL/MySQL for databases and Azure Application Gateway for ingress.
+This guide provides a step-by-step approach to deploying Choreo API Manager on Azure Kubernetes Service (AKS). This deployment follows the standard Choreo Kubernetes architecture, extended to use Azure-specific services such as Azure Database for PostgreSQL/MySQL for databases and Azure Application Gateway for ingress.
 
 !!! info
-    This deployment aligns with the standard deployment models described in [WSO2 API Manager Deployment Patterns]({{base_path}}/install-and-setup/setup/kubernetes-deployment/kubernetes/kubernetes-overview/#deployment-patterns) and [API-M Deployment with All-in-One HA Setup]({{base_path}}/install-and-setup/setup/kubernetes-deployment/kubernetes/am-pattern-1-all-in-one-ha/).
+    This deployment aligns with the standard deployment models described in [Choreo API Manager Deployment Patterns]({{base_path}}/install-and-setup/setup/kubernetes-deployment/kubernetes/kubernetes-overview/#deployment-patterns) and [API-M Deployment with All-in-One HA Setup]({{base_path}}/install-and-setup/setup/kubernetes-deployment/kubernetes/am-pattern-1-all-in-one-ha/).
 
 ## Contents
 
-- [Deploying WSO2 API Manager on Azure AKS](#deploying-wso2-api-manager-on-azure-aks)
+- [Deploying Choreo API Manager on Azure AKS](#deploying-choreo-api-manager-on-azure-aks)
   - [Contents](#contents)
   - [Prerequisites](#prerequisites)
     - [Azure Requirements](#azure-requirements)
-    - [WSO2 Requirements](#wso2-requirements)
+    - [Choreo API Manager Requirements](#choreo-api-manager-requirements)
   - [Architecture Overview](#architecture-overview)
     - [Azure Deployment Architecture](#azure-deployment-architecture)
-    - [WSO2 API Manager Deployment Architecture](#wso2-api-manager-deployment-architecture)
+    - [Choreo API Manager Deployment Architecture](#choreo-api-manager-deployment-architecture)
   - [Step 1: Create and Prepare the AKS Cluster](#step-1-create-and-prepare-the-aks-cluster)
   - [Step 2: Install Envoy Gateway API Controller](#step-2-install-envoy-gateway-api-controller)
   - [Step 3: Configure the Databases](#step-3-configure-the-databases)
@@ -30,7 +30,7 @@ This guide provides a step-by-step approach to deploying WSO2 API Manager on Azu
     - [Import Certificate to Truststore](#import-certificate-to-truststore)
   - [Step 6: Deploy Helm Charts](#step-6-deploy-helm-charts)
     - [Connect to AKS Cluster](#connect-to-aks-cluster)
-    - [Add WSO2 Helm Repository](#add-wso2-helm-repository)
+    - [Add Helm Repository](#add-helm-repository)
     - [Create Kubernetes Secret for Keystores](#create-kubernetes-secret-for-keystores)
     - [Configure values.yaml](#configure-valuesyaml)
     - [Deploy the Helm Chart](#deploy-the-helm-chart)
@@ -48,7 +48,7 @@ This guide provides a step-by-step approach to deploying WSO2 API Manager on Azu
 
 ## Prerequisites
 
-Before deploying WSO2 API Manager on Azure AKS, ensure you have the following prerequisites in place:
+Before deploying Choreo API Manager on Azure AKS, ensure you have the following prerequisites in place:
 
 ### Azure Requirements
 
@@ -58,10 +58,10 @@ Before deploying WSO2 API Manager on Azure AKS, ensure you have the following pr
 - [Azure CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli) configured with appropriate credentials
 - Azure Database for PostgreSQL/MySQL provisioned
 
-### WSO2 Requirements
+### Choreo API Manager Requirements
 
-- Access to WSO2 API Manager (APIM) Docker images
-- Kubernetes deployment artifacts (Helm charts or YAML manifests from the WSO2 docs repository)
+- Access to Choreo API Manager (APIM) Docker images
+- Kubernetes deployment artifacts (Helm charts or YAML manifests from the docs repository)
 - Knowledge of:
     - API-M database schemas
     - Deployment patterns
@@ -70,7 +70,7 @@ Before deploying WSO2 API Manager on Azure AKS, ensure you have the following pr
 
 ## Architecture Overview
 
-This deployment follows the standard WSO2 Kubernetes architecture, extended to use Azure-specific services:
+This deployment follows the standard Choreo Kubernetes architecture, extended to use Azure-specific services:
 
 - Envoy Gateway (Gateway API) exposes the APIs and portals
 - Azure Database for PostgreSQL/MySQL hosts API Manager databases
@@ -78,9 +78,9 @@ This deployment follows the standard WSO2 Kubernetes architecture, extended to u
 - Envoy Gateway Controller manages Gateway API resources
 
 
-### WSO2 API Manager Deployment Architecture
+### Choreo API Manager Deployment Architecture
 
-<a href="{{base_path}}/assets/img/setup-and-install/active-active-apim-deployment.png"><img src="{{base_path}}/assets/img/setup-and-install/active-active-apim-deployment.png" alt="WSO2 API Manager deployment architecture" width="80%"></a>
+<a href="{{base_path}}/assets/img/setup-and-install/active-active-apim-deployment.png"><img src="{{base_path}}/assets/img/setup-and-install/active-active-apim-deployment.png" alt="Choreo API Manager deployment architecture" width="80%"></a>
 
 ## Step 1: Create and Prepare the AKS Cluster
 
@@ -111,18 +111,18 @@ az aks create \
 
 ## Step 2: Install Envoy Gateway API Controller
 
-WSO2 API Manager uses the Gateway API to route traffic to the cluster. You can install it and configure additional settings as needed via the `values.yaml` file by following the instructions in the [API-M Deployment with All-in-One HA Routing Controller Setup]({{base_path}}/install-and-setup/setup/kubernetes-deployment/kubernetes/am-pattern-1-all-in-one-ha/#step-4-install-a-routing-controller) guide.
+Choreo API Manager uses the Gateway API to route traffic to the cluster. You can install it and configure additional settings as needed via the `values.yaml` file by following the instructions in the [API-M Deployment with All-in-One HA Routing Controller Setup]({{base_path}}/install-and-setup/setup/kubernetes-deployment/kubernetes/am-pattern-1-all-in-one-ha/#step-4-install-a-routing-controller) guide.
 
 ## Step 3: Configure the Databases
 
-WSO2 API Manager requires external databases to store API metadata, user data, and other configurations. Navigate to Azure Database for MySQL or Azure Database for PostgreSQL to create your preferred database instance.
+Choreo API Manager requires external databases to store API metadata, user data, and other configurations. Navigate to Azure Database for MySQL or Azure Database for PostgreSQL to create your preferred database instance.
 
 !!! note
-    WSO2 APIM supports MySQL, Microsoft SQL Server, PostgreSQL, Oracle, and DB2. This guide uses MySQL for simplicity.
+    Choreo APIM supports MySQL, Microsoft SQL Server, PostgreSQL, Oracle, and DB2. This guide uses MySQL for simplicity.
 
 ### Create Database Instances
 
-WSO2 APIM requires two databases:
+Choreo APIM requires two databases:
 
 - **apim_db** – Main API-M database
 - **shared_db** – Common user and permission data
@@ -136,7 +136,7 @@ CREATE DATABASE shared_db;
 
 ### Initialize Database Schemas
 
-Download the WSO2 APIM distribution from the [official website](https://wso2.com/api-manager/). Once unzipped, you can find all the necessary SQL scripts within the `dbscripts` directory.
+Download the Choreo APIM distribution from the [official website](https://wso2.com/api-manager/). Once unzipped, you can find all the necessary SQL scripts within the `dbscripts` directory.
 
 Execute the database scripts using the following commands:
 
@@ -152,7 +152,7 @@ Replace `<DB_HOST>` with your Azure Database for MySQL/PostgreSQL endpoint.
 
 ## Step 4: Set Up Docker Images
 
-The official WSO2 APIM Docker image does not include JDBC drivers. You need to build a custom image containing the necessary driver and push it to Azure Container Registry (ACR).
+The official Choreo APIM Docker image does not include JDBC drivers. You need to build a custom image containing the necessary driver and push it to Azure Container Registry (ACR).
 
 ### Create a Custom Dockerfile
 
@@ -241,11 +241,11 @@ wso2:
 
 ## Step 5: Generate Keystore and Truststore
 
-WSO2 APIM uses Java keystores for internal communication. While self-signed certificates are sufficient for internal traffic, you should use publicly trusted certificates for external communication.
+Choreo APIM uses Java keystores for internal communication. While self-signed certificates are sufficient for internal traffic, you should use publicly trusted certificates for external communication.
 
 ### Locate Default Keystores
 
-You can find the existing keystore and truststore in the WSO2 APIM distribution under the `/repository/resources/security/` directory.
+You can find the existing keystore and truststore in the Choreo APIM distribution under the `/repository/resources/security/` directory.
 
 ### Create a New Keystore
 
@@ -260,7 +260,7 @@ keytool -genkey -alias wso2carbon -keyalg RSA -keysize 2048 -validity 3650 \
 ```
 
 !!! important
-    WSO2 APIM currently only supports JKS keystores. Newer JDK versions default to PKCS12 format, so ensure you specify JKS explicitly when creating keystores.
+    Choreo APIM currently only supports JKS keystores. Newer JDK versions default to PKCS12 format, so ensure you specify JKS explicitly when creating keystores.
 
 ### Import Certificate to Truststore
 
@@ -284,9 +284,9 @@ Configure `kubectl` to connect to your AKS cluster:
 az aks get-credentials --resource-group <RESOURCE_GROUP> --name <AKS_CLUSTER_NAME>
 ```
 
-### Add WSO2 Helm Repository
+### Add Helm Repository
 
-Add the WSO2 Helm chart repository:
+Add the Helm chart repository:
 
 ```bash
 helm repo add wso2 https://helm.wso2.com && helm repo update
@@ -371,7 +371,7 @@ wso2:
 ```
 
 !!! tip "Advanced Configuration"
-    WSO2 APIM offers extensive configuration options. You can review the full `values.yaml` file in the [WSO2 Helm APIM repository](https://github.com/wso2/helm-apim). For example:
+    Choreo APIM offers extensive configuration options. You can review the full `values.yaml` file in the [Helm APIM repository](https://github.com/wso2/helm-apim). For example:
 
       - The chart uses Gateway API by default. To switch to a different routing controller such as the Azure Application Gateway for Containers, the templated Gateway API resources can be disabled under `kubernetes.gatewayAPI`
       - Setting `azure.enabled: true` in the helm-chart enables Azure-specific Helm resources. It activates two optional sub-features:
@@ -381,7 +381,7 @@ wso2:
 
 ### Deploy the Helm Chart
 
-Deploy WSO2 API Manager using Helm:
+Deploy Choreo API Manager using Helm:
 
 ```bash
 kubectl create namespace wso2

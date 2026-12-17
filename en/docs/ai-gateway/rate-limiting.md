@@ -1,6 +1,6 @@
 # Rate Limiting for AI APIs
 
-AI APIs often consume resources based on token usage, and excessive requests can lead to increased costs, throttling, or service disruptions. WSO2 API Manager supports both request-based and token-based rate limiting for AI APIs.
+AI APIs often consume resources based on token usage, and excessive requests can lead to increased costs, throttling, or service disruptions. Choreo API Manager supports both request-based and token-based rate limiting for AI APIs.
 
 By enforcing rate limits, you can:
 

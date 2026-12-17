@@ -1,13 +1,13 @@
 # Network Security Access Control
 
-WSO2 API Manager supports network access control from version 4.7.0 U2 update level 25 onwards. Network access control governs which external hosts the product is permitted to connect to when it resolves a user-supplied URL, so that outbound requests are restricted to the destinations an administrator has approved.
+Choreo API Manager supports network access control from version 4.7.0 U2 update level 25 onwards. Network access control governs which external hosts the product is permitted to connect to when it resolves a user-supplied URL, so that outbound requests are restricted to the destinations an administrator has approved.
 
-In WSO2 API Manager, outbound requests such as endpoint validation, WSDL imports, and remote reference resolution are governed by this configurable validation mechanism.
+In Choreo API Manager, outbound requests such as endpoint validation, WSDL imports, and remote reference resolution are governed by this configurable validation mechanism.
 
 This feature allows administrators to control outbound traffic using platform-level and tenant-level configurations.
 
 !!! info
-    Network access control is a configurable security enhancement that gives administrators granular control over outbound destinations. See [Recommended Configuration](#recommended-configuration) for the configuration WSO2 recommends.
+    Network access control is a configurable security enhancement that gives administrators granular control over outbound destinations. See [Recommended Configuration](#recommended-configuration) for the configuration Choreo Labs recommends.
 
 ---
 
@@ -25,7 +25,7 @@ Platform-level validation is activated automatically when the `[server.network_s
 
 ## Enforcement Scope
 
-Network access control is applied at the following points when WSO2 API Manager processes a user-supplied URL or definition.
+Network access control is applied at the following points when Choreo API Manager processes a user-supplied URL or definition.
 
 | Enforcement point | Applies to | Active when |
 |-------------------|------------|-------------|
@@ -206,7 +206,7 @@ Configure in `tenant-conf.json`:
 
 ## Recommended Configuration
 
-WSO2 recommends configuring network access control in `allow` mode with an explicit `hosts` list. This is the recommended mode for all deployments, and particularly for single-tenant deployments, where the set of legitimate outbound destinations is known and stable.
+Choreo Labs recommends configuring network access control in `allow` mode with an explicit `hosts` list. This is the recommended mode for all deployments, and particularly for single-tenant deployments, where the set of legitimate outbound destinations is known and stable.
 
 `allow` mode is fail-closed: only the hosts that are explicitly listed are permitted, and every other destination is blocked. The permitted set of outbound destinations is therefore explicit and auditable, and the policy does not need to be revised each time a new internal service is introduced into the surrounding network.
 
@@ -315,7 +315,7 @@ Results:
 
 ## Remote OpenAPI `$ref` Resolution
 
-The network access-control policy is also enforced on remote `$ref` URLs embedded inside OpenAPI/Swagger definitions. When an API definition contains external `$ref` references (for example, `$ref: 'https://schemas.example.com/common.yaml#/components/schemas/Foo'`), WSO2 API Manager validates each referenced URL against the configured policy before fetching it.
+The network access-control policy is also enforced on remote `$ref` URLs embedded inside OpenAPI/Swagger definitions. When an API definition contains external `$ref` references (for example, `$ref: 'https://schemas.example.com/common.yaml#/components/schemas/Foo'`), Choreo API Manager validates each referenced URL against the configured policy before fetching it.
 
 This enforcement applies wherever an OpenAPI/Swagger definition is validated, imported, or updated, as listed in [Enforcement Scope](#enforcement-scope), for OAS 2.0, OAS 3.0, and OAS 3.1. The same `[server.network_security.access_control]` platform-level configuration and `NetworkSecurityAccessControl` tenant-level configuration described above apply. No additional configuration is required.
 

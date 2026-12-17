@@ -1,8 +1,8 @@
-### Step 1 - Install WSO2 API-M
+### Step 1 - Install Choreo API-M
 
 To install and set up the API-M servers:
 
-1.  Download the WSO2 API Control Plane, WSO2 Classic Gateway (Universal) and WSO2 Traffic Manager component distributions from the [WSO2 API Manager website](https://wso2.com/api-manager/).
+1.  Download the API Control Plane, Classic Gateway (Universal) and Traffic Manager component distributions from the [Choreo API Manager website](https://wso2.com/api-manager/).
 
 ### Step 2 - Install and configure the databases
 
@@ -12,7 +12,7 @@ For information, see [Installing and Configuring the Databases](../../../../inst
 
 ### Step 3 - Configure your deployment with production hardening
 
-Ensure that you have taken into account the respective security hardening factors (e.g., changing and encrypting the default passwords, configuring JVM security, etc.) before deploying WSO2 API-M. 
+Ensure that you have taken into account the respective security hardening factors (e.g., changing and encrypting the default passwords, configuring JVM security, etc.) before deploying Choreo API-M. 
 
 For more information, see [Production Deployment Guidelines](../../../../install-and-setup/deploying-wso2-api-manager/production-deployment-guidelines/#common-guidelines-and-checklist).
 
@@ -21,13 +21,13 @@ For more information, see [Production Deployment Guidelines](../../../../install
 
 ### Step 4 - Create and import SSL certificates
 
-Create an SSL certificate for each of the WSO2 API-M nodes and import them to the keystore and the truststore. This ensures that hostname mismatch issues in the certificates will not occur. 
+Create an SSL certificate for each of the Choreo API-M nodes and import them to the keystore and the truststore. This ensures that hostname mismatch issues in the certificates will not occur. 
 
 For more information, see [Creating SSL Certificates](../../../../install-and-setup/setup/security/configuring-keystores/keystore-basics/creating-new-keystores/).
 
 ### Step 5 - Configure API-M Analytics
 
-API Manager Analytics is delivered via the API Manager Analytics cloud solution. You need to configure the WSO2 Classic Gateway distribution to publish analytics data to the cloud.
+API Manager Analytics is delivered via the API Manager Analytics cloud solution. You need to configure the Classic Gateway distribution to publish analytics data to the cloud.
 
 See the instructions on [configuring the Gateway](../../../../monitoring/api-analytics/moesif-analytics/moesif-integration-guide/) with the cloud-based analytics solution.
 
@@ -155,7 +155,7 @@ Follow the instructions given below to configure the Gateway node so that it can
 
 7. Follow the steps given below to configure High Availability (HA) for the Classic Gateway:
 
-    1. Create a copy of the WSO2 Classic Gateway node that you just configured. This is the second node of the Gateway cluster.
+    1. Create a copy of the Classic Gateway node that you just configured. This is the second node of the Gateway cluster.
 
     2. Configure a load balancer fronting the two Gateway nodes in your deployment. For instructions, see [Configuring the Proxy Server and the Load Balancer](../../../../install-and-setup/setup/setting-up-proxy-server-and-the-load-balancer/configuring-the-proxy-server-and-the-load-balancer).
 
@@ -435,7 +435,7 @@ Follow the steps given below to configure the API Control Plane nodes to communi
 
     **Add Event Listener Configurations**:
 
-    The below configurations are only added to the API Control Plane if you are using the Resident Key Manager (resides in the API Control Plane). If you are using WSO2 IS as Key Manager, you need to add these in the IS node. Once you add the below configurations, the Control Plane or Identity Server will listen to token revocation events and invoke the `notification_endpoint` regarding the revoked token. 
+    The below configurations are only added to the API Control Plane if you are using the Resident Key Manager (resides in the API Control Plane). If you are using Choreo IS as Key Manager, you need to add these in the IS node. Once you add the below configurations, the Control Plane or Identity Server will listen to token revocation events and invoke the `notification_endpoint` regarding the revoked token. 
 
     === "API Control Plane with High Availability"
         ```toml

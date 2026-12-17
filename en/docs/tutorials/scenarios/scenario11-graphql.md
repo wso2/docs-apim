@@ -12,7 +12,7 @@ Quantis is more focused on providing more capability to the developer community.
 
 ## Step 1: Create a GraphQL API
 
-WSO2 API Manager supports creating GraphQL APIs using the GraphQL schema. Following steps can be used to create a sample API.
+Choreo API Manager supports creating GraphQL APIs using the GraphQL schema. Following steps can be used to create a sample API.
 
 1. Log in to Publisher Portal [https://localhost:9443/publisher](https://localhost:9443/publisher) using `apiprovider@quantis.com` and password `user123`.
 2. Select **Create API → Import GraphQL SDL**

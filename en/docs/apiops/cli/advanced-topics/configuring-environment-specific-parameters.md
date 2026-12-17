@@ -1,6 +1,6 @@
 #  Configuring Environment Specific Parameters
 
-To allow easily configuring environment-specific details when there are multiple environments, **WSO2 API Controller (apictl)** supports an additional parameter file (will be referred to as the "parameters file" in this document) or an additional directory to store these deployment-related artifacts. It is recommended to store the parameters file inside the deployment directory if there are certificates and other details included. However, it can be stored somewhere else when certificates are not specified via this parameters file. 
+To allow easily configuring environment-specific details when there are multiple environments, the **API Controller command-line tool (`apictl`)** supports an additional parameter file (will be referred to as the "parameters file" in this document) or an additional directory to store these deployment-related artifacts. It is recommended to store the parameters file inside the deployment directory if there are certificates and other details included. However, it can be stored somewhere else when certificates are not specified via this parameters file. 
 
 ## Generating the Deployment Directory 
 

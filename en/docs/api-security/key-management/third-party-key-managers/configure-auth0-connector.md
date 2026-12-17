@@ -1,6 +1,6 @@
 # Configure Auth0 as a Key Manager
 
-It is possible to integrate the WSO2 API Manager with an external Identity and Access Management server (IAM) using the Auth0 OAuth Authorization Server to manage the OAuth clients and tokens that are required by WSO2 API Manager. WSO2 API Manager has inbuilt support to consume APIs exposed by Auth0 OAuth.
+It is possible to integrate the Choreo API Manager with an external Identity and Access Management server (IAM) using the Auth0 OAuth Authorization Server to manage the OAuth clients and tokens that are required by Choreo API Manager. Choreo API Manager has inbuilt support to consume APIs exposed by Auth0 OAuth.
 
 Follow the instructions below to configure Auth0 as a third-party Key Manager:
 
@@ -37,9 +37,9 @@ Follow the instructions below to configure Auth0 as a third-party Key Manager:
 
      [![auth0 create scope]({{base_path}}/assets/img/administer/auth0-create-scope.png)]({{base_path}}/assets/img/administer/auth0-create-scope.png)
 
-## Step 2 - Configure WSO2 API Manager
+## Step 2 - Configure Choreo API Manager
 
-1. Start WSO2 API Manager.
+1. Start Choreo API Manager.
 
 2. Sign in to the Admin Portal.
 

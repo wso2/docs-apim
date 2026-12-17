@@ -2,14 +2,14 @@
 
 An API Product is a packaging mechanism that you can use when you need to bundle a preferred set of resources from multiple APIs and expose it as a separate API interface, which can be consumed by subscribers. API Products give Publishers the ability to repackage their existing APIs in various combinations to provide a tailor-made experience for their subscribers.
 
-WSO2 API Manager allows Publishers to create API Products via the Publisher Portal. Subscribers will see the API Product via the Developer Portal as a separate entity, which is independent of the APIs with which it shares its resources. From a subscriber's perspective, the API Product will look and function in the same way as any of the standard APIs on the Developer Portal.
+Choreo API Manager allows Publishers to create API Products via the Publisher Portal. Subscribers will see the API Product via the Developer Portal as a separate entity, which is independent of the APIs with which it shares its resources. From a subscriber's perspective, the API Product will look and function in the same way as any of the standard APIs on the Developer Portal.
 
 !!! note
     You can only use REST type APIs to create Product APIs.
 
 ## How it works
 
-Let's use the following  example to understand how API Products work in WSO2 API Manager.
+Let's use the following  example to understand how API Products work in Choreo API Manager.
 
 **Example**
 
@@ -203,7 +203,7 @@ In this example, a subset of the resources from different APIs have been combine
 
 ## More information
 
-Whenever a specific resource of an API is added to an API Product in WSO2 API Manager, the following attributes of the API resource are reused:
+Whenever a specific resource of an API is added to an API Product in Choreo API Manager, the following attributes of the API resource are reused:
 
 - OAuth scope
 - Authentication scheme

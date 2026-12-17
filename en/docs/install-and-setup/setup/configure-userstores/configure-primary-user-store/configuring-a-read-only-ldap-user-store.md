@@ -1,6 +1,6 @@
 # Configuring a Read-Only LDAP User Store
 
-It is assumed that you have already setup your read-only LDAP user store. Follow the given steps to configure it as the primary user store in WSO2 API Manager:
+It is assumed that you have already setup your read-only LDAP user store. Follow the given steps to configure it as the primary user store in Choreo API Manager:
 
 -   [Step 1: Setting up the read-only LDAP/AD user store manager](#step-1-setting-up-the-read-only-ldapad-user-store-manager)
 -   [Step 2: Updating the system administrator](#step-2-updating-the-system-administrator)
@@ -68,7 +68,7 @@ If LDAP connection pooling is used, see enable connection pooling for LDAPS conn
 <td>ConnectionName</td>
 <td>connection_name</td>
 <td>Connection Name</td>
-<td><p>This is the username used to connect to the userstore and perform various operations. This user does not need to be an administrator in the userstore or have an administrator role in the WSO2 product that you are using, but this user must have permissions to read the user list and users' attributes and to perform search operations on the userstore. The value you specify is used as the DN (Distinguish Name) attribute of the user who has sufficient permissions to perform operations on users and roles in LDAP.</p>
+<td><p>This is the username used to connect to the userstore and perform various operations. This user does not need to be an administrator in the userstore or have an administrator role in Choreo API Manager, but this user must have permissions to read the user list and users' attributes and to perform search operations on the userstore. The value you specify is used as the DN (Distinguish Name) attribute of the user who has sufficient permissions to perform operations on users and roles in LDAP.</p>
 <p>This property is mandatory.<br />
 Sample values: uid=admin,ou=system</p></td>
 </tr>
@@ -92,7 +92,7 @@ connection_url = "ldap://localhost:10389"
 connection_name = "uid=admin,ou=system"
 connection_password = "admin"
 ```
-Apart from the properties mentioned above, WSO2 API Manager also supports advanced LDAP configurations.
+Apart from the properties mentioned above, Choreo API Manager also supports advanced LDAP configurations.
 
 ---
 
@@ -149,7 +149,7 @@ read_groups = true
 <td>user_entry_object_class</td>
 <td>User Entry Object Class</td>
 <td>The object class that is used to construct user entries<br />
-<p>Default: identityPerson (a custom object class defined in WSO2 Identity Server)</p></td>
+<p>Default: identityPerson (a custom object class defined in Choreo Identity Server)</p></td>
 </tr>
 <tr class="odd">
 <td>UserNameAttribute</td>
@@ -158,7 +158,7 @@ read_groups = true
 <td><p>This is a uniquely identifying attribute that represents the username of the user. Users can be authenticated using their email address, UID, etc. The value of the attribute is considered as the username.</p>
 <p>Default: uid<br />
 <br />
- Note: email address is considered as a special case in WSO2 products, if you want to set the email address as username, see <a href="{{base_path}}/administer/product-security/logins-and-passwords/maintaining-logins-and-passwords/#setting-up-an-e-mail-login">Using email address as the username</a></p></td>
+ Note: email address is considered as a special case in Choreo Labs products, if you want to set the email address as username, see <a href="{{base_path}}/administer/product-security/logins-and-passwords/maintaining-logins-and-passwords/#setting-up-an-e-mail-login">Using email address as the username</a></p></td>
 </tr>
 <tr class="odd">
 <td>UserIDAttribute</td>
@@ -363,8 +363,8 @@ PLAIN_TEXT - Plain text passwords.(Default)</p>
 <p>If you configure this as SHA, it is considered as SHA-1. It is always better to configure algorithm with a higher bit value as the digest bit size would be increased.<br />
 <br />
 Most of the LDAP servers (such as OpenLdap, OpenDJ, AD, ApacheDS and etc.) are supported to store passwords as salted hashed values (SSHA).<br />
-Therefore, WSO2 API Manager just wants to feed passwords into the connected userstore as a plain text value. Then LDAP userstore can store them as a salted hashed value. To feed the plain text into the LDAP server, you need to set PasswordHashMethod to “PLAIN_TEXT”<br />
-However, if your LDAP does not support storing user passwords as hashed values, you can configure the WSO2 API Manager to hash the password and then feed the hashed password into the LDAP server. For this, you need to configure the PasswordHashMethod property with SHA (SHA-1), SHA-256, or SHA-512. The WSO2 API Manager cannot create a salted hashed password (SSHA) to feed into the LDAP.</p></td>
+Therefore, Choreo API Manager just wants to feed passwords into the connected userstore as a plain text value. Then LDAP userstore can store them as a salted hashed value. To feed the plain text into the LDAP server, you need to set PasswordHashMethod to “PLAIN_TEXT”<br />
+However, if your LDAP does not support storing user passwords as hashed values, you can configure the Choreo API Manager to hash the password and then feed the hashed password into the LDAP server. For this, you need to configure the PasswordHashMethod property with SHA (SHA-1), SHA-256, or SHA-512. The Choreo API Manager cannot create a salted hashed password (SSHA) to feed into the LDAP.</p></td>
 </tr>
 <tr class="even">
 <td>MultiAttribute<br>Separator</td>
@@ -377,7 +377,7 @@ However, if your LDAP does not support storing user passwords as hashed values, 
 <td>MaxUserName<br>ListLength </td>
 <td>max_user_name<br>_list_length</td>
 <td>Maximum User List Length</td>
-<td>This controls the number of users listed in the userstore of WSO2 API Manager. This is useful when you have a large number of users and don't want to list them all. Setting this property to 0 displays all users.<br />
+<td>This controls the number of users listed in the userstore of Choreo API Manager. This is useful when you have a large number of users and don't want to list them all. Setting this property to 0 displays all users.<br />
 <p>Default: 100</p><br />
 In some userstores, there are policies to limit the number of records that can be returned from the query. Setting the value to 0 will list the maximum results returned by the userstore. If you need to increase this, you need to set it in the userstore level.<br />
 Eg : Active directory has the MaxPageSize property with the default value as 1000.</td>
@@ -386,7 +386,7 @@ Eg : Active directory has the MaxPageSize property with the default value as 100
 <td>MaxRoleName<br>ListLength</td>
 <td>max_role_name_<br>list_length</td>
 <td>Maximum Role List Length</td>
-<td><p>This controls the number of roles listed in the userstore of WSO2 API Manager. This is useful when you have a large number of roles and don't want to list them all. Setting this property to 0 displays all roles.<br />
+<td><p>This controls the number of roles listed in the userstore of Choreo API Manager. This is useful when you have a large number of roles and don't want to list them all. Setting this property to 0 displays all roles.<br />
 <p>Default: 100</p><br />
 In some userstores, there are policies to limit the number of records that can be returned from the query. Setting the value to 0 will list the maximum results returned by the userstore. If you need to increase this, you need to set it in the userstore level.</p>
 <p>Eg: Active directory has the MaxPageSize property with the default value as 1000.</p></td>
@@ -477,7 +477,7 @@ Following are some key points to consider :
             ConnectionURL="ldaps://10.100.1.100:636"
             ```
     
-           -   For Active Directory, you need to import the certificate of Active Directory to the `client-truststore.jks` of the WSO2 product. For information on how to add certificates to the truststore and how keystores are configured and used in a system, see [Creating New Keystores]({{base_path}}/install-and-setup/setup/security/configuring-keystores/keystore-basics/creating-new-keystores/) .
+           -   For Active Directory, you need to import the certificate of Active Directory to the `client-truststore.jks` of Choreo API Manager. For information on how to add certificates to the truststore and how keystores are configured and used in a system, see [Creating New Keystores]({{base_path}}/install-and-setup/setup/security/configuring-keystores/keystore-basics/creating-new-keystores/) .
     
            -   You also need to [enable connection pooling](https://is.docs.wso2.com/en/5.10.0/setup/performance-tuning-recommendations/#pooling-ldaps-connections) for LDAPS connections at the time of starting your server, which will enhance server performance.
     
@@ -545,7 +545,7 @@ Following are some key points to consider :
   
    6.  For Active Directory, you can use `Referral="follow` to enable referrals within the user store. The AD user store may be partitioned into multiple domains. However, according to the use store configurations in the `deployment.toml` file, we are only connecting to one of the domains. Therefore, when a request for an object is received to the user store, the `Referral="follow"` property ensures that all the domains in the directory will be searched to locate the requested object.
 
-   7.  In WSO2 products based on Carbon 4.5.x, you can set the `LDAPConnectionTimeout` property: If the connection to the LDAP is inactive for the length of time (in milliseconds) specified by this property, the connection will be terminated.
+   7.  In Choreo Labs products based on Carbon 4.5.x, you can set the `LDAPConnectionTimeout` property: If the connection to the LDAP is inactive for the length of time (in milliseconds) specified by this property, the connection will be terminated.
 
 Following is a sample of read-only LDAP related user_store_properties in `<API-M_HOME>/repository/conf/deployment.toml` file:
 ```
@@ -617,7 +617,7 @@ username = "admin"
 admin_role = "admin"
 create_admin_account = true
 ```
-For information about the system administrator user, see [Configuring the System Administrator]({{base_path}}/reference/config-catalog/#super-admin-configurations) , and for information on how keystores are used in WSO2 products, see [Creating New Keystores]({{base_path}}/install-and-setup/setup/security/configuring-keystores/keystore-basics/creating-new-keystores/) .
+For information about the system administrator user, see [Configuring the System Administrator]({{base_path}}/reference/config-catalog/#super-admin-configurations) , and for information on how keystores are used in Choreo Labs products, see [Creating New Keystores]({{base_path}}/install-and-setup/setup/security/configuring-keystores/keystore-basics/creating-new-keystores/) .
 
 ## Step 3: Starting the server
 

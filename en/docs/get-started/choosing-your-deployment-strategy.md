@@ -1,6 +1,6 @@
 # Choosing Your Deployment Strategy
 
-Selecting the right deployment strategy for WSO2 API Manager involves making two key, independent decisions based on your specific needs:
+Selecting the right deployment strategy for Choreo API Manager involves making two key, independent decisions based on your specific needs:
 
 1.  **[Deployment Platform]({{base_path}}/get-started/deployment-platforms)**: *Where* will your system run?
 2.  **[Deployment Pattern]({{base_path}}/get-started/deployment-patterns)**: *How* will the components be architected?

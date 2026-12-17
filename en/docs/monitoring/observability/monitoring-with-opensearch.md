@@ -1,11 +1,11 @@
 # Monitoring APIM logs with OpenSearch
 
-WSO2 APIM facilitates integration with log management and analytics solutions for improved observability and monitoring. This guide details the procedure for configuring WSO2 APIM to monitor its logs with OpenSearch.
+Choreo APIM facilitates integration with log management and analytics solutions for improved observability and monitoring. This guide details the procedure for configuring Choreo APIM to monitor its logs with OpenSearch.
 
-OpenSearch based WSO2 API Manager log monitoring setup is similar to the OpenSearch On-Premise Analytics deployment setup. The steps required to install OpenSearch and Fluent Bit can be found [here](../api-analytics/on-prem/opensearch-installation-guide.md).
+OpenSearch based Choreo API Manager log monitoring setup is similar to the OpenSearch On-Premise Analytics deployment setup. The steps required to install OpenSearch and Fluent Bit can be found [here](../api-analytics/on-prem/opensearch-installation-guide.md).
 
 ### Configuring Fluent Bit
-After installing Fluent Bit and OpenSearch, create a Fluent Bit configuration file (fluent-bit.conf) with the following attributes to direct WSO2 API Manager logs to the OpenSearch cluster.
+After installing Fluent Bit and OpenSearch, create a Fluent Bit configuration file (fluent-bit.conf) with the following attributes to direct Choreo API Manager logs to the OpenSearch cluster.
 
 !!! note
    In the below configuration, update `<APIM_HOME>`, `<TAIL_FILE_PATH>`, `<PATH_TO_PARSER_CONFIG>`, and, `<PASSWORD>` to match your setup.
@@ -184,7 +184,7 @@ Create a parser configuration file (parsers.conf) with the following configurati
 ```
 ### Configuring API Manager
 
-To enable effective log parsing and indexing with Fluent Bit, the WSO2 API Manager's logging configuration has to be updated. This process involves adding a unique prefix to the layout pattern of each log appender. These prefixes act as identifiers, allowing Fluent Bit to correctly differentiate and process various log streams. Update the following values in `<APIM_HOME>/repository/conf/log4j2.properties` file.
+To enable effective log parsing and indexing with Fluent Bit, the Choreo API Manager's logging configuration has to be updated. This process involves adding a unique prefix to the layout pattern of each log appender. These prefixes act as identifiers, allowing Fluent Bit to correctly differentiate and process various log streams. Update the following values in `<APIM_HOME>/repository/conf/log4j2.properties` file.
 
 1. Add CARBON prefix to the CARBON_LOGFILE appender
 

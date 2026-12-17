@@ -1,6 +1,6 @@
 # Pattern 3: Distributed Setup
 
-WSO2 API-M can be deployed as an [all-in-one deployment]({{base_path}}/install-and-setup/setup/single-node/all-in-one-deployment-overview) or as a distributed deployment. In the distributed setup, the respective component distributions, namely WSO2 API Control Plane, WSO2 Classic Gateway (Universal) and WSO2 Traffic Manager are deployed as separate nodes.
+Choreo API-M can be deployed as an [all-in-one deployment]({{base_path}}/install-and-setup/setup/single-node/all-in-one-deployment-overview) or as a distributed deployment. In the distributed setup, the respective component distributions, namely API Control Plane, Classic Gateway (Universal) and Traffic Manager are deployed as separate nodes.
 
 Given below are the API-M nodes you can have in a distributed deployment by default.
 
@@ -18,15 +18,15 @@ Given below are the API-M nodes you can have in a distributed deployment by defa
     </tr>
     <tr>
         <td>
-            WSO2 API Control Plane
+            API Control Plane
         </td>
         <td>
-            API-M nodes running the Control Plane component. The WSO2 API Control Plane includes the Key Manager, Publisher Portal, Developer Portal components.
+            API-M nodes running the Control Plane component. The API Control Plane includes the Key Manager, Publisher Portal, Developer Portal components.
         </td>
     </tr>
     <tr>
         <td>
-            WSO2 Classic Gateway
+            Classic Gateway
         </td>
         <td>
             API-M nodes running the Gateway component.
@@ -34,7 +34,7 @@ Given below are the API-M nodes you can have in a distributed deployment by defa
     </tr>
     <tr>
         <td>
-            WSO2 Traffic Manager
+            Traffic Manager
         </td>
         <td>
             API-M nodes running the Traffic Manager component.

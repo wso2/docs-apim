@@ -1,6 +1,6 @@
 # XML Threat Protection for Classic Gateway
 
-The XML threat protector in WSO2 API Manager validates the XML payload vulnerabilities based on the pre-configured 
+The XML threat protector in Choreo API Manager validates the XML payload vulnerabilities based on the pre-configured 
 limits. It uses following methodologies to thwart the gateway from XML based attacks.
 
 ### Detecting the malformed, vulnerable XML messages through limitations

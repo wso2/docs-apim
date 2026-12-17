@@ -1,8 +1,8 @@
 # Advanced UI Customization
 
-The user interface of the WSO2 API-M Developer Portal and Publisher Portal can be customized simply without editing the React codebase or the CSS in most cases. You will be required to modify the React codebase only if you need to do advanced customizations.
+The user interface of the Choreo API-M Developer Portal and Publisher Portal can be customized simply without editing the React codebase or the CSS in most cases. You will be required to modify the React codebase only if you need to do advanced customizations.
 
-## Adding advanced UI customizations to WSO2 API-M UIs
+## Adding advanced UI customizations to Choreo API-M UIs
 
 Follow the instructions below to add advanced UI customizations to the Developer Portal and/or Publisher. Instructions for the admin portal are slightly different from the steps mentioning below. Please refer to [Admin Portal advanced UI customizations](#admin-portal-advanced-ui-customizations) for more details.
 
@@ -48,7 +48,7 @@ Follow the instructions below to add advanced UI customizations to the Developer
             npm run build:prod
             ```
 
-3. Make the UI related changes in the respective folder based on the WSO2 API-M Console.
+3. Make the UI related changes in the respective folder based on the Choreo API-M Console.
 
      - If you need to rewrite the UI completely, you can make changes in the following directory.
          - Developer Portal - `devportal/source`
@@ -150,7 +150,7 @@ import NewFile from './NewFile.jsx';
         npm run build:prod
         ```
 
-4. Make the UI related changes in the respective folder based on the WSO2 API-M Console.
+4. Make the UI related changes in the respective folder based on the Choreo API-M Console.
 
      - If you need to rewrite the admin UI completely, you can make changes in the following directory.
          - `admin/source`

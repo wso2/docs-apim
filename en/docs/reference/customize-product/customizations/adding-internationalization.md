@@ -107,7 +107,7 @@ Let's add support for the French language to the Developer Portal.
      Rename the copy of the `<APIM_HOME>/repository/deployment/server/webapps/devportal/src/main/webapp/site/public/locales/en.json` file to `fr.json`.
 
     !!! info
-        If you are setting the browser locale to a specific regional language, for example, French (Switzerland), the language with the regional code is `fr-ch`. In this scenario too the two letter locale code is `fr`, because WSO2 API Manager does not support regional language switching.
+        If you are setting the browser locale to a specific regional language, for example, French (Switzerland), the language with the regional code is `fr-ch`. In this scenario too the two letter locale code is `fr`, because Choreo API Manager does not support regional language switching.
 
 3. Change all the values that correspond to the key-value pairs to the language that you want to add to the Developer Portal.
      
@@ -153,7 +153,7 @@ Let's find the key for the main title named **APIs** in the following screen.
 
 ## Changing the direction of the UI
 
-WSO2 API Manager has the capability of direction change for the **Developer Portal** web application. This feature enables you to entirely change the default direction of the UI from LTR (Left To Right) to RTL (Right to Left). This is required if you are trying to add support for languages such as Arabic. 
+Choreo API Manager has the capability of direction change for the **Developer Portal** web application. This feature enables you to entirely change the default direction of the UI from LTR (Left To Right) to RTL (Right to Left). This is required if you are trying to add support for languages such as Arabic. 
 
 Follow the instructions below to change the direction of the UI:
 
@@ -187,7 +187,7 @@ Follow the instructions below to change the direction of the UI:
 
 ## Enabling the language switch
 
-WSO2 API Manager has the capability of language switching for the **Developer Portal** web application. 
+Choreo API Manager has the capability of language switching for the **Developer Portal** web application. 
 
 !!! note
     - When you switch between languages via the language switch, it will take precedence over the browser locale. 
@@ -381,4 +381,4 @@ The following is the complete configuration related to localization.
 
 The following document describes how i18n is implemented in the API Publisher and the Developer Portal web applications, how you can auto-generate the language file, and how to programmatically convert the locale file from one language to any other language.
 
-[How internationalization (i18n) works in WSO2 API Manager React Apps](https://github.com/wso2/carbon-apimgt/wiki/How-internationalization-(i18n)-works-in-API-Manager-React-Apps)
+[How internationalization (i18n) works in Choreo API Manager React Apps](https://github.com/wso2/carbon-apimgt/wiki/How-internationalization-(i18n)-works-in-API-Manager-React-Apps)

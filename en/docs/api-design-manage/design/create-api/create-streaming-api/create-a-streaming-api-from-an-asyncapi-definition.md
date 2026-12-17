@@ -1,6 +1,6 @@
 # Create a Streaming API from an AsyncAPI Definition
 
-[AsyncAPI specification](https://www.asyncapi.com/) is a format that describes streaming APIs. An API Creator can import an existing AsyncAPI definition to WSO2 API Manager to create a streaming API using any one of the following protocols.
+[AsyncAPI specification](https://www.asyncapi.com/) is a format that describes streaming APIs. An API Creator can import an existing AsyncAPI definition to Choreo API Manager to create a streaming API using any one of the following protocols.
 
 - [WebSocket](../../../../design/create-api/create-streaming-api/create-a-websocket-streaming-api/#overview)
 - [WebSub (WebHooks)](../../../../design/create-api/create-streaming-api/create-a-websub-streaming-api/#overview)

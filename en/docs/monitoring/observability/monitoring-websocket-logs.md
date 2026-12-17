@@ -1,8 +1,8 @@
 # Monitoring WebSocket Logs
 
-Logs related to WebSocket API invocations can be enabled in WSO2 API Manager. These logs allow you to monitor WebSocket
+Logs related to WebSocket API invocations can be enabled in Choreo API Manager. These logs allow you to monitor WebSocket
 API invocations and debug/troubleshoot issues that may arise.
-There are multiple ways to monitor WebSocket logs in WSO2 API Manager. Following are the major types of logs that can be
+There are multiple ways to monitor WebSocket logs in Choreo API Manager. Following are the major types of logs that can be
 enabled.
 
 1. Access Logs
@@ -194,7 +194,7 @@ with port and Remote address ("R") with port.</td>
 
 ## General Debug Logs
 
-Debugs logs are provided in WSO2 Websocket implementation as similar to other code implementations. Among
+Debugs logs are provided in the WebSocket implementation as similar to other code implementations. Among
 them, `WebSocketClientHandler` debug logs important as they are more specifically organized to debug issues in Websocket
 API invocations. The information logged in the `WebSocketClientHandler` debug logs includes, all headers of websocket connection call,
 local/remote address, backend url, frame messages, etc.

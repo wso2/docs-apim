@@ -15,7 +15,7 @@ Listed below are two ways of creating a new policy. Depending on whether you nee
 
 A common policy is a globally maintained policy and you can easily utilize this policy at the operation level of any desired API. Note that these policies are not bound to any API and they are merely templates that you can easily use. Now let’s see how you can create such a policy. Follow the instructions below to create a new common policy.
 
-1. Sign in to the WSO2 API Publisher.
+1. Sign in to the API Publisher.
 
     `https://<hostname>:9443/publisher`
 
@@ -180,7 +180,7 @@ A common policy is a globally maintained policy and you can easily utilize this 
 
 If you would rather create a policy that is local to the API, you can follow the below provided steps to create such a policy.
 
-1. Sign in to the WSO2 API Publisher.
+1. Sign in to the API Publisher.
 
     `https://<hostname>:9443/publisher`
 

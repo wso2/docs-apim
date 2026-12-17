@@ -1,10 +1,10 @@
 # Managing Data Growth and Improving Performance
 
-WSO2 API Manager (WSO2 API-M) when in use, will store metadata and runtime data in its connected databases. For example, it stores APIs, applications, subscriptions, and tokens that are created by users. Metadata related to applications and APIs are not been written to the databases frequently. However, as runtime data depends on different attributes such as the number of users, number of connected applications, and usage patterns, having a considerable load on the system will result in runtime data accumulating slowly over time. This will result in high data growth of the tables and this in return will negatively impact the performance of the system. 
+Choreo API Manager (Choreo API-M) when in use, will store metadata and runtime data in its connected databases. For example, it stores APIs, applications, subscriptions, and tokens that are created by users. Metadata related to applications and APIs are not been written to the databases frequently. However, as runtime data depends on different attributes such as the number of users, number of connected applications, and usage patterns, having a considerable load on the system will result in runtime data accumulating slowly over time. This will result in high data growth of the tables and this in return will negatively impact the performance of the system. 
 
 Invalid access tokens, revoked access tokens, Registry transaction-related logs, authorization codes, and user sessions are some of the runtime data that gets stored in these databases. When you carefully analyze this data, you will see that you do not always need to keep this data, other than for audit purposes. Therefore, this data could be cleaned up periodically.
 
-WSO2 API Manager provides two methods to do the cleanup.
+Choreo API Manager provides two methods to do the cleanup.
  
    -  [Regular cleaning](#regular-cleaning)
    -  [Deep cleaning](#deep-cleaning)
@@ -15,14 +15,14 @@ Regular cleanup is good for regular housekeeping which will slow down unused tok
     The deep cleaning removes unused tokens, sessions, and registry data, and prevent the tables from continuously growing, which can improve performance in the production servers. Choose the appropriate cleanup method based on the server's traffic level.
 
 ## Regular Cleaning
-This cleanup is done within the product. It cleans up unused token related data during the runtime. This is an event-based cleaning process that involves the cleaning of specific entries based on specific user actions. For example, when an access token is revoked, the token will be picked from the `IDN_OAUTH2_ACCESS_TOKEN` table and moved into the `IDN_OAUTH2_ACCESS_TOKEN_AUDIT` table to be audited. In addition to revoked tokens,  inactive and expired tokens also accumulate in this table. This table is not used by WSO2 API-M. These tokens are kept in the database for logging and audit purposes, but they can have a negative impact on the server's performance over time. Therefore, it is recommended to clean them.
+This cleanup is done within the product. It cleans up unused token related data during the runtime. This is an event-based cleaning process that involves the cleaning of specific entries based on specific user actions. For example, when an access token is revoked, the token will be picked from the `IDN_OAUTH2_ACCESS_TOKEN` table and moved into the `IDN_OAUTH2_ACCESS_TOKEN_AUDIT` table to be audited. In addition to revoked tokens,  inactive and expired tokens also accumulate in this table. This table is not used by Choreo API-M. These tokens are kept in the database for logging and audit purposes, but they can have a negative impact on the server's performance over time. Therefore, it is recommended to clean them.
 
 !!! note
-    From WSO2 API Manager 2.6.0 onwards it is configured by default to trigger token clean up during token generation, token refreshing, and token revocation. Therefore, when the state of the token (`TOKEN_STATE`) is changed during any of the latter mentioned processes for tokens that were in the `ACTIVE` state before, by default, such tokens will be removed from the `IDN_OAUTH2_ACCESS_TOKEN` table and stored in an audit table. Therefore, you don't need to manually clean up the unused tokens as guided below from API-M 2.6.0 onwards. However, you need to [configure WSO2 API Manager to perform regular cleaning](#configuring-wso2-api-m-to-perform-regular-cleaning).
+    From Choreo API Manager 2.6.0 onwards it is configured by default to trigger token clean up during token generation, token refreshing, and token revocation. Therefore, when the state of the token (`TOKEN_STATE`) is changed during any of the latter mentioned processes for tokens that were in the `ACTIVE` state before, by default, such tokens will be removed from the `IDN_OAUTH2_ACCESS_TOKEN` table and stored in an audit table. Therefore, you don't need to manually clean up the unused tokens as guided below from API-M 2.6.0 onwards. However, you need to [configure Choreo API Manager to perform regular cleaning](#configuring-choreo-api-m-to-perform-regular-cleaning).
    
-### Configuring WSO2 API-M to perform regular cleaning
+### Configuring Choreo API-M to perform regular cleaning
 
-WSO2 API Manager triggers token cleanup during the following instances.
+Choreo API Manager triggers token cleanup during the following instances.
 
 -   Token generation
 -   Token refresh
@@ -80,7 +80,7 @@ This will remove the old and invalid tokens, sessions, and Auth codes, which can
      For more information on setting up a database dump, go to the [MySQL](https://dev.mysql.com/doc/refman/5.7/en/mysqldump.html#mysqldump-syntax), [SQL Server](https://docs.microsoft.com/en-us/sql/relational-databases/backup-restore/create-a-full-database-backup-sql-server), and [Oracle](https://docs.oracle.com/cd/E11882_01/backup.112/e10642/rcmbckba.htm#BRADV8138) official documentation.
 
     !!! tip
-        WSO2 recommends testing the cleanup scripts and stored procedures before running or configuring them against your production database server.
+        Choreo Labs recommends testing the cleanup scripts and stored procedures before running or configuring them against your production database server.
 
 3. Select the appropriate cleanup script, based on your database, from [here](https://github.com/wso2/carbon-identity-framework/tree/master/features/identity-core/org.wso2.carbon.identity.core.server.feature/resources/dbscripts/stored-procedures), and run it on the production database. 
 
@@ -88,7 +88,7 @@ This will remove the old and invalid tokens, sessions, and Auth codes, which can
   
      Select the `token-cleanup` script to clean up the tokens, the `sessiondata-cleanup` script to cleanup the session data, and the `registry-cleanup` script to clean up the unused data in the Registry.
 
-4. After the cleanup is over, start the WSO2 API Manager and test it thoroughly for any issues.
+4. After the cleanup is over, start the Choreo API Manager and test it thoroughly for any issues.
 
      You can also schedule a cleanup task that will automatically run after a given period of time as shown in the examples below:
 
@@ -128,13 +128,13 @@ This will remove the old and invalid tokens, sessions, and Auth codes, which can
     GO
     ```
 
-Replace `WSO2AM_DB` with the name of your WSO2 API Manager database in the above script.
+Replace `WSO2AM_DB` with the name of your Choreo API Manager database in the above script.
 
 ## Registry database cleanup
 
-Creating and updating APIs and adding tags and ratings cause different registry properties to be added to the Registry database (Registry DB) in WSO2 API-M. When `Registry Versioning` is enabled, older properties are persisted in the database leading to unnecessary record growth in the Registry tables in the database. This directly affects the performance of the product if the number of records increase beyond a certain amount. Due to this limitation, registry versioning is disabled by default in WSO2 API Manager 3.0.0 onwards to prevent unnecessary database growth.
+Creating and updating APIs and adding tags and ratings cause different registry properties to be added to the Registry database (Registry DB) in Choreo API-M. When `Registry Versioning` is enabled, older properties are persisted in the database leading to unnecessary record growth in the Registry tables in the database. This directly affects the performance of the product if the number of records increase beyond a certain amount. Due to this limitation, registry versioning is disabled by default in Choreo API Manager 3.0.0 onwards to prevent unnecessary database growth.
 
-In WSO2 API-M versions preceding 3.0.0 (2.x.x and 1.x.x), `Registry Versioning` is enabled by default, therefore you need to cleanup the Registry DB if there are large tables with millions of records.
+In Choreo API-M versions preceding 3.0.0 (2.x.x and 1.x.x), `Registry Versioning` is enabled by default, therefore you need to cleanup the Registry DB if there are large tables with millions of records.
 
 You can cleanup the following tables in the Registry DB without affecting the functionality of the product.
 -   REG_LOG

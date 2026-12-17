@@ -1,8 +1,8 @@
 # Configuring Identity Server as External IDP using SAML
 
-The Single Sign-On with the SAML 2.0 feature in WSO2 API Manager is implemented according to the SAML 2.0 browser-based SSO support facilitated by WSO2 Identity Server(WSO2 IS). This feature is available in all WSO2 IS packs from 4.1.0 onwards. The version used in this guide is WSO2 IS 7.x
+The Single Sign-On with the SAML 2.0 feature in Choreo API Manager is implemented according to the SAML 2.0 browser-based SSO support facilitated by Choreo Identity Server(Choreo IS). This feature is available in all Choreo IS packs from 4.1.0 onwards. The version used in this guide is Choreo IS 7.x
 
-WSO2 Identity Server acts as an identity service provider of systems enabled with single sign-on, while the Web applications act as SSO service providers. Using this feature, you can configure SSO with SAML 2.0 across the API Publisher and Developer Portal. After configuring, you can access the Developer Portal or the API Publisher with a single authentication attempt.
+Choreo Identity Server acts as an identity service provider of systems enabled with single sign-on, while the Web applications act as SSO service providers. Using this feature, you can configure SSO with SAML 2.0 across the API Publisher and Developer Portal. After configuring, you can access the Developer Portal or the API Publisher with a single authentication attempt.
 
 ## prerequisites
 
@@ -11,7 +11,7 @@ WSO2 Identity Server acts as an identity service provider of systems enabled wit
 -   Download the Identity Server distribution from [https://wso2.com/identity-and-access-management/](https://wso2.com/identity-and-access-management/).
 
     !!! Tip
-        For testing purposes, if you want to run both the WSO2 API Manager and WSO2 IS server on the same server, go to the `<IS-Home>/repository/conf/deployment.toml` file and offset the port by 1 to Identity Server, by adding following configuration:
+        For testing purposes, if you want to run both the Choreo API Manager and Choreo IS server on the same server, go to the `<IS-Home>/repository/conf/deployment.toml` file and offset the port by 1 to Identity Server, by adding following configuration:
 
         ``` toml
         [server]
@@ -102,11 +102,11 @@ WSO2 Identity Server acts as an identity service provider of systems enabled wit
 
 ## Configure the API Manager
 
-### Step - 1 Import the Identity Server Certificate to WSO2 API Manager
+### Step - 1 Import the Identity Server Certificate to Choreo API Manager
 
-Import the Keymanager certificate to the WSO2 API Manager `client-truststore.jks` using the following steps.
+Import the Keymanager certificate to the Choreo API Manager `client-truststore.jks` using the following steps.
 
-1.  Export the WSO2 IS certificate.
+1.  Export the Choreo IS certificate.
 
     === "On Mac/Linux"
         ```bash
@@ -229,7 +229,7 @@ Import the Keymanager certificate to the WSO2 API Manager `client-truststore.jks
 
 3.  Repeat the same step for the apim_devportal Service Provider as well.
 
-    Now you will be able to login to Publisher and Devportal using the users in WSO2 Identity Server.
+    Now you will be able to login to Publisher and Devportal using the users in Choreo Identity Server.
 
     !!! Info
-        To learn more about Single Sign-On with WSO2 Identity Server, see [SAML 2.0 Web SSO](https://is.docs.wso2.com/en/latest/guides/authentication/saml/) in the WSO2 Identity Server documentation.
+        To learn more about Single Sign-On with Choreo Identity Server, see [SAML 2.0 Web SSO](https://is.docs.wso2.com/en/latest/guides/authentication/saml/) in the Choreo Identity Server documentation.

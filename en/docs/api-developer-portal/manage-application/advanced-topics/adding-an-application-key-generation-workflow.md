@@ -12,7 +12,7 @@ This section explains as to how you can attach a simple approval workflow to the
 
 First, enable the application registration workflow.
 
-1.  Start WSO2 API Manager and sign in to the APIM management console (`https://<Server Host>:9443/carbon`).
+1.  Start Choreo API Manager and sign in to the APIM management console (`https://<Server Host>:9443/carbon`).
 
 2. Click **Main** --> **Registry** --> **Browse**.
 

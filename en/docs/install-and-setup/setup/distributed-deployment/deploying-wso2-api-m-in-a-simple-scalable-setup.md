@@ -1,6 +1,6 @@
 # Pattern 2: Simple Scalable Setup
 
-WSO2 API-M can be deployed as an [all-in-one deployment]({{base_path}}/install-and-setup/setup/single-node/all-in-one-deployment-overview) or as a distributed deployment. In the distributed setup, the respective component distributions, namely WSO2 API Manager All-in-One, and WSO2 Classic Gateway (Universal) are deployed as separate nodes.
+Choreo API-M can be deployed as an [all-in-one deployment]({{base_path}}/install-and-setup/setup/single-node/all-in-one-deployment-overview) or as a distributed deployment. In the distributed setup, the respective component distributions, namely Choreo API Manager All-in-One, and Classic Gateway (Universal) are deployed as separate nodes.
 
 Given below are the API-M nodes you can have in a distributed deployment by default.
 
@@ -18,7 +18,7 @@ Given below are the API-M nodes you can have in a distributed deployment by defa
     </tr>
     <tr>
         <td>
-            WSO2 API Manager All-in-One
+            Choreo API Manager All-in-One
         </td>
         <td>
             API-M All-in-One nodes facilitate as Control plain, traffic manager and Key Manager which includes the Publisher Portal, Developer Portal and Admin Portal components.
@@ -26,7 +26,7 @@ Given below are the API-M nodes you can have in a distributed deployment by defa
     </tr>
     <tr>
         <td>
-            WSO2 Classic Gateway
+            Classic Gateway
         </td>
         <td>
             API-M nodes running the Gateway component.
@@ -36,11 +36,11 @@ Given below are the API-M nodes you can have in a distributed deployment by defa
 
 <a href="{{base_path}}/assets/img/setup-and-install/simple-distributed.png"><img src="{{base_path}}/assets/img/setup-and-install/simple-distributed.png" width="100%"></a>
 
-### Step 1 - Install WSO2 API-M
+### Step 1 - Install Choreo API-M
 
 To install and set up the API-M servers:
 
-1.  Download the WSO2 API Manager All-in-One and WSO2 Classic Gateway (Universal) component distributions from the [WSO2 API Manager website](https://wso2.com/api-manager/).
+1.  Download the Choreo API Manager All-in-One and Classic Gateway (Universal) component distributions from the [Choreo API Manager website](https://wso2.com/api-manager/).
 
 ### Step 2 - Install and configure the databases
 
@@ -50,7 +50,7 @@ For information, see [Installing and Configuring the Databases]({{base_path}}/in
 
 ### Step 3 - Configure your deployment with production hardening
 
-Ensure that you have taken into account the respective security hardening factors (e.g., changing and encrypting the default passwords, configuring JVM security, etc.) before deploying WSO2 API-M.
+Ensure that you have taken into account the respective security hardening factors (e.g., changing and encrypting the default passwords, configuring JVM security, etc.) before deploying Choreo API-M.
 
 For more information, see [Production Deployment Guidelines]({{base_path}}/install-and-setup/deploying-wso2-api-manager/production-deployment-guidelines/#common-guidelines-and-checklist).
 
@@ -59,13 +59,13 @@ For more information, see [Production Deployment Guidelines]({{base_path}}/insta
 
 ### Step 4 - Create and import SSL certificates
 
-Create an SSL certificate for each of the WSO2 API-M nodes and import them to the keystore and the truststore. This ensures that hostname mismatch issues in the certificates will not occur.
+Create an SSL certificate for each of the Choreo API-M nodes and import them to the keystore and the truststore. This ensures that hostname mismatch issues in the certificates will not occur.
 
 For more information, see [Creating SSL Certificates]({{base_path}}/install-and-setup/setup/security/configuring-keystores/keystore-basics/creating-new-keystores/).
 
 ### Step 5 - Configure API-M Analytics
 
-API Manager Analytics is delivered via the API Manager Analytics cloud solution. You need to configure the WSO2 Classic Gateway distribution to publish analytics data to the cloud.
+API Manager Analytics is delivered via the API Manager Analytics cloud solution. You need to configure the Classic Gateway distribution to publish analytics data to the cloud.
 
 See the instructions on [configuring the Gateway]({{base_path}}/monitoring/api-analytics/moesif-analytics/moesif-integration-guide/) with the cloud-based analytics solution.
 
@@ -211,7 +211,7 @@ Follow the instructions given below to configure the Gateway node so that it can
 
 7. Follow the steps given below to configure High Availability (HA) for the Classic Gateway:
 
-    1. Create a copy of the WSO2 Classic Gateway node that you just configured. This is the second node of the Gateway cluster.
+    1. Create a copy of the Classic Gateway node that you just configured. This is the second node of the Gateway cluster.
 
     2. Configure a load balancer fronting the two Gateway nodes in your deployment. For instructions, see [Configuring the Proxy Server and the Load Balancer]({{base_path}}/install-and-setup/setup/setting-up-proxy-server-and-the-load-balancer/configuring-the-proxy-server-and-the-load-balancer).
 
@@ -484,7 +484,7 @@ Follow the steps given below to configure the All-in-One nodes to communicate wi
 
     **Add Event Listener Configurations**:
 
-    The below configurations are only added to the All-in-One nodes if you are using the Resident Key Manager (resides in the All-in-One node). If you are using WSO2 IS as Key Manager, you need to add these in the IS node. Once you add the below configurations, the All-in-One node or Identity Server will listen to token revocation events and invoke the `notification_endpoint` regarding the revoked token.
+    The below configurations are only added to the All-in-One nodes if you are using the Resident Key Manager (resides in the All-in-One node). If you are using Choreo IS as Key Manager, you need to add these in the IS node. Once you add the below configurations, the All-in-One node or Identity Server will listen to token revocation events and invoke the `notification_endpoint` regarding the revoked token.
 
     === "All-in-One with High Availability"
         ```toml

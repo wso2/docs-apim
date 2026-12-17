@@ -12,7 +12,7 @@ We could configure the API to be visible for a set of users. For example, this A
 
 <img src="{{base_path}}/assets/img/tutorials/scenario-tutorials/scenario2.png" title="Rate limiting" width="630"/>
 
-Also WSO2 API Manager provides capability to provide access control to the resources of the API by using OAuth2 scopes. Requests containing access tokens with the correct scope will be able to access these resources. 
+Also Choreo API Manager provides capability to provide access control to the resources of the API by using OAuth2 scopes. Requests containing access tokens with the correct scope will be able to access these resources. 
 
 <img src="{{base_path}}/assets/img/tutorials/scenario-tutorials/scenario2a.png" title="Rate limiting" width="630"/>
 

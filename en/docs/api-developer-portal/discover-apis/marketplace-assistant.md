@@ -79,7 +79,7 @@ Explore the features and functionalities of the Marketplace Assistant to streaml
 
 ## Limitations
 
-The following usage limits are enforced by the WSO2 AI service for each key generated in the AI Subscription Portal. These are global limits that apply to all users, and they are the same for trial users and WSO2 subscription customers. Currently, these limits cannot be changed based on the account or subscription type.
+The following usage limits are enforced by the Choreo AI service for each key generated in the AI Subscription Portal. These are global limits that apply to all users, and they are the same for trial users and Choreo Labs subscription customers. Currently, these limits cannot be changed based on the account or subscription type.
 
 - **API count** - Up to 1000 APIs and API Products can be added to the vector database per key. Once this limit is reached, newly published APIs are not added to the vector database and the Marketplace Assistant will not be aware of them.
 - **Token usage** - Chat usage is limited by a fixed number of language model tokens per key. This token count is shared with the other AI features that use the same key, such as API Chat, and it resets 30 days after the first request made with the key.
@@ -92,7 +92,7 @@ The Marketplace Assistant is labeled as an experimental feature because it repre
 
 **2. What are the usage limits?**
 
-Each key is limited to 1000 APIs and API Products combined in the vector database and a fixed number of language model tokens. These limits are the same for all users, including WSO2 subscription customers. For more information, see [Limitations](#limitations).
+Each key is limited to 1000 APIs and API Products combined in the vector database and a fixed number of language model tokens. These limits are the same for all users, including Choreo Labs subscription customers. For more information, see [Limitations](#limitations).
 
 **3. Why did I lose my chat history after I logged out?**
 
@@ -116,7 +116,7 @@ There are a few potential reasons for this
 
 2. You may have configured the marketplace assistant after publishing those APIs.
 
-    APIs are only published to the vector database if the AI features are enabled and the token is configured. If you published the API before configuring the assistant, it might not be in the database, and the assistant wouldn't be aware of it. Re-publishing the API and trying again could resolve this. If you have numerous APIs, there's an option to upload them using the WSO2 API Controller
+    APIs are only published to the vector database if the AI features are enabled and the token is configured. If you published the API before configuring the assistant, it might not be in the database, and the assistant wouldn't be aware of it. Re-publishing the API and trying again could resolve this. If you have numerous APIs, there's an option to upload them using the API Controller command-line tool (`apictl`)
 
 3. If you've published the API and are still receiving the above response, there could be two reasons:
 

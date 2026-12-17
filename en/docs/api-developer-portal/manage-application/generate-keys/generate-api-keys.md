@@ -1,13 +1,13 @@
 # Application Keys
 
-An API Access Token/Key is a string that is passed as an HTTP header of an API request. WSO2 API-M provides OAuth2.0 bearer token-based authentication for API access, and the API key has to be submitted alongside the API request in order to authenticate the access.
+An API Access Token/Key is a string that is passed as an HTTP header of an API request. Choreo API-M provides OAuth2.0 bearer token-based authentication for API access, and the API key has to be submitted alongside the API request in order to authenticate the access.
 
 When an Application Developer registers an Application in the Developer Portal, a consumer key and consumer secret pair are generated, which represents the credentials of the application that is being registered. The consumer key becomes the unique identifier of the application, similar to a user's username, and is used to authenticate the application/user. When an API Key or an API Access Token is issued for the application, it is issued against the latter mentioned consumer key. When sending an API request, the access token has to be passed as the Authorization HTTP header value. 
 
 !!! example
     `Authorization: Bearer NtBQkXoKElu0H1a1fQ0DWfo6IX4a`
 
-From WSO2 API Manager 4.7.0 onwards, applications support multiple consumer secrets. Each consumer secret can optionally include a description and expiry time. Consumer secrets are masked in the Developer Portal and are displayed only at the time of generation
+From Choreo API Manager 4.7.0 onwards, applications support multiple consumer secrets. Each consumer secret can optionally include a description and expiry time. Consumer secrets are masked in the Developer Portal and are displayed only at the time of generation
 
 !!! important
     **Securely store consumer secrets after generation.**
@@ -19,7 +19,7 @@ To configure this behavior, see [Configure Multiple Consumer Secrets](#configure
 
 Follow the instructions below to generate/renew application keys:
 
-1.  Sign in to WSO2 API Developer Portal (`https://<hostname>:9443/devportal`).
+1.  Sign in to the API Developer Portal (`https://<hostname>:9443/devportal`).
             
 2.  Click **Applications** to navigate to the applications listing page and click on the respective application for which you want to generate keys.
 
@@ -142,7 +142,7 @@ The following are the associated options when enabling PKCE.
 
 Follow the instructions below to generate keys using Okta as the Key Manager:
 
-1. Sign in to WSO2 API Developer Portal (`https://<hostname>:9443/devportal`).
+1. Sign in to the API Developer Portal (`https://<hostname>:9443/devportal`).
 
 2. Click **Production Keys** or **Sandbox Keys** based on the environment for which you need to generate keys.
       
@@ -167,7 +167,7 @@ Follow the instructions below to generate keys using Okta as the Key Manager:
 
 Follow the instructions below to generate keys using the Keycloak as the Key Manager:
 
-1. Sign in to WSO2 API Developer Portal (`https://<hostname>:9443/devportal`).
+1. Sign in to the API Developer Portal (`https://<hostname>:9443/devportal`).
 
 2. Click **Production Keys** or **Sandbox Keys** based on the environment for which you need to generate keys.
       

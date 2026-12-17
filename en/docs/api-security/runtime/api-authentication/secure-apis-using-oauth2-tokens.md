@@ -1,13 +1,13 @@
 # Securing APIs using OAuth2 Access Tokens
 
-APIs published on WSO2 API Gateway can be secured by OAuth 2.0, which is the de facto standard for access delegation in the REST API world. Any client application invoking an OAuth2 secured API needs to have a valid subscription to that particular API and present a valid OAuth2.0 Access Token when invoking it. For more information on how to subscribe to an application to an API and generate credentials for it, see [Subscribe to an API]({{base_path}}/api-developer-portal/manage-subscription/subscribe-to-an-api/).
+APIs published on API Gateway can be secured by OAuth 2.0, which is the de facto standard for access delegation in the REST API world. Any client application invoking an OAuth2 secured API needs to have a valid subscription to that particular API and present a valid OAuth2.0 Access Token when invoking it. For more information on how to subscribe to an application to an API and generate credentials for it, see [Subscribe to an API]({{base_path}}/api-developer-portal/manage-subscription/subscribe-to-an-api/).
 
-After you have got the required credentials, namely the consumer key and consumer secret for your application, you (application users) can obtain access tokens to invoke the APIs that are subscribed under the given application. WSO2 API Manager offers a set of OAuth2 grant types for obtaining access tokens depending on the type of the access token owner, type of the application, and the trust relationship with the application.
+After you have got the required credentials, namely the consumer key and consumer secret for your application, you (application users) can obtain access tokens to invoke the APIs that are subscribed under the given application. Choreo API Manager offers a set of OAuth2 grant types for obtaining access tokens depending on the type of the access token owner, type of the application, and the trust relationship with the application.
 For more information, see [OAuth2 Grant Types]({{base_path}}/api-security/key-management/authentication/grant-types/overview/).
 
 ## OAuth 2.0 access token types
 
-WSO2 APIM only allows creating applications of JWT token type. See [JWT Access Tokens]({{base_path}}/api-security/key-management/tokens/jwt-tokens).
+Choreo APIM only allows creating applications of JWT token type. See [JWT Access Tokens]({{base_path}}/api-security/key-management/tokens/jwt-tokens).
 Hence all the access tokens issued under any application are JWTs.
 
 ## Authentication via access tokens
@@ -38,7 +38,7 @@ For more information, see [Customizing Authorization Header](#customizing-the-au
 
 ## Customizing the authorization header
 
-If the value of the authorization header needs to be changed due to organizational policies, legacy APIs, or for any other reason, it can be done at three levels in WSO2 API Manager (WSO2 API-M) as described below.
+If the value of the authorization header needs to be changed due to organizational policies, legacy APIs, or for any other reason, it can be done at three levels in Choreo API Manager (Choreo API-M) as described below.
 
 -   [Customize across all Tenants](#customize-across-all-tenants)
 -   [Customize per Tenant](#customize-per-tenant)
@@ -51,7 +51,7 @@ Follow the instructions below to change the value of the authorization header 
 1.  Navigate to the `<API-M_HOME>/repository/conf/deployment.toml` file and make the following changes.
     1.  Uncomment the `auth_header` under the `[apim.oauth_config]` section and add the customized authorization header.
         
-         You need to make this change on all the profiles of WSO2 API Manager.
+         You need to make this change on all the profiles of Choreo API Manager.
 
         === "Format"
             ``` bash
@@ -75,9 +75,9 @@ Follow the instructions below to change the value of the authorization header 
             allow_headers = ["authorization","Access-Control-Allow-Origin","Content-Type","SOAPAction","SERVER_AUTH"]
             ```
 
-2.  Restart the WSO2 API Manager server to reload the changes.
+2.  Restart the Choreo API Manager server to reload the changes.
 
-3.  If you have already published and deployed APIs, sign in to the WSO2 API Publisher (`https://<hostname>:9443/publisher`) and save and redeploy those APIs.
+3.  If you have already published and deployed APIs, sign in to the API Publisher (`https://<hostname>:9443/publisher`) and save and redeploy those APIs.
 
 ### Customize per tenant
 

@@ -22,7 +22,7 @@ You can either use the default configuration or you can change it in the followi
         type = "database_unique_id"
     ```
 
-2. By default the WSO2 API Manager uses a JDBC user store manager. This is an internal RDBMS. If you are willing to connect to an external RDBMS for the `database` user store type, you will have to define the following configurations along with the user store type. 
+2. By default the Choreo API Manager uses a JDBC user store manager. This is an internal RDBMS. If you are willing to connect to an external RDBMS for the `database` user store type, you will have to define the following configurations along with the user store type. 
 
     ```toml
     [user_store.properties]
@@ -98,7 +98,7 @@ You can either use the default configuration or you can change it in the followi
     ```
 
     !!! info
-        The sample for the external JDBC user store configuration, consists of properties pertaining to various SQL statements. This is because the schema may be different for an external user store, and these adjustments need to be made in order to streamline the configurations with WSO2 products.
+        The sample for the external JDBC user store configuration, consists of properties pertaining to various SQL statements. This is because the schema may be different for an external user store, and these adjustments need to be made in order to streamline the configurations with Choreo Labs products.
 
 3.  Add the `PasswordHashMethod` property to the `UserStoreManager` configuration for `JDBCUserStoreManager`. For example:
 

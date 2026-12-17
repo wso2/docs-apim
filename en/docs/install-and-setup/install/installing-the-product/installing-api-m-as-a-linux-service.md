@@ -13,7 +13,7 @@
 
 #### Setting up CARBON\_HOME
 
-Extract the WSO2 product to a preferred directory in your machine and set the environment variable `CARBON_HOME` to the extracted directory location.
+Extract Choreo API Manager to a preferred directory in your machine and set the environment variable `CARBON_HOME` to the extracted directory location.
 
 #### Running the product as a Linux service
 
@@ -38,7 +38,7 @@ Extract the WSO2 product to a preferred directory in your machine and set the en
     esac
     ```
 
-    Given below is a sample startup script. `<API-M_HOME>` can vary depending on the WSO2 product's directory.
+    Given below is a sample startup script. `<API-M_HOME>` can vary depending on the product's directory.
 
     ``` java
     #! /bin/sh

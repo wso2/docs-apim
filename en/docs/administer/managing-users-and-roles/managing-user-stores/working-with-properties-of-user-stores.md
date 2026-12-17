@@ -12,7 +12,7 @@ The following table provides descriptions of the key properties you use to confi
 <tbody>
 <tr class="odd">
 <td><code>             MaxUserNameListLength            </code></td>
-<td>Controls the number of users listed in the user store of a WSO2 product. This is useful when you have a large number of users and don't want to list them all. Setting this property to 0 displays all users.</td>
+<td>Controls the number of users listed in the user store of the product. This is useful when you have a large number of users and don't want to list them all. Setting this property to 0 displays all users.</td>
 </tr>
 <tr class="even">
 <td><code>             ConnectionURL            </code></td>
@@ -20,7 +20,7 @@ The following table provides descriptions of the key properties you use to confi
 </tr>
 <tr class="odd">
 <td><code>             ConnectionName            </code></td>
-<td><p>The username used to connect to the database and perform various operations. This user does not have to be an administrator in the user store or have an administrator role in the WSO2 product that you are using, but this user MUST have permissions to read the user list and users' attributes and to perform search operations on the user store. The value you specify is used as the DN ( <code>              Distinguish Name             </code> ) attribute of the user. This property is mandatory.</p></td>
+<td><p>The username used to connect to the database and perform various operations. This user does not have to be an administrator in the user store or have an administrator role in the product that you are using, but this user MUST have permissions to read the user list and users' attributes and to perform search operations on the user store. The value you specify is used as the DN ( <code>              Distinguish Name             </code> ) attribute of the user. This property is mandatory.</p></td>
 </tr>
 <tr class="even">
 <td><code>             ConnectionPassword            </code></td>

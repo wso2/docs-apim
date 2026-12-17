@@ -1,7 +1,7 @@
 # Setting Up a Distributed Setup Using the APIM Enterprise Package
 
-The WSO2 API Manager Enterprise Package comprises the **API Control Plane**, **Traffic Manager**, and **Classic Gateway (Universal)**.
-This guide walks you through setting up a distributed APIM environment using the WSO2 API Manager Enterprise Package.
+The Choreo API Manager Enterprise Package comprises the **API Control Plane**, **Traffic Manager**, and **Classic Gateway (Universal)**.
+This guide walks you through setting up a distributed APIM environment using the Choreo API Manager Enterprise Package.
 
 ## Prerequisites
 
@@ -20,7 +20,7 @@ Download the archive [apim-distributed-dev-setup.zip]({{base_path}}/assets/attac
    
 Navigate to the `apim-distributed-dev-setup` directory.
 
-1. **Download the WSO2 API Manager Enterprise Package** from the [WSO2 API Manager downloads page](https://wso2.com/api-manager/) for API Control Plane, Traffic Manager and Classic Gateway components.
+1. **Download the Choreo API Manager Enterprise Package** from the [Choreo API Manager downloads page](https://wso2.com/api-manager/) for API Control Plane, Traffic Manager and Classic Gateway components.
 2. **Extract the downloaded archives** into the `apim-distributed-dev-setup/components` directory, and **rename** the extracted folders to `wso2am-acp`, `wso2am-tm`, and `wso2am-universal-gw`.
     ```
     mv wso2am-acp-4.5.0 wso2am-acp
@@ -75,7 +75,7 @@ If you want to change any deployment configurations, modify the `deployment.toml
 ## Troubleshooting
 
 - If you encounter any issues, check the logs in the `apim-distributed-dev-setup/logs` directory of each component for more information.
-- To terminate all WSO2 Java services:
+- To terminate all related Java services:
     ```
     ps -ef | grep 'wso2' | grep -v grep | awk '{print $2}' | xargs -r kill -9
     ```

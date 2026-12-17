@@ -1,15 +1,15 @@
-# General Data Protection Regulation (GDPR) for WSO2 API Manager
+# General Data Protection Regulation (GDPR) for Choreo API Manager
 
 The Forget-Me Tool, also known as the Identity Anonymization Tool, can be used to obfuscate the identities of an **external user** who was deleted based on the request of the system administrator. This tool removes the user identities stored in the database and in log files in order to meet the GDPR requirements.
 
 ## Removing the references of the deleted user identities
 
-Follow the instructions below to remove the references of the deleted user identities stored in WSO2 product databases and log files:
+Follow the instructions below to remove the references of the deleted user identities stored in Choreo Labs product databases and log files:
 
 ### Step 1 - Build the Forget-Me Tool
 
 !!! info
-    - This tool can be used to delete the users' identities **across multiple WSO2 products** simultaneously.
+    - This tool can be used to delete the users' identities **across multiple Choreo Labs products** simultaneously.
 
 Follow the instructions below to build the Forget-Me Tool:
 
@@ -204,7 +204,7 @@ The default configurations are set up as follows:
 
 ### Step 3 - Run the tool
 
-Run the Forget-Me tool based on the WSO2 products that you have in your deployment.
+Run the Forget-Me tool based on the Choreo Labs products that you have in your deployment.
 
 !!! note
     Before you begin...
@@ -231,7 +231,7 @@ Follow the instructions below to run the Forget-Me Tool in standalone mode:
     !!! info
         The command specified above uses only the `-U <username>` option, which is the only mandatory option to run the tool. There are several other optional command-line options that you can specify based on your requirement. For more information, see [Supported command-line options when running the Forget-Me Tool](#supported-command-line-options-when-running-the-forget-me-tool)
 
-3. All references to the user are removed from the respective WSO2 products. You can view the generated reports inside the `<TOOL_HOME>/conf` directory. Reports will be generated with the naming convention of `Report-<PROCESSOR>-<TIMESTAMP>.txt`  in your current working directory.
+3. All references to the user are removed from the respective Choreo Labs products. You can view the generated reports inside the `<TOOL_HOME>/conf` directory. Reports will be generated with the naming convention of `Report-<PROCESSOR>-<TIMESTAMP>.txt`  in your current working directory.
     
      Example:  `Report-log-file-1598483873677.txt`
      
@@ -298,7 +298,7 @@ The tenant ID of the user whose identity references you want to remove.
 </tr>
 <tr class="odd">
 <td>carbon</td>
-<td>Define the absolute path of the WSO2 product in which you need to remove the references of the deleted user identities.
+<td>Define the absolute path of the Choreo Labs product in which you need to remove the references of the deleted user identities.
 <br />
 <p>This value will replace the variable <code>$CARBON_HOME</code> in the directories that are configured in the main configuration file.</p></td>
 <td>No</td>

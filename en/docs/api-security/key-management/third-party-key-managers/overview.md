@@ -1,6 +1,6 @@
 # Third-Party Key Manager Integration
 
-WSO2 API Manager supports integration with external authorization servers as Key Managers, enabling organizations to leverage existing enterprise identity providers alongside the built-in Key Manager.
+Choreo API Manager supports integration with external authorization servers as Key Managers, enabling organizations to leverage existing enterprise identity providers alongside the built-in Key Manager.
 
 ## Multiple Key Manager Support
 
@@ -11,11 +11,11 @@ Organizations can configure multiple Key Managers within a single tenant, allowi
 ## Supported Third-Party Key Managers
 
 ### Enterprise Identity Providers
-- **[WSO2 Identity Server]({{base_path}}/api-security/key-management/third-party-key-managers/configure-wso2is7-connector/)**: Latest identity server with enhanced capabilities  
+- **[Choreo Identity Server]({{base_path}}/api-security/key-management/third-party-key-managers/configure-wso2is7-connector/)**: Latest identity server with enhanced capabilities  
 - **[Keycloak]({{base_path}}/api-security/key-management/third-party-key-managers/configure-keycloak-connector/)**: Open-source identity and access management solution
 
 ### Cloud Identity Services
-- **[Asgardeo]({{base_path}}/api-security/key-management/third-party-key-managers/configure-asgardeo-connector/)**: WSO2's cloud-based identity and access management platform
+- **[Asgardeo]({{base_path}}/api-security/key-management/third-party-key-managers/configure-asgardeo-connector/)**: Choreo Labs' cloud-based identity and access management platform
 - **[Okta]({{base_path}}/api-security/key-management/third-party-key-managers/configure-okta-connector/)**: Cloud-based identity service integration
 - **[Auth0]({{base_path}}/api-security/key-management/third-party-key-managers/configure-auth0-connector/)**: Developer-focused identity platform
 - **[Azure AD]({{base_path}}/api-security/key-management/third-party-key-managers/configure-azure-ad-key-manager/)**: Microsoft Azure Active Directory integration

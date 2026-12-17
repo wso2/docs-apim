@@ -1,6 +1,6 @@
 # Create and Publish an AWS Lambda API
 
-When using AWS Lambda, you can execute your code without having to manage or provision servers. For more information on AWS Lambda, see [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html). WSO2 API Manager has integrated the support for invoking AWS Lambda functions through WSO2 API Gateway to get the benefits of AWS Lambda. Follow the steps below to create and publish an AWS Lambda API.
+When using AWS Lambda, you can execute your code without having to manage or provision servers. For more information on AWS Lambda, see [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html). Choreo API Manager has integrated the support for invoking AWS Lambda functions through API Gateway to get the benefits of AWS Lambda. Follow the steps below to create and publish an AWS Lambda API.
 
 ## Step 1 - Create a REST API
 
@@ -116,7 +116,7 @@ When using AWS Lambda, you can execute your code without having to manage or pro
     [![Save resources]({{base_path}}/assets/img/learn/resource-save-lambda.png)]({{base_path}}/assets/img/learn/resource-save-lambda.png)
 
 !!! note
-    From version 4.1.0 onwards, WSO2 API Manager supports the [Lambda Proxy Integration](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html) concept by default. You can pass path parameters, query parameters, and headers along with the payload to the Lambda backend. These properties can be accessed via the `event` object parameter of the Lambda function. For example refer to following sample `event` object.
+    From version 4.1.0 onwards, Choreo API Manager supports the [Lambda Proxy Integration](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html) concept by default. You can pass path parameters, query parameters, and headers along with the payload to the Lambda backend. These properties can be accessed via the `event` object parameter of the Lambda function. For example refer to following sample `event` object.
 
     ```
         {
@@ -153,7 +153,7 @@ You have successfully published the AWS Lambda API. Try invoking the Lambda API 
         - wso2am-4.7.0 - U2 level 8
         - wso2am-universal-gw-4.7.0 - U2 level 8
 
-    By default, WSO2 API Manager forwards the raw Lambda function response payload directly to clients as JSON with an HTTP 200 status code. To allow Lambda functions to control the response status code, headers, and content type, you can enable proxy response mapping.
+    By default, Choreo API Manager forwards the raw Lambda function response payload directly to clients as JSON with an HTTP 200 status code. To allow Lambda functions to control the response status code, headers, and content type, you can enable proxy response mapping.
 
     When enabled, the API Manager parses the Lambda response as an [AWS API Gateway Lambda proxy integration response](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html#api-gateway-simple-proxy-for-lambda-output-format) envelope and maps the `statusCode`, `headers`, `multiValueHeaders`, `body`, and `isBase64Encoded` fields to the HTTP response.
 
