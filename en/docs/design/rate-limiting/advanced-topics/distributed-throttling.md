@@ -6,6 +6,9 @@ In a distributed deployment of WSO2 API Manager with multiple Traffic Manager no
 !!! important
     Ensure that the Redis or Valkey cluster is configured in replication mode. Sharded clusters are not supported for distributed throttling.
 
+!!! note
+    Distributed throttling has been tested with **Amazon ElastiCache for Valkey 7.2.6**, deployed in Multi-AZ mode with automatic failover enabled. If you use Valkey, configure it in the same way as a Redis server, as described in the steps below.
+
 ### Configuring a Redis cluster with API Manager to enable distributed counter for throttling
 
 Follow the instructions below to configure a Redis cluster with API Manager:

@@ -14,6 +14,9 @@ API-M to a Redis cluster, and then the API-M Gateway nodes will take care of kee
     This capability is available from U2 level 368 onwards. (wso2am-4.0.0.368)
 
 !!! note
+    Valkey, a Redis-compatible data store, can also be used in place of Redis. Distributed burst control and backend rate limiting have been tested with **Amazon ElastiCache for Valkey 7.2.6**, deployed in Multi-AZ mode with automatic failover enabled. If you use Valkey, configure it in the same way as a Redis server, as described in the steps below.
+
+!!! note
     If you are unable to use a Redis cluster in your deployment, the fallback option is to have node-local counters.
     For that, you have to define rate limit policies based on the number of gateway nodes that are in the cluster. For
     example, if you have 3 gateway nodes, and you want to have a rate-limiting policy with 300req/s, you have to create
