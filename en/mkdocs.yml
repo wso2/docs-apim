@@ -93,7 +93,6 @@ nav:
                 - Set up Kubernetes Gateway with APIM: install-and-setup/setup/distributed-deployment/configuring-apim-as-a-gateway.md
                 - Set up a Key Manager:
                     - Set up a Third-party Key Manager: install-and-setup/setup/distributed-deployment/configure-a-third-party-key-manager.md
-                    - Set up WSO2 Identity Server as a Resident Key Manager: install-and-setup/setup/distributed-deployment/configuring-wso2-identity-server-as-a-key-manager.md
                 - Set up Databases:
                     - Overview: install-and-setup/setup/setting-up-databases/overview.md
                     - Change Default Databases:
@@ -430,7 +429,6 @@ nav:
             - Third-Party Key Managers:
                 - Overview: api-security/key-management/third-party-key-managers/overview.md
                 - Configure WSO2 IS Key Manager: api-security/key-management/third-party-key-managers/configure-wso2is7-connector.md
-                - Configure WSO2 IS 6.x as a Key Manager: api-security/key-management/third-party-key-managers/configure-wso2is-connector.md
                 - Configure Asgardeo as a Key Manager: api-security/key-management/third-party-key-managers/configure-asgardeo-connector.md
                 - Configure Keycloak as a Key Manager: api-security/key-management/third-party-key-managers/configure-keycloak-connector.md
                 - Configure Okta as a Key Manager: api-security/key-management/third-party-key-managers/configure-okta-connector.md
@@ -556,6 +554,7 @@ nav:
                 - Claude Code configuration with AI Gateway: ai-gateway/ai-tools/claude-code-with-ai-gateway.md
                 - Google Gemini CLI configuration with AI Gateway: ai-gateway/ai-tools/gemini-cli-with-ai-gateway.md
                 - OpenAI Codex CLI configuration with AI Gateway: ai-gateway/ai-tools/codex-with-ai-gateway.md
+                - GitHub Copilot configuration with AI Gateway: ai-gateway/ai-tools/github-copilot-with-ai-gateway.md
         - MCP Gateway:
             - Getting Started: ai-gateway/mcp-gateway/overview.md
             - Create from an OpenAPI Definition: ai-gateway/mcp-gateway/create-from-openapi.md
@@ -564,12 +563,20 @@ nav:
             - Update and Deploy a MCP Server: ai-gateway/mcp-gateway/update-and-deploy-mcp-server.md
             - Subscribe to a MCP Server: ai-gateway/mcp-gateway/subscribe-to-a-mcp-server.md
             - Consume MCP Servers from MCP Hub: ai-gateway/mcp-gateway/invoke-a-mcp-server-using-playground.md
+        - Choreo AI Gateway: ai-gateway/choreo-ai-gateway.md
+
+    - AI Assistants:
+        - Overview: ai-assistants/ai-assistants-overview.md
 
     - API Analytics & Monetization:
         - API Analytics:
             - Overview: monitoring/api-analytics/analytics-overview.md
             - Moesif Analytics:
                 - Integration Guide: monitoring/api-analytics/moesif-analytics/moesif-integration-guide.md
+                - Capturing Request and Response Data: monitoring/api-analytics/moesif-analytics/moesif-data-capture.md
+                - Privacy and Data Masking: monitoring/api-analytics/moesif-analytics/moesif-data-masking.md
+                - Sampling and Reliability: monitoring/api-analytics/moesif-analytics/moesif-sampling-and-reliability.md
+                - Analytics Event Reference: monitoring/api-analytics/moesif-analytics/moesif-event-reference.md
                 - Analytics Dashboards: monitoring/api-analytics/moesif-analytics/moesif-analytics-dashboards.md
             - Other Analytics Solutions:
                 - ELK Based Analytics Installation Guide: monitoring/api-analytics/on-prem/elk-installation-guide.md
@@ -596,6 +603,8 @@ nav:
                 - Websocket Logs : monitoring/observability/monitoring-websocket-logs.md
                 - External Observability Solutions:
                     - OpenSearch: monitoring/observability/monitoring-with-opensearch.md
+                    - Moesif Based Logs: monitoring/observability/monitoring-with-moesif.md
+                    - OpenTelemetry Based Logs: monitoring/observability/monitoring-with-opentelementry.md
             - Traces:
                 - OpenTracing: monitoring/observability/traces/monitoring-with-opentracing.md
                 - OpenTelemetry: monitoring/observability/traces/monitoring-with-opentelemetry.md
@@ -642,6 +651,7 @@ nav:
             - Administrative Capabilities: administer/governance/api-governance-admin-capabilities.md
             - CI/CD-Driven Governance: administer/governance/api-governance-cicd.md
         - Publisher Portal in Read Only Mode: administer/publisher-portal-in-read-only-mode.md
+        - Network Security Access Control: administer/network-security-access-control.md
 
 
     - APIOps:
@@ -868,6 +878,7 @@ extra:
       - API Developer Portal
       - API Gateway
       - AI Gateway
+      - AI Assistants
       - API Analytics & Monetization
       - Key Manager
       - Administration
@@ -912,6 +923,9 @@ extra:
     - title: AI Gateway
       options:
         - verticle-line-only
+    - title: AI Assistants
+      options:
+        - verticle-line-only
     - title: API Analytics & Monetization
       options:
         - verticle-line-only
@@ -949,6 +963,9 @@ extra:
       AI Gateway:
         icon: octicons/hubot-16
         level: 1
+      AI Assistants:
+        icon: octicons/copilot-16
+        level: 1
       API Analytics & Monetization:
         icon: octicons/graph-16
         level: 1
@@ -984,7 +1001,7 @@ extra:
             version: 1.2.0-1
             git_tag: v1.2.0.1
     site_version: 4.7.0
-    #base_path: http://localhost:8000/en/4.7.0
+    # base_path: http://localhost:8000/en/4.7.0
     base_path: https://apim.docs.wso2.com/en/4.7.0
     envoy_path: https://www.envoyproxy.io/docs/envoy/v1.24.1
     redoc_theme: '{

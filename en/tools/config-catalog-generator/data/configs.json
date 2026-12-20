@@ -977,6 +977,78 @@
                   "default": false,
                   "possible": "TRUE | FALSE",
                   "description": "If TRUE, capture bodies that do not declare a Content-Length header, such as chunked payloads. Such a body is read into memory in full before its size is checked. Applies only when send_payloads is TRUE."
+                },
+                {
+                  "name": "sampling_enabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": false,
+                  "possible": "TRUE | FALSE",
+                  "description": "If TRUE (case-insensitive), publish only a sampled share of API invocations to Moesif. Sample rates are defined in the Moesif application configuration, not here. Applies only to the direct-key path, that is when type is 'moesif' and moesifKey is set; deployments that resolve Moesif keys through the Moesif microservice path do not apply sampling."
+                },
+                {
+                  "name": "sampling_refresh_interval_ms",
+                  "type": "integer",
+                  "required": false,
+                  "default": 60000,
+                  "possible": "Positive integer",
+                  "description": "How often, in milliseconds, the sampling configuration is re-fetched from Moesif. Must be a positive integer. Applies only when sampling_enabled is TRUE."
+                },
+                {
+                  "name": "sampling_fallback_rate",
+                  "type": "integer",
+                  "required": false,
+                  "default": 100,
+                  "possible": "0 - 100",
+                  "description": "Percentage of events to publish until the sampling configuration has first been fetched from Moesif. A value outside 0 - 100 is clamped to that range. Applies only when sampling_enabled is TRUE."
+                },
+                {
+                  "name": "retry_buffer_enabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": true,
+                  "possible": "TRUE | FALSE",
+                  "description": "If TRUE (case-insensitive), hold analytics events in memory while Moesif is unreachable and publish them on recovery. Enabled by default; any other value disables it, and events are dropped as soon as a publish fails."
+                },
+                {
+                  "name": "retry_buffer_size",
+                  "type": "integer",
+                  "required": false,
+                  "default": 10000,
+                  "possible": "50 or more",
+                  "description": "Maximum number of events held for retry, counted per Moesif API key. When the limit is reached the oldest queued batches are evicted whole until the new batch fits. Set it to at least 50, because the gateway publishes events in batches of up to 50."
+                },
+                {
+                  "name": "retry_interval_seconds",
+                  "type": "integer",
+                  "required": false,
+                  "default": 5,
+                  "possible": "Positive integer",
+                  "description": "How often, in seconds, Moesif is probed and queued events are drained. Must be a positive integer."
+                },
+                {
+                  "name": "retry_log_multiplier",
+                  "type": "integer",
+                  "required": false,
+                  "default": 10,
+                  "possible": "Positive integer",
+                  "description": "Multiplier applied to retry_interval_seconds to decide how often the repeated 'still unreachable' error is logged."
+                },
+                {
+                  "name": "retry_drain_burst_size",
+                  "type": "integer",
+                  "required": false,
+                  "default": 5,
+                  "possible": "0 or a positive integer",
+                  "description": "Controls the catch-up once Moesif becomes reachable again. At 2 or above, queued batches are sent in quick succession, retry_drain_batch_delay_ms apart. At 1, a single catch-up batch is sent. At 0, there is no catch-up. Batches still queued once the catch-up ends are sent at the normal retry_interval_seconds cadence."
+                },
+                {
+                  "name": "retry_drain_batch_delay_ms",
+                  "type": "integer",
+                  "required": false,
+                  "default": 100,
+                  "possible": "Positive integer",
+                  "description": "Delay, in milliseconds, between catch-up batches."
                 }
               ]
             }
@@ -1259,6 +1331,14 @@
                             "default": "true",
                             "possible": "true,false",
                             "description": "Enable the MCP features."
+                        },
+                        {
+                            "name": "enable_outbound_auth_header",
+                            "type": "boolean",
+                            "required": false,
+                            "default": "false",
+                            "possible": "true,false",
+                            "description": "If set to true, the client's authorization header is forwarded to the remote MCP server or backend of MCP servers that proxy a remote MCP server or are created from an API definition. If set to false, it is removed."
                         }
                     ]
                 }
@@ -1635,8 +1715,8 @@
             "options": [
                 {
                     "name": "apimgt.mutual_ssl",
-                    "required": true,
-                    "description": "Collection of Mutual SSL related configs",
+                    "required": false,
+                    "description": "Configures how the Gateway reads and trusts the client certificate of APIs secured with mutual SSL. The certificate is taken from the TLS handshake, or from an HTTP header when TLS is terminated before the Gateway.",
                     "params": [
                         {
                             "name": "certificate_header",
@@ -1644,23 +1724,23 @@
                             "required": false,
                             "default": "X-WSO2-CLIENT-CERTIFICATE",
                             "possible": "",
-                            "description": "Specifies the header name for the client certificate."
+                            "description": "The name of the HTTP header that carries the client certificate. Whether the Gateway uses this header is controlled by <code>enable_client_validation</code>."
                         },
                         {
                             "name": "enable_client_validation",
                             "type": "boolean",
                             "required": false,
-                            "default": false,
+                            "default": true,
                             "possible": "true, false",
-                            "description": "This property needs to be true if the MutualSSL connection is established between the load balancer and the Gateway."
+                            "description": "Controls who may supply the client certificate through <code>certificate_header</code>. When <code>true</code>, the Gateway uses the header only if the caller (normally the load balancer) presented a TLS client certificate that is in the Gateway's client truststore. Otherwise, the header is ignored and the certificate from the caller's own TLS handshake, if any, is used. When <code>false</code>, the header is accepted from any caller. Set this to <code>false</code> only if the Gateway is reachable exclusively through a load balancer that always overwrites this header."
                         },
                         {
                             "name": "client_certificate_encode",
                             "type": "boolean",
                             "required": false,
-                            "default": false,
+                            "default": true,
                             "possible": "true, false",
-                            "description": "This property needs to be true if the certificate should be decoded when it is passed from the load balancer to the Gateway."
+                            "description": "Selects the format of the certificate in <code>certificate_header</code>. When <code>true</code>, the Gateway expects a URL-encoded or Base64-encoded PEM certificate. When <code>false</code>, the Gateway expects a PEM certificate with its line breaks replaced by spaces, or a single-line Base64-encoded DER certificate."
                         },
                         {
                             "name": "enable_certificate_chain_validation",
@@ -1668,7 +1748,15 @@
                             "required": false,
                             "default": false,
                             "possible": "true, false",
-                            "description": "Specifies if certificate chain validation is enabled."
+                            "description": "Controls how a client certificate is matched with the certificates uploaded for an API. When <code>false</code>, the client certificate itself must be uploaded for the API. When <code>true</code>, a client certificate is also accepted if its issuing CA certificate is uploaded for the API."
+                        },
+                        {
+                            "name": "forward_client_certificate_header",
+                            "type": "boolean",
+                            "required": false,
+                            "default": false,
+                            "possible": "true, false",
+                            "description": "Specifies whether <code>certificate_header</code> is forwarded to the backend. When <code>false</code>, the Gateway removes the header after reading the client certificate from it."
                         }
                     ]
                 }
@@ -1831,6 +1919,22 @@
                             "default": "HYBRID",
                             "possible": "HYBRID, API_ONLY, MCP_ONLY",
                             "description": "The Developer Portal can operate in three modes. In HYBRID mode, both APIs and MCP servers are available. In API_ONLY mode, only APIs are shown. In MCP_ONLY mode, only MCP servers are shown."
+                        },
+                        {
+                            "name": "url_generation_secret",
+                            "type": "string",
+                            "required": false,
+                            "default": "Randomly generated at each server startup",
+                            "possible": "",
+                            "description": "Secret key used to sign the WSDL URLs of SOAP APIs that are generated via the Developer Portal. If this is not configured, a random key is generated at each server startup, so previously generated URLs become invalid after a restart and are not valid across nodes in a clustered deployment. Use a randomly generated string of at least 32 characters (for example, generated using <code>openssl rand -base64 32</code>) and encrypt it using Secure Vault."
+                        },
+                        {
+                            "name": "validate_application_owner_in_user_store",
+                            "type": "boolean",
+                            "required": false,
+                            "default": "false",
+                            "possible": "true, false",
+                            "description": "When the owner of an application is changed through the Admin Portal or the Admin REST API, only allow the change if the new owner exists in the user store. If this is disabled, users who do not exist in the user store can be set as the owner if they had logged in to the Developer Portal before. When enabled, users who are not provisioned to the user store (federated users - JIT provisioning disabled) cannot be set as application owners."
                         }
                     ]
                 }
@@ -2540,6 +2644,27 @@
                 }
             ],
             "exampleFile": "apim.token.revocation.toml"
+        },
+        {
+            "title": "API-M token validation",
+            "options": [
+                {
+                    "name": "apim.token.validation",
+                    "required": false,
+                    "description": "Enforces validation of the JWT <code>typ</code> header when a JWT is presented as an access token. When enabled, the Gateway accepts a JWT only if its header carries <code>typ: at+jwt</code> (RFC 9068), so JWTs that are not access tokens are rejected.",
+                    "params": [
+                        {
+                            "name": "enforce_type_header_validation",
+                            "type": "boolean",
+                            "required": false,
+                            "default": "false",
+                            "possible": "true,false",
+                            "description": "Set to true to accept only JWTs with the 'at+jwt' type header as access tokens. Disabled by default. Before enabling it, make sure every Key Manager that issues JWT access tokens for your APIs sets the 'typ: at+jwt' header. Access tokens issued without this header will be rejected once this is enabled."
+                        }
+                    ]
+                }
+            ],
+            "exampleFile": "apim.token.validation.toml"
         },
         {
             "title": "API-M Event Hub configurations",
@@ -4028,7 +4153,7 @@
                             "type": "string",
                             "required": true,
                             "default": "JKS",
-                            "possible": "\"JKS\" or \"PKCS12\"",
+                            "possible": "\"JKS\"",
                             "description": "The type of the keystore file. By default, the keystore type of the primary keystore is enabled for this purpose."
                         },
                         {
@@ -4060,7 +4185,7 @@
                             "type": "string",
                             "required": true,
                             "default": "JKS",
-                            "possible": "\"JKS\" or \"PKCS12\"",
+                            "possible": "\"JKS\"",
                             "description": "The type of the keystore file that is used as the trust store. By default, the product's trust store is configured for this purpose."
                         },
                         {
@@ -4116,7 +4241,7 @@
                             "type": "string",
                             "required": true,
                             "default": "JKS",
-                            "possible": "\"JKS\" or \"PKCS12\"",
+                            "possible": "\"JKS\"",
                             "description": "The type of the keystore file. By default, the keystore type of the primary keystore is enabled for this purpose."
                         },
                         {
@@ -4148,7 +4273,7 @@
                             "type": "string",
                             "required": true,
                             "default": "JKS",
-                            "possible": "\"JKS\" or \"PKCS12\"",
+                            "possible": "\"JKS\"",
                             "description": "The type of the keystore file that is used as the trust store. By default, the product's trust store is configured for this purpose."
                         },
                         {
@@ -6512,6 +6637,14 @@
             "required": false,
             "description": "Configurations used to configure governance task scheduler.",
             "params": [
+              {
+                "name": "enable",
+                "type": "boolean",
+                "required": false,
+                "default": "true",
+                "possible": "true/false",
+                "description": "Determines whether the governance compliance evaluation scheduler runs on this node. Set this to false on nodes that should not process pending compliance evaluation requests, so that exactly one Control Plane node performs the evaluations in a multi-node or multi-data-center deployment."
+              },
               {
                 "name": "thread_pool_size",
                 "type": "integer",
