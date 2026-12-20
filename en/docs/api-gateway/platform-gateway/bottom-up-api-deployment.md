@@ -123,7 +123,7 @@ The gateway only attempts a sync when all of the following are true:
 
 ### Editing a synced API in API Manager
 
-For a bottom-up API, the gateway is the source of truth. Once synced, the API appears in the Publisher as a discovered API, and the Publisher disables **Deploy New Revision** and **Undeploy** for it, because the gateway controls deployment.
+For a bottom-up API, the gateway is the source of truth. Once synced, the API appears in the Publisher as a discovered API, and the Publisher Portal disables **Deploy New Revision** and **Undeploy** for it, because the gateway controls deployment. The Publisher REST API still accepts those calls, so use it only to recover from a failed undeploy — see [Undeploy an API](#undeploy-an-api).
 
 Make all other changes to a bottom-up API through the gateway's management REST API. Changes made on the API Manager side don't survive: each sync run re-imports the definition from the gateway with overwrite enabled, so a description edited through the Publisher REST API, for example, is cleared the next time the gateway syncs the API.
 
@@ -315,7 +315,7 @@ Once the sync completes, the API is available in API Manager.
 
     ![Synced API deployments in the Publisher Portal](../../assets/img/api-gateway/platform-gateway/bottom-up-publisher-deployments.png)
 
-Because the gateway owns deployment for a bottom-up API, **Deploy New Revision** and **Undeploy** are disabled in the Publisher. For details, see [Editing a synced API in API Manager](#editing-a-synced-api-in-api-manager).
+Because the gateway owns deployment for a bottom-up API, **Deploy New Revision** and **Undeploy** are disabled in the Publisher Portal. For details, see [Editing a synced API in API Manager](#editing-a-synced-api-in-api-manager).
 
 **Verify with the Publisher REST API**
 
@@ -338,7 +338,9 @@ curl -k -X GET https://<apim-host>:9443/api/am/publisher/v4/apis \
 
 When you update an API, the gateway automatically re-syncs it to the on-premises API Manager instance, if connected.
 
-For example, to add a rate-limiting policy, update the API definition and save it as `petstore-api-updated.yaml`:
+An update replaces the whole definition — the gateway doesn't merge the request with what's already stored. Send the complete definition every time, including the operations and policies you aren't changing. Anything you leave out is removed: omit an operation's `policies` block, for example, and that operation loses its policy override and falls back to the API-level policies.
+
+For example, to lower the API-level rate limit from 1000 to 500 requests per hour, update the API definition and save it as `petstore-api-updated.yaml`. Note that the operation-level override on `GET /pet/{petId}` is carried over unchanged:
 
 ```yaml
 apiVersion: gateway.api-platform.wso2.com/v1
@@ -357,7 +359,7 @@ spec:
       version: v1
       params:
         limits:
-          - requests: 1000
+          - requests: 500
             duration: 1h
     - name: api-key-auth
       version: v1
@@ -367,6 +369,14 @@ spec:
   operations:
     - method: GET
       path: /pet/{petId}
+      # Carried over unchanged — omitting this block would remove the override
+      policies:
+        - name: basic-ratelimit
+          version: v1
+          params:
+            limits:
+              - requests: 100
+                duration: 1m
 
     - method: POST
       path: /pet
@@ -468,7 +478,25 @@ A successful response looks like this:
 
 Deleting a synced API first undeploys its revision from the on-premises API Manager, then removes the local gateway record — the API itself is not removed from the Publisher, only its deployed revision. The undeploy attempt (up to three retries) runs before the local record is deleted, but the local record is deleted regardless of whether the undeploy succeeds, and the `DELETE` call returns success either way.
 
-If the undeploy fails after all retries (the gateway logs `Bottom-up sync: undeploy all retries exhausted`), there's no local record left for the gateway to retry from, so the API remains deployed in API Manager. In that case, undeploy it manually from the Publisher.
+If the undeploy fails after all retries (the gateway logs `Bottom-up sync: undeploy all retries exhausted`), there's no local record left for the gateway to retry from, so the API remains deployed in API Manager. In that case, undeploy the revision yourself with the [Publisher REST API v4]({{base_path}}/reference/product-apis/publisher-apis/publisher-v4/publisher-v4/). The Publisher Portal's **Undeploy** button stays disabled for a bottom-up API, so use the REST API instead.
+
+First, find the deployed revision and the gateway environment it's deployed to:
+
+```bash
+curl -k -X GET "https://<apim-host>:9443/api/am/publisher/v4/apis/<api-id>/revisions?query=deployed:true" \
+  -H "Authorization: Bearer <apim-token>"
+```
+
+Then undeploy that revision, using the `revisionUuid` and `name` from the `deploymentInfo` above:
+
+```bash
+curl -k -X POST "https://<apim-host>:9443/api/am/publisher/v4/apis/<api-id>/undeploy-revision?revisionId=<revision-id>" \
+  -H "Authorization: Bearer <apim-token>" \
+  -H "Content-Type: application/json" \
+  -d '[{"name":"<gateway-name>","vhost":"<vhost>","displayOnDevportal":true}]'
+```
+
+This needs a token scoped to `apim:api_publish`. The API itself stays in the Publisher — only its deployed revision is removed.
 
 ## Track sync status
 
