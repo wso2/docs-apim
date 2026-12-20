@@ -309,11 +309,11 @@ Once the sync completes, the API is available in API Manager.
 2. On the **APIs** page, search for **PetStore API**.
 3. Open the API and confirm on the **Overview** page that its version is `v1.0`, its context is `/petstore`, and its gateway type is **Platform Gateway**. A synced API is labeled **Discovered API**.
 
-    ![Synced API overview in the Publisher Portal]({{base_path}}/assets/img/api-gateway/platform-gateway/bottom-up-publisher-overview.png)
+    ![Synced API overview in the Publisher Portal](../../assets/img/api-gateway/platform-gateway/bottom-up-publisher-overview.png)
 
 4. Go to **Deployments** and confirm that the API is deployed to the gateway you configured in `APIP_GW_CONTROLLER_CONTROLPLANE_GATEWAY_NAME`. The gateway creates a new revision on each sync run.
 
-    ![Synced API deployments in the Publisher Portal]({{base_path}}/assets/img/api-gateway/platform-gateway/bottom-up-publisher-deployments.png)
+    ![Synced API deployments in the Publisher Portal](../../assets/img/api-gateway/platform-gateway/bottom-up-publisher-deployments.png)
 
 Because the gateway owns deployment for a bottom-up API, **Deploy New Revision** and **Undeploy** are disabled in the Publisher. For details, see [Editing a synced API in API Manager](#editing-a-synced-api-in-api-manager).
 
