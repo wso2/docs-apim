@@ -111,11 +111,9 @@ of them requires a restart. There is no per-API or per-resource override. The on
 
 If your network requires outbound connections to pass through a proxy, configure WSO2 API Manager to publish Moesif analytics through that proxy.
 
-1. Add the following properties to the existing `[apim.analytics.properties]` section in `<APIM-HOME>/repository/conf/deployment.toml`. Keep `[apim.analytics]` enabled with `type = "moesif"`. Replace the placeholders with your Moesif API key and proxy details.
+1. Add the following properties to the existing `[apim.analytics.properties]` section in `<APIM-HOME>/repository/conf/deployment.toml`. Keep `[apim.analytics]` enabled with `type = "moesif"`. Replace the placeholders with your proxy details.
 
     ```toml
-    [apim.analytics.properties]
-    moesifKey = "<moesif_key>"
     moesif_proxy_enable = true
     proxy_config_host = "<proxy_host>"
     proxy_config_port = "<proxy_port>"
