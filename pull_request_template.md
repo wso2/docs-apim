@@ -1,52 +1,52 @@
 ## Purpose
-> Describe the problems, issues, or needs driving this feature/fix and include links to related issues in the following format: Resolves issue1, issue2, etc.
+Fix a double full stop and a grammatical error ("Reading the properly values") in the sample Java code comments of the class mediator documentation. No related issues.
 
 ## Goals
-> Describe the solutions that this feature/fix will introduce to resolve the problems described above
+Improve the correctness and readability of the sample code comments.
 
 ## Approach
-> Describe how you are implementing the solutions. Include an animated GIF or screenshot if the change affects the UI (email documentation@wso2.com to review all UI text). Include a link to a Markdown file or Google doc if the feature write-up is too long to paste here.
+In `en/docs/api-gateway/policies/adding-a-class-mediator.md`:
+* Changed `// Do something useful..` to `// Do something useful.`
+* Changed the comment "Implementation of Reading the properly values of Message context..." to "Implementation of reading the property values of the message context..."
 
 ## User stories
-> Summary of user stories addressed by this change>
+N/A (documentation typo fix)
 
 ## Release note
-> Brief description of the new feature or bug fix as it will appear in the release notes
+N/A
 
 ## Documentation
-> Link(s) to product documentation that addresses the changes of this PR. If no doc impact, enter “N/A” plus brief explanation of why there’s no doc impact
+N/A. This PR itself is a documentation fix.
 
 ## Training
-> Link to the PR for changes to the training content in https://github.com/wso2/WSO2-Training, if applicable
+N/A
 
 ## Certification
-> Type “Sent” when you have provided new/updated certification questions, plus four answers for each question (correct answer highlighted in bold), based on this change. Certification questions/answers should be sent to certification@wso2.com and NOT pasted in this PR. If there is no impact on certification exams, type “N/A” and explain why.
+N/A. No impact on certification exams as this only fixes comments in a sample.
 
 ## Marketing
-> Link to drafts of marketing content that will describe and promote this feature, including product page changes, technical articles, blog posts, videos, etc., if applicable
+N/A
 
 ## Automation tests
- - Unit tests 
-   > Code coverage information
- - Integration tests
-   > Details about the test cases and coverage
+* Unit tests: N/A (documentation-only change)
+* Integration tests: N/A (documentation-only change)
 
 ## Security checks
- - Followed secure coding standards in http://wso2.com/technical-reports/wso2-secure-engineering-guidelines? yes/no
- - Ran FindSecurityBugs plugin and verified report? yes/no
- - Confirmed that this PR doesn't commit any keys, passwords, tokens, usernames, or other secrets? yes/no
+* Followed secure coding standards in http://wso2.com/technical-reports/wso2-secure-engineering-guidelines? N/A (documentation-only change)
+* Ran FindSecurityBugs plugin and verified report? N/A (documentation-only change)
+* Confirmed that this PR doesn't commit any keys, passwords, tokens, usernames, or other secrets? yes
 
 ## Samples
-> Provide high-level details about the samples related to this feature
+N/A (only comments in an existing sample were changed)
 
 ## Related PRs
-> List any other related PRs
+None
 
 ## Migrations (if applicable)
-> Describe migration steps and platforms on which migration has been tested
+N/A
 
 ## Test environment
-> List all JDK versions, operating systems, databases, and browser/versions on which this feature/fix was tested
- 
+N/A (documentation-only change)
+
 ## Learning
-> Describe the research phase and any blog posts, patterns, libraries, or add-ons you used to solve the problem.
+N/A
