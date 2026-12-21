@@ -96,6 +96,19 @@ Follow the instructions below to create a REST API using the basic flow:
 
      By default, the API will have five resources with `/*` as the URL pattern.
 
+     <html><div class="admonition warning">
+     <p class="admonition-title">Warning</p>
+     <p><b>Define specific resources before broader ones.</b> When a request matches more than one resource of the API for the same HTTP method, the Gateway can select the resource that is defined first, and applies the security, scopes, policies, and throttling of that resource to the request.</p>
+     <p>For example, if an API defines <code>GET /&#42;</code> before <code>GET /admin/&#42;</code>, a request to <code>GET /admin/users</code> is matched to <code>/&#42;</code>, and the security and scopes configured for <code>/admin/&#42;</code> are not applied. Similarly, if <code>GET /{category}/{id}</code> is defined before <code>GET /admin/{id}</code>, a request to <code>GET /admin/7</code> is matched to <code>/{category}/{id}</code>.</p>
+     <p>Therefore, when resources overlap:</p>
+     <ul>
+     <li>Define the more specific resources (for example, <code>/admin/&#42;</code>, <code>/admin/{id}</code>, or <code>/orders/export</code>) <b>before</b> the broader ones (for example, <code>/&#42;</code>, <code>/{category}/{id}</code>, or <code>/orders/{orderId}</code>).</li>
+     <li>Remove the default <code>/&#42;</code> resources if the API does not need them.</li>
+     </ul>
+     <p>Resources are matched in the order of the paths in the API definition. Resources that you add on the <b>Resources</b> page are added to the end of the list. To change the order, click <b>API Definition</b> under <b>API Configurations</b>, click <b>Edit</b>, and reorder the paths in the definition, or define the operations in the required order when you create or update the API using the Publisher REST API or an imported OpenAPI definition.</p>
+     </div>
+     </html>
+
      1. Click **Resources**, which is under the **API Configurations** section.
         
         [![Resources overview page]({{base_path}}/assets/img/learn/resources-overview-page.png)]({{base_path}}/assets/img/learn/resources-overview-page.png)
