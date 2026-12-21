@@ -212,6 +212,11 @@ paths:
       description: |
         This operation can be used to create a new API specifying the details of the API in the payload. The new API will be in `CREATED` state.
 
+        **Note:** This operation does not support creating APIs of the `GRAPHQL` or `ASYNC` type. Such requests are rejected with an HTTP `400 Bad Request` response.
+
+        - A request with `"type": "GRAPHQL"` fails with error code `902057` and the description `Resource type 'API creation from scratch' is not supported for API type 'GRAPHQL'`. To create a GraphQL API, use the `POST /apis/import-graphql-schema` operation (Import a GraphQL SDL) and provide the GraphQL schema.
+        - A request with `"type": "ASYNC"` fails with error code `900915` and the description `API Creation is supported only for WebSocket, WebSub and SSE APIs`. To create an `ASYNC` type API, use the `POST /apis/import-asyncapi` operation (Import an AsyncAPI Specification) and provide the AsyncAPI definition. `ASYNC` type APIs can only be created as third-party APIs, so set `"advertiseInfo": {"advertised": true}` in `additionalProperties`.
+
         There is a special capability for a user who has `APIM Admin` permission such that he can create APIs on behalf of other users. For that he can to specify `"provider" : "some_other_user"` in the payload so that the API's creator will be shown as `some_other_user` in the UI.
       parameters:
         - name: openAPIVersion
@@ -5722,9 +5727,9 @@ paths:
         - APIs
       summary: Import a GraphQL SDL
       description: |
-        This operation can be used to create api from api definition.APIMgtDAOTest
+        This operation can be used to create an API from an API definition. The API definition is a GraphQL schema.
 
-        API definition is GraphQL Schema
+        Use this operation to create GraphQL APIs. `POST /apis` does not support creating APIs of the `GRAPHQL` type.
       parameters:
         - name: If-Match
           in: header
@@ -11545,6 +11550,10 @@ paths:
         to specify the definition.
 
         Specify additionalProperties with **at least** API's name, version, context and endpointConfig.
+
+        Use this operation to create `ASYNC` type APIs, because `POST /apis` does not support creating APIs of the `ASYNC` type.
+        `ASYNC` type APIs can only be created as third-party APIs. Set `advertiseInfo.advertised` to `true` in additionalProperties,
+        or the request is rejected with an HTTP `400 Bad Request` response.
       operationId: importAsyncAPISpecification
       requestBody:
         content:
@@ -14437,8 +14446,10 @@ components:
           example: false
         type:
           type: string
-          description: The api creation type to be used. Accepted values are HTTP,
-            WS, SOAPTOREST, GRAPHQL, WEBSUB, SSE, WEBHOOK, ASYNC
+          description: |-
+            The api creation type to be used. Accepted values are HTTP, WS, SOAPTOREST, GRAPHQL, WEBSUB, SSE, WEBHOOK, ASYNC
+
+            **Note:** `POST /apis` does not support creating APIs of the `GRAPHQL` or `ASYNC` type. Create a GraphQL API with `POST /apis/import-graphql-schema`. Create an `ASYNC` type API with `POST /apis/import-asyncapi` as a third-party API, with `advertiseInfo.advertised` set to `true`.
           example: HTTP
           default: HTTP
           enum:
