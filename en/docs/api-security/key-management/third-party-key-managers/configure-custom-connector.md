@@ -1,6 +1,6 @@
 # Configure a Custom Key Manager
 
-WSO2 API Manager is capable of integrating with any external OAuth Authorization Server to manage the OAuth clients and tokens that are required by WSO2 API Manager. Essentially, if the API Provider wants to expose their APIs to users who are not in the API Manager’s user-store, you need to use a custom Key Manager connector. To configure a custom Key Manager, you need to do the following:
+Choreo API Manager is capable of integrating with any external OAuth Authorization Server to manage the OAuth clients and tokens that are required by Choreo API Manager. Essentially, if the API Provider wants to expose their APIs to users who are not in the API Manager’s user-store, you need to use a custom Key Manager connector. To configure a custom Key Manager, you need to do the following:
 
 - Write a custom Key Manager
 - Deploy the custom Key Manager in API Manager
@@ -30,7 +30,7 @@ You need to write a custom Key Manager connector as explained below.
 
       1. Define a class that implements the `KeyManagerConnectorConfiguration` interface that is responsible for managing the configurations related to the Authorization Server. 
    
-      2. Define a class that extends the `AbstractKeyManager` abstract class which is responsible for managing OAuth clients and the tokens that are needed by WSO2 API Manager.
+      2. Define a class that extends the `AbstractKeyManager` abstract class which is responsible for managing OAuth clients and the tokens that are needed by Choreo API Manager.
 
 2. Implement `KeyManagerConnectorConfiguration`.
 
@@ -103,7 +103,7 @@ You need to write a custom Key Manager connector as explained below.
 
       This will create a custom Key Manager connector JAR.
      
-## Step 2 - Deploy the bundle in the WSO2 API-M Server
+## Step 2 - Deploy the bundle in the Choreo API-M Server
 
 1. Stop the API-M server if it is already running. 
 
@@ -117,10 +117,10 @@ When registering a third-party Identity Provider as a Key Manager in the Admin P
 
 - **Direct tokens**: These tokens are issued by the third-party Identity Provider and are invoked when authentication happens.
 
-- **Exchange tokens**: These tokens are issued by the Identity Provider and are exchanged with WSO2 API Manager. These are then used when authentication happens.
+- **Exchange tokens**: These tokens are issued by the Identity Provider and are exchanged with Choreo API Manager. These are then used when authentication happens.
 
 ??? note "Click here for more details on the Token Exchange API invocation method"
-    The authentication process is based on OAuth 2.0 Token Exchange Grant Type. This is used to exchange an external Identity Provider’s token for the Resident Key Manager's token available in WSO2 API Manager. 
+    The authentication process is based on OAuth 2.0 Token Exchange Grant Type. This is used to exchange an external Identity Provider’s token for the Resident Key Manager's token available in Choreo API Manager. 
 
     With this approach, a user should be able to:
 

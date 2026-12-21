@@ -1,8 +1,8 @@
-# Utilizing the WSO2 Runtime Diagnostic Tool
+# Utilizing the Choreo Runtime Diagnostic Tool
 
-WSO2 Runtime Diagnostic Tool is a lightweight and easy-to-use tool for generating diagnostic details. It simplifies the data collection process to minimize user involvement. The tool is capable of preemptive data collection for certain types of issues, such as OOM errors. It also captures significant changes in Passthrough metrics for better insight into specific issues.
+Choreo Runtime Diagnostic Tool is a lightweight and easy-to-use tool for generating diagnostic details. It simplifies the data collection process to minimize user involvement. The tool is capable of preemptive data collection for certain types of issues, such as OOM errors. It also captures significant changes in Passthrough metrics for better insight into specific issues.
 
-The tool can be configured using the [Configuration Guide](#configuration-guide) provided below. The output of the tool can be analyzed using the [Analysis Guide](#analysing-runtime-issues-with-the-wso2-runtime-diagnostic-tool) provided below.
+The tool can be configured using the [Configuration Guide](#configuration-guide) provided below. The output of the tool can be analyzed using the [Analysis Guide](#analysing-runtime-issues-with-the-choreo-runtime-diagnostic-tool) provided below.
 
 ## Components
 
@@ -24,16 +24,16 @@ The table given below describes the server configurations.
 
 | Configuration | Description                                         |
 | --- |-----------------------------------------------------|
-| `deployment_toml_path` | Path to the deployment.toml file in the WSO2 server |
+| `deployment_toml_path` | Path to the deployment.toml file in the Choreo server |
 | `logs_directory` | Path to the logs directory.                         |
 | `updates_config_path` | Path to the updates config file.                    |
 | `diagnostic_log_file_path` | Path to write the diagnostic log file.              |
 | `carbon_log_file_path` | Path to the carbon error log (wso2error.log) file.  |
 | `process_id_path` | Path to the process id file (wso2carbon.pid).       |
-| `server_name` | Name of the WSO2 server.                            |
-| `server_version` | Version of the WSO2 server.                         |
+| `server_name` | Name of the Choreo server.                            |
+| `server_version` | Version of the Choreo server.                         |
 
-Given below is a sample configuration for the WSO2 API Manager.
+Given below is a sample configuration for the Choreo API Manager.
 
 ```toml
 [server_configuration]
@@ -311,7 +311,7 @@ directory = "diagnostics"
 
 The `log4j2.properties` file can be used to configure the logging level of the tool. The default log level is set to INFO. The `log4j2.properties` file can be found in the `conf` directory.
 
-## Analysing Runtime Issues with the WSO2 Runtime Diagnostic Tool
+## Analysing Runtime Issues with the Choreo Runtime Diagnostic Tool
 
 ### Data
 

@@ -1,13 +1,13 @@
 # Exporting Logs to Moesif
 
-WSO2 APIM can export logs to [Moesif](https://www.moesif.com/) using the OpenTelemetry Collector, enabling you to view and analyze APIM logs in Moesif's Live Event Log.
+Choreo APIM can export logs to [Moesif](https://www.moesif.com/) using the OpenTelemetry Collector, enabling you to view and analyze APIM logs in Moesif's Live Event Log.
 
 <!-- !!! note
     To correlate logs with traces using trace IDs and span IDs, see [Exporting Logs with OpenTelemetry]({{base_path}}/monitoring/observability/monitoring-with-opentelementry/). -->
 
 ## Prerequisites
 
-- WSO2 APIM
+- Choreo APIM
 - Docker (for running the OpenTelemetry Collector)
 
 ## Step 1 - Create a Moesif account and obtain an Application ID
@@ -88,9 +88,9 @@ For more details on Moesif's OpenTelemetry integration, see the [Moesif OpenTele
       --config /etc/otelcol-contrib/config.yaml
     ```
 
-    Replace `<APIM_HOME>` with the path to your WSO2 APIM installation directory.
+    Replace `<APIM_HOME>` with the path to your Choreo APIM installation directory.
 
-2. Start the WSO2 APIM server.
+2. Start the Choreo APIM server.
 
 3. Make some API requests to generate log entries.
 
@@ -100,7 +100,7 @@ For more details on Moesif's OpenTelemetry integration, see the [Moesif OpenTele
 
 ## Viewing logs in Moesif
 
-Once both the WSO2 APIM server and the OpenTelemetry Collector are running, logs will begin appearing in Moesif.
+Once both the Choreo APIM server and the OpenTelemetry Collector are running, logs will begin appearing in Moesif.
 
 1. Log in to the [Moesif Portal](https://www.moesif.com/wrap).
 

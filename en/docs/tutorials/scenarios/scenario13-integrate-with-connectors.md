@@ -8,7 +8,7 @@ This is a tutorial that is part of a series and can be used as a standalone tuto
 
 RailCo is maintaining a Railway yard for their routine maintenance checkups for their trains. When a train comes into the yard, an entry file is created in CSV format. RailCo wants to generate an email out of this file, and they are planning to use Micro Integrator and its Email connector to achieve this.
 
-When you integrate the systems in your organization, it is also necessary to integrate with third-party systems and its capabilities to enhance your services. WSO2 Micro Integrator uses Connectors for the purpose of referring to the APIs of third-party systems.
+When you integrate the systems in your organization, it is also necessary to integrate with third-party systems and its capabilities to enhance your services. Choreo Micro Integrator uses Connectors for the purpose of referring to the APIs of third-party systems.
 
 <img src="{{base_path}}/assets/img/tutorials/scenario-tutorials/scenario13.png" alt="Integrating with Connectors" title="Integrating with Connectors" width="60%" />
 

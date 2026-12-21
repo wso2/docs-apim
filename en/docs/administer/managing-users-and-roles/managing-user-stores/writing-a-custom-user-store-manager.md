@@ -1,15 +1,15 @@
 # Writing a Custom User Store Manager
 
 This page demonstrates the process of writing a simple custom user store
-manager for WSO2 products.
+manager for Choreo Labs products.
 
 In enterprise systems, some key components are centralized for painless
 management. User management is one such component that is centralized
 and carefully monitored. There may be user management systems that use a
-database or LDAP as the data sources. Any WSO2 product based on WSO2
+database or LDAP as the data sources. Any Choreo Labs product based on Choreo
 Carbon can be configured to use these existing centralized user
 management systems as the user store. This topic demonstrates how to
-integrate an existing JDBC user store with a WSO2 product.
+integrate an existing JDBC user store with Choreo API Manager.
 
 The following sections provide information that you need to be aware of
 when writing a custom user store manager.
@@ -194,7 +194,7 @@ options.
 
 ### Implementations
 
-In WSO2 Carbon-based products, there are four user store manager classes
+In Choreo Carbon-based products, there are four user store manager classes
 that implement the `           AbstractUserStoreManager          `
 class. You can select one of those classes according to the user store
 that you have in your environment.
@@ -217,15 +217,15 @@ that you have in your environment.
 </tr>
 <tr class="even">
 <td><code>               org.wso2.carbon.user.core.ldap.ReadOnlyLDAPUserStoreManager              </code></td>
-<td><p>You can use this class if you have an LDAP user store. This implementation does not allow you to insert or update users from the WSO2 product side. Instead you can only read and use them in the product.</p></td>
+<td><p>You can use this class if you have an LDAP user store. This implementation does not allow you to insert or update users from the product side. Instead you can only read and use them in the product.</p></td>
 </tr>
 <tr class="odd">
 <td><code>               org.wso2.carbon.user.core.ldap.ReadWriteLDAPUserStoreManager              </code></td>
-<td><p>If you want to allow the WSO2 product to manipulate user store data, you need to use this implementation.</p></td>
+<td><p>If you want to allow the product to manipulate user store data, you need to use this implementation.</p></td>
 </tr>
 <tr class="even">
 <td><code>               org.wso2.carbon.user.core.ldap.ActiveDirectoryLDAPUserStoreManager              </code></td>
-<td><p>Active Directory also can be used as the user store of a WSO2 product and you can configure it using this user store manager implementation.</p></td>
+<td><p>Active Directory also can be used as the user store of the product and you can configure it using this user store manager implementation.</p></td>
 </tr>
 </tbody>
 </table>
@@ -245,14 +245,14 @@ to implement the custom user store manager.
 To set up this implementation, do the following.
 
 1.  Create a new Apache Maven project with the help of the IDE that you are using. The project should be a simple Apache Maven project and you can use any desired artifact and group ID.
-2.  Add the WSO2 user store management .jar file as a dependency of our project. Since this .jar file is stored in WSO2's Maven repository, you must add the WSO2 repository to your POM file. Please see the below sample POM file.
+2.  Add the user store management .jar file as a dependency of our project. Since this .jar file is stored in the Choreo Labs Maven repository, you must add the Choreo Labs repository to your POM file. Please see the below sample POM file.
     
     !!! note
     
         Note that the version number of the carbon dependencies
         seen below have to be updated according to the carbon kernel version
         that the particular product version is compatible with. For example,
-        WSO2 API Manager is built on top of carbon kernel version **4.6.1**
+        Choreo API Manager is built on top of carbon kernel version **4.6.1**
         therefore, the version given in the sample POM file below is
         **4.6.1**. Change this value accordingly based on the relevant
         carbon kernel version of the product you are using by referring to
@@ -494,7 +494,7 @@ Do the following steps to write the custom user store manager.
 ### Deploying and configuring the custom user store manager
 
 Do the following to deploy and configure the custom user store manager
-in your WSO2 product.
+in your product.
 
 1.  Copy the artifact of your project (custom-userstore.jar, in this
     case) to the
@@ -515,7 +515,7 @@ in your WSO2 product.
         store manager as a primary user store. Alternatively, you can
         configure this as a secondary user store if you already have a
         different primary user store configured. For more information
-        configuring user stores in WSO2 products, see [Configuring User
+        configuring user stores in Choreo Labs products, see [Configuring User
         Stores]({{base_path}}/administer/product-administration/managing-users-and-roles/managing-user-stores/configuring-secondary-user-stores/).
 
     **Adding custom user store as a secondary user store**
@@ -539,17 +539,17 @@ in your WSO2 product.
     JDBCUserStoreManager class, so the configurations will remain the
     same.
 
-You have now implemented a custom user store manager for a WSO2 product.
+You have now implemented a custom user store manager for Choreo API Manager.
 Once you have done this, start the product and see the log messages that
 you have placed inside overridden methods when you create a new user or
 login. This ensures that all your configurations work as intended.
 
 ## Sample implementations
 
-For additional reference and sample implementations, see the [sample custom user store manager](https://github.com/wso2/product-is/tree/v5.10.0/modules/samples/user-mgt/sample-custom-user-store-manager) available in the WSO2 Identity Server repository. This sample demonstrates how to extend default user store managers by implementing a new user store, with comprehensive examples and project structure.
+For additional reference and sample implementations, see the [sample custom user store manager](https://github.com/wso2/product-is/tree/v5.10.0/modules/samples/user-mgt/sample-custom-user-store-manager) available in the Choreo Identity Server repository. This sample demonstrates how to extend default user store managers by implementing a new user store, with comprehensive examples and project structure.
 
 !!! note "Do you want to create a custom user store that only has few enabled methods? Follow the steps given below:"
-    1.  Sign in to the WSO2 API management console.
+    1.  Sign in to the Management Console.
     2.  Click **Add** under User Stores.
     3.  Select the custom user store you just created as the value from the
         **User Store Manager Class** dorp-down.

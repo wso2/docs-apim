@@ -4,7 +4,7 @@
 
 Follow the instructions below to create a REST API using the basic flow:
 
-1. Sign in to the WSO2 API Publisher.
+1. Sign in to the API Publisher.
 
     `https://<hostname>:9443/publisher` 
    

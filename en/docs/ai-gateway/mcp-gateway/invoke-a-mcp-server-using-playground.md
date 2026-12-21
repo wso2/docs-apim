@@ -1,8 +1,8 @@
 # Consume MCP Servers from MCP Hub
 
-WSO2 API Manager can act as an MCP Hub, providing centralized discovery, management, and reuse of MCP Servers across teams and environments. When running as an MCP Hub, the API Manager Developer Portal exclusively works with MCP Servers — no APIs are available in this mode.
+Choreo API Manager can act as an MCP Hub, providing centralized discovery, management, and reuse of MCP Servers across teams and environments. When running as an MCP Hub, the API Manager Developer Portal exclusively works with MCP Servers — no APIs are available in this mode.
 
-## Configure WSO2 API Manager Developer Portal as a MCP Hub
+## Configure Choreo API Manager Developer Portal as a MCP Hub
 
 To configure the Developer Portal to operate in MCP-ONLY mode, add or update the following in `deployment.toml` and restart the server:
 
@@ -31,7 +31,7 @@ Follow the instructions below to use the MCP Playground to test a MCP Server:
 
 The examples here use the `Petstore` MCP Server, which was created in [Create a MCP Server from an OpenAPI definition]({{base_path}}/ai-gateway/mcp-gateway/create-from-openapi/).
 
-1. Sign in to the WSO2 Developer Portal (`https://<hostname>:9443/devportal`).
+1. Sign in to the Developer Portal (`https://<hostname>:9443/devportal`).
 
 2. Click **MCP Servers**, and click on the MCP Server that you need to invoke.
 

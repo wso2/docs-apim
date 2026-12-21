@@ -82,7 +82,7 @@ You have now successfully invoked an API using a SOAP client.
 !!! info
     You can treat the Admin Services APIs as if they were back-end server APIs, and get all the benefits of API management for the admin services as well.
 
-    Do the following to expose WSO2 API Manager Admin Services with OAUTH2.0.
+    Do the following to expose Choreo API Manager Admin Services with OAUTH2.0.
 
     1.  Create a SOAP API for an admin service in the Publisher.
     2.  Add backend admin credentials for basic auth in the **Endpoints** tab in publisher.

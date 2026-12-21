@@ -1,6 +1,6 @@
 # Migrating MCP Servers to Different Environments
 
-**WSO2 API Controller (apictl)** allows you to maintain multiple environments running on the same WSO2 API Manager (WSO2 API-M) version. This allows you to import and export MCP Servers between your environments. For example, if you have an MCP Server running in the development environment, you can export it and import it to the production environment. Thereby, MCP Servers do not have to be created from scratch in different environments.
+The **API Controller command-line tool (`apictl`)** allows you to maintain multiple environments running on the same Choreo API Manager (Choreo API-M) version. This allows you to import and export MCP Servers between your environments. For example, if you have an MCP Server running in the development environment, you can export it and import it to the production environment. Thereby, MCP Servers do not have to be created from scratch in different environments.
 
 !!! info
     **Before you begin** 
@@ -15,7 +15,7 @@
 
 ### Export an MCP Server
 
-1.  Log in to the WSO2 API-M in the exporting environment by following steps in [Login to an Environment]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller#login-to-an-environment).  
+1.  Log in to the Choreo API-M in the exporting environment by following steps in [Login to an Environment]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller#login-to-an-environment).  
     
     !!! tip
         If you are already logged-in and your logged-in credentials and keys or the access-token are (is) already available in the `<USER_HOME>/.wso2apictl/keys.json` file, you can skip this step. 
@@ -212,12 +212,12 @@ data:
 
 ### Import an MCP Server
 
-You can use the MCP Server archive exported from the previous section (or you can extract it and use the extracted folder) and import it to the WSO2 API-M instance in the target environment. When importing the MCP Server, you can either **create the MCP Server as a new MCP Server** or **seamlessly update an existing MCP Server** in the environment with it.
+You can use the MCP Server archive exported from the previous section (or you can extract it and use the extracted folder) and import it to the Choreo API-M instance in the target environment. When importing the MCP Server, you can either **create the MCP Server as a new MCP Server** or **seamlessly update an existing MCP Server** in the environment with it.
 If the MCP Server archive contains information about deployment environments in the `deployment_environments.yaml` file, 
 once the MCP Server is successfully created or updated, a **new revision will be created** and that revision will be deployed in the
 mentioned gateway environments. If the **deployment environments are not provided, only the working copy will be updated**.  
 
-1.  Log in to the WSO2 API-M in the importing environment by following steps in [Login to an Environment]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller#login-to-an-environment).
+1.  Log in to the Choreo API-M in the importing environment by following steps in [Login to an Environment]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller#login-to-an-environment).
     
     !!! tip
         If you are already logged-in and your logged-in credentials and keys or the access-token are (is) already available in the `<USER_HOME>/.wso2apictl/keys.json` file, you can skip this step. 
@@ -295,7 +295,7 @@ mentioned gateway environments. If the **deployment environments are not provide
     !!! note
         **Changes to the import command with the revision support for MCP Servers**  
         
-        - From WSO2 API-M 4.0.0 onwards, you have to create a new revision in order to deploy MCP Servers in a 
+        - From Choreo API-M 4.0.0 onwards, you have to create a new revision in order to deploy MCP Servers in a 
             gateway environment and **only a revision can be deployed in a gateway environment**.
         - With the import command of the apictl, if the MCP Server project has specified the deployment environments, import 
             will first **update the working copy of the MCP Server**.
@@ -333,13 +333,13 @@ mentioned gateway environments. If the **deployment environments are not provide
 !!! tip
     **Troubleshooting**  
         
-    After importing, if the MCP Servers are not visible in the WSO2 API-M Publisher UI, do the following to re-index the artifacts in the registry.
+    After importing, if the MCP Servers are not visible in the Choreo API-M Publisher UI, do the following to re-index the artifacts in the registry.
 
-    1.  Shut down the WSO2 API-M, backup and delete the `<API-M_HOME>/solr` directory.
+    1.  Shut down the Choreo API-M, backup and delete the `<API-M_HOME>/solr` directory.
         
-    2.  Rename the `<lastAccessTimeLocation>` element in the `<API-M_HOME>/repository/conf/registry.xml` file. If you use a **distributed WSO2 API-M setup**, change the file in the API Publisher node. For example, change the `/_system/local/repository/components/org.wso2.carbon.registry/indexing/lastaccesstime` registry path to `/_system/local/repository/components/org.wso2.carbon.registry/indexing/lastaccesstime_1 `
+    2.  Rename the `<lastAccessTimeLocation>` element in the `<API-M_HOME>/repository/conf/registry.xml` file. If you use a **distributed Choreo API-M setup**, change the file in the API Publisher node. For example, change the `/_system/local/repository/components/org.wso2.carbon.registry/indexing/lastaccesstime` registry path to `/_system/local/repository/components/org.wso2.carbon.registry/indexing/lastaccesstime_1 `
 
-    3.  Restart WSO2 API-M server.
+    3.  Restart Choreo API-M server.
 
 ### Import/Export MCP Servers in tenanted environments 
 The environments that you create will be common to the admin and the tenants. Therefore, you do not need to create environments again when exporting and importing MCP Servers between tenanted environments.

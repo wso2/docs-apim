@@ -1,8 +1,8 @@
 # Configuring Caching
 
-When an API call hits the Classic Gateway, the Gateway carries out security checks to verify if the token is valid. During these verifications, the Classic Gateway extracts parameters (i.e., access token, API name, and API version) that are passed on to it. As the entire load of the traffic to APIs goes through the Classic Gateway, this verification process needs to be fast and efficient in order to prevent overhead and delays. WSO2 API Manager uses caching for this purpose, where the validation information is cached with the token, API name, and version, and the cache is stored in either the Classic Gateway or the Key Manager server.
+When an API call hits the Classic Gateway, the Gateway carries out security checks to verify if the token is valid. During these verifications, the Classic Gateway extracts parameters (i.e., access token, API name, and API version) that are passed on to it. As the entire load of the traffic to APIs goes through the Classic Gateway, this verification process needs to be fast and efficient in order to prevent overhead and delays. Choreo API Manager uses caching for this purpose, where the validation information is cached with the token, API name, and version, and the cache is stored in either the Classic Gateway or the Key Manager server.
 
-The default cache size of any type of cache in a WSO2 product is 10,000 elements/records. Cache eviction occurs from the 10001st element. All caches in WSO2 products can be configured using the `<PRODUCT_HOME>/repository/conf/deployment.toml` file. In case you have not defined a value for default cache timeout under server configurations, the `defaultCacheTimeout` of 15 minutes will be applied which comes by default.
+The default cache size of any type of cache in Choreo API Manager is 10,000 elements/records. Cache eviction occurs from the 10001st element. All caches in the product can be configured using the `<PRODUCT_HOME>/repository/conf/deployment.toml` file. In case you have not defined a value for default cache timeout under server configurations, the `defaultCacheTimeout` of 15 minutes will be applied which comes by default.
 
 ``` java
 [server]
@@ -15,7 +15,7 @@ These configurations apply globally to all caches. You can override these values
     In a distributed environment, the caching configurations you do in one node replicates equally in all nodes.
 
 !!! tip
-    Apart from response caching, all the other caches are enabled by the product. When the WSO2 API Manager components are clustered, they work as distributed caches. This means that a change done by one node is visible to another node in the cluster.
+    Apart from response caching, all the other caches are enabled by the product. When the Choreo API Manager components are clustered, they work as distributed caches. This means that a change done by one node is visible to another node in the cluster.
 
 
 ## Classic Gateway cache

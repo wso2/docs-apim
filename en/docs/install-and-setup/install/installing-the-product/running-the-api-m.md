@@ -1,13 +1,13 @@
 # Running the API Manager Runtime
 
-Follow the steps given below to run the WSO2 API Manager runtime and access its web portals: **Management Console**, **API Publisher**, and the **Developer Portal**.
+Follow the steps given below to run the Choreo API Manager runtime and access its web portals: **Management Console**, **API Publisher**, and the **Developer Portal**.
 
 ## Before you begin
 
 [Download and install]({{base_path}}/install-and-setup/install/installing-the-product/installing-api-m-runtime) the API Manager server.
 
 !!! note
-    The following steps apply if you are trying out the All-in-one package of WSO2 API Manager. To try out the **Enterprise package**, follow the instructions in [Configure a Distributed API-M Deployment]({{base_path}}/install-and-setup/setup/distributed-deployment/deploying-wso2-api-m-in-a-distributed-setup/) to setup a simple scalable deployment of WSO2 API Manager.
+    The following steps apply if you are trying out the All-in-one package of Choreo API Manager. To try out the **Enterprise package**, follow the instructions in [Configure a Distributed API-M Deployment]({{base_path}}/install-and-setup/setup/distributed-deployment/deploying-wso2-api-m-in-a-distributed-setup/) to setup a simple scalable deployment of Choreo API Manager.
 
 ## Starting the API-M server
 

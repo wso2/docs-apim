@@ -2,7 +2,7 @@
 
 API authentication is a way of protecting API access from unidentified or anonymous access. It ensures that the API is secured and accessible only by the consumers who proves their identity and whose identities are found within the API Management Platform. 
 
-WSO2 API Manager offers the following authentication mechanisms to secure your API from unauthenticated access.
+Choreo API Manager offers the following authentication mechanisms to secure your API from unauthenticated access.
 
 - [Securing APIs using OAuth2 Access Tokens]({{base_path}}/api-security/runtime/api-authentication/secure-apis-using-oauth2-tokens)
 
@@ -15,7 +15,7 @@ WSO2 API Manager offers the following authentication mechanisms to secure your A
 - [Secure APIs Using Basic Authentication]({{base_path}}/api-security/runtime/api-authentication/secure-apis-using-basic-authentication)
 
 
-WSO2 API Manager allows you to enable multiple Key Managers for authentication.
+Choreo API Manager allows you to enable multiple Key Managers for authentication.
 
 - The tenant admin can configure preferred Key Managers via the Admin Portal console. For more information, see
 [Configuring Key Managers]({{base_path}}/api-security/key-management/third-party-key-managers/overview).

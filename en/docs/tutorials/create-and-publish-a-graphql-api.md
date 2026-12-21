@@ -147,7 +147,7 @@ Now, you have created and configured the GraphQL API successfully.
 
     [![Response of GraphQL Subscription Init]({{base_path}}/assets/img/tutorials/create-and-publish-a-graphql-api/graphql-sub-init-response.png)]({{base_path}}/assets/img/tutorials/create-and-publish-a-graphql-api/graphql-sub-init-response.png)
    
-    As you can see, a successful WebSocket connection is established between the client and backend via WSO2 API Gateway.
+    As you can see, a successful WebSocket connection is established between the client and backend via API Gateway.
 
 4. While keeping the Developer Portal web browser page opened, separately open a terminal and directly invoke the backend API’s `createReview` mutation operation by executing the following command.
 

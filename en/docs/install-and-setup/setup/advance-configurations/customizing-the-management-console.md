@@ -1,13 +1,13 @@
 # Customizing the Management Console
 
 The User Interface of the Management Console (
-`https://localhost:9443/carbon`) of WSO2 API Manager consists of two layers:
+`https://localhost:9443/carbon`) of Choreo API Manager consists of two layers:
 
-1.  **UI inherited from WSO2 Carbon platform** 
+1.  **UI inherited from Choreo Carbon platform** 
 
     Bundle `org.wso2.carbon.ui_<version-number>.jar` contains the templates, styles (CSS files) for 
-    WSO2 API Manager which is located in `<API-M_HOME>/repository/components/plugins/` where
-    `<version-number>` is the version of the WSO2 API Manager, which corresponds to the Carbon Kernel version that the product is built on. This bundle is responsible for the overall look and feel of the entire Carbon platform.
+    Choreo API Manager which is located in `<API-M_HOME>/repository/components/plugins/` where
+    `<version-number>` is the version of the Choreo API Manager, which corresponds to the Carbon Kernel version that the product is built on. This bundle is responsible for the overall look and feel of the entire Carbon platform.
     
     
 2.  **Unique UI of each product** 
@@ -24,7 +24,7 @@ The following sections will guide you through the customization process.
 
 Follow the instructions below to download and set up the product environment for the purpose of editing it:
 
-1.  Download WSO2 API Manager.
+1.  Download Choreo API Manager.
 2.  Extract the ZIP file into a separate folder in your hard drive.
 3.  Go to the `<API-M_HOME>/repository/components/plugins/`
     directory to find the required JAR files:
@@ -123,4 +123,4 @@ In the preceding steps, you changed the product interface after copying the JAR 
 2.  Change the name of the ZIP file to `org.wso2.carbon.ui_<version-number>.jar` and `org.wso2.am.styles_<version-number>.jar` respectively.
 3.  Copy two new JAR files to the
     `<API-M_HOME>/repository/components/plugins/` directory in your product installation.
-4.  Start the WSO2 API-M server.
+4.  Start the Choreo API-M server.

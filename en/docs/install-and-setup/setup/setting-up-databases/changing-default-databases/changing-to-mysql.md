@@ -1,13 +1,13 @@
 # Changing to MySQL
 
-By default, WSO2 API Manager uses the embedded H2 database as the database for storing user management and registry data. Given below are the  instructions you need to follow in order to use MySQL for this purpose.
+By default, Choreo API Manager uses the embedded H2 database as the database for storing user management and registry data. Given below are the  instructions you need to follow in order to use MySQL for this purpose.
 
 !!! info
     The  instructions involved in installing and configuring the databases are the same irrespective of whether you are using a single node (standalone) deployment, an active-active deployment, or a distributed deployment.
 
 ## Setting up MySQL
 
-The following sections describe how to set up a MySQL database to replace the default H2 database in your WSO2 product:
+The following sections describe how to set up a MySQL database to replace the default H2 database in Choreo API Manager:
 
 -   [Setting up the database and users](#setting-up-the-database-and-users)
 -   [Setting up the drivers](#setting-up-the-drivers)
@@ -18,7 +18,7 @@ The following sections describe how to set up a MySQL database to replace the de
 Follow the  instructions below to set up a MySQL database:
 
 !!! note
-    WSO2 recommends that you use Failover configuration over Load Balanced configuration with the MySQL clusters.
+    Choreo Labs recommends that you use Failover configuration over Load Balanced configuration with the MySQL clusters.
 
 1.  Define the hostname for configuring permissions for the new database in the `/etc/hosts` file.
 
@@ -31,7 +31,7 @@ Follow the  instructions below to set up a MySQL database:
 
 1.  Start the MySQL service.
 
-1.  Install a mysql-client in each of the API-M servers in which WSO2 API-M is deployed.
+1.  Install a mysql-client in each of the API-M servers in which Choreo API-M is deployed.
 
 1.  Enter the following command in a command prompt, where `USER_NAME` is the username that you will use to access the databases and `MYSQL_HOST_IP` is the IP of the host.
 
@@ -47,7 +47,7 @@ Follow the  instructions below to set up a MySQL database:
 1.  In the MySQL command prompt, create the database using a **case-sensitive collation**.
 
     !!! important "Case-Sensitive Collation Requirement"
-        WSO2 API Manager **requires** a case-sensitive database collation. The default collation in MySQL 8.0+ is `utf8mb4_0900_ai_ci`, which is **case insensitive** and **must not** be used. Using a case-insensitive collation can lead to data integrity issues.
+        Choreo API Manager **requires** a case-sensitive database collation. The default collation in MySQL 8.0+ is `utf8mb4_0900_ai_ci`, which is **case insensitive** and **must not** be used. Using a case-insensitive collation can lead to data integrity issues.
 
     For **fresh setups**, it is mandatory to use a **case-sensitive collation** such as `utf8mb4_bin` or `latin1_bin`:
 
@@ -56,7 +56,7 @@ Follow the  instructions below to set up a MySQL database:
     ```
 
     !!! tip "UTF-8 Support"
-        WSO2 API Manager supports UTF-8 with MySQL. If you require full Unicode support (e.g., for multilingual API names, descriptions, or user data), use the `utf8mb4` character set with a case-sensitive collation such as `utf8mb4_bin` as shown above.
+        Choreo API Manager supports UTF-8 with MySQL. If you require full Unicode support (e.g., for multilingual API names, descriptions, or user data), use the `utf8mb4` character set with a case-sensitive collation such as `utf8mb4_bin` as shown above.
     
 
 1.  Provide authorization to the user that you use to access the databases. 
@@ -103,7 +103,7 @@ Follow the  instructions below to set up a MySQL database:
 
 ### Setting up the drivers
 
-1. Unzip the WSO2 API Manager pack. Let's refer to it as `<API-M_HOME>`.
+1. Unzip the Choreo API Manager pack. Let's refer to it as `<API-M_HOME>`.
 
 2. Download the MySQL Java Connector from [MySQL Connector/J (Archived Versions)](https://downloads.mysql.com/archives/c-j/), and extract it.
 
@@ -148,7 +148,7 @@ Follow the  instructions below to set up a MySQL database:
     ERROR ApplicationRegistry org.wso2.andes.kernel.AndesException: Connecting to database failed with jndi lookup : WSO2MBStoreDB. data source username : wso2carbon. SQL Error message : General error: java.lang.ArrayIndexOutOfBoundsException
     ```
 
-     1. Replace the MB store database with the default H2 MB store database from a fresh WSO2 API-M distribution.
+     1. Replace the MB store database with the default H2 MB store database from a fresh Choreo API-M distribution.
 
      2. Restart the server.
 
@@ -335,7 +335,7 @@ A datasource is used to establish a connection to a database. By default, `WSO
 After setting up the MySQL database to replace the default H2 database, either change the default configurations of the `WSO2_SHARED_DB` and `WSO2AM_DB` datasources, or configure a new datasource to point it to the new database as explained below.
 
 !!! note
-    **If you are configuring API-M in a distributed setup**, do the changes in all the WSO2 API-M components.
+    **If you are configuring API-M in a distributed setup**, do the changes in all the Choreo API-M components.
 
 Follow the  instructions below to change the type of the default datasources.
 
@@ -394,7 +394,7 @@ Follow the  instructions below to change the type of the default datasources.
     | **testOnBorrow**       | The indication of whether objects will be validated before being borrowed from the pool. If the object fails to validate, it will be dropped from the pool, and another attempt will be made to borrow another.                                                                                                                              |
     | **validationQuery**    | The SQL query that will be used to validate connections from this pool before returning them to the caller.                                                                                                                                                                                                                                  |
     | **validationInterval** | The indication to avoid excess validation, and only run validation at the most, at this frequency (time in milliseconds). If a connection is due for validation but has been validated previously within this interval, it will not be validated again.                                                                                      |
-    | **defaultAutoCommit**  | This property is **not** applicable to the Carbon database in WSO2 products because auto-committing is usually handled at the code level, i.e., the default auto-commit configuration specified for the RDBMS driver will be effective instead of this property element. Typically, auto-committing is enabled for RDBMS drivers by default. When auto-committing is enabled, each SQL statement will be committed to the database as an individual transaction, as opposed to committing multiple statements as a single transaction.|                                                              
+    | **defaultAutoCommit**  | This property is **not** applicable to the Carbon database in Choreo Labs products because auto-committing is usually handled at the code level, i.e., the default auto-commit configuration specified for the RDBMS driver will be effective instead of this property element. Typically, auto-committing is enabled for RDBMS drivers by default. When auto-committing is enabled, each SQL statement will be committed to the database as an individual transaction, as opposed to committing multiple statements as a single transaction.|                                                              
     | **commitOnReturn**     | If `defaultAutoCommit =false`, then you can set `commitOnReturn =true`, so that the pool can complete the transaction by calling the commit on the connection as it is returned to the pool. However, If `rollbackOnReturn =true` then this attribute is ignored. The default value is false.|
     | **rollbackOnReturn**   | If `defaultAutoCommit =false`, then you can set `rollbackOnReturn =true` so that the pool can terminate the transaction by calling rollback on the connection as it is returned to the pool. The default value is false.|
 

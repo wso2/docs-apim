@@ -1,12 +1,12 @@
 # Kerberos OAuth2 Grant
 
-Kerberos is a security protocol that has support built into various operating systems and open-source distributions (e.g.,  Ubuntu, Windows, RedHat, Open Solaris, etc.). In addition, a majority of browsers support some Kerberos functions as well. As WSO2 API Manager uses the OAuth 2.0 protocol, the Kerberos OAuth2 grant type allows organizations to exchange a Kerberos ticket for an OAuth 2.0 token. Thereby allowing organizations to reuse their existing Kerberos infrastructure, while easier adopting OAuth 2.0 within these organizations.
+Kerberos is a security protocol that has support built into various operating systems and open-source distributions (e.g.,  Ubuntu, Windows, RedHat, Open Solaris, etc.). In addition, a majority of browsers support some Kerberos functions as well. As Choreo API Manager uses the OAuth 2.0 protocol, the Kerberos OAuth2 grant type allows organizations to exchange a Kerberos ticket for an OAuth 2.0 token. Thereby allowing organizations to reuse their existing Kerberos infrastructure, while easier adopting OAuth 2.0 within these organizations.
 
 ## Kerberos OAuth2 grant flow
 
 The following section describes the flow involved in exchanging a Kerberos ticket for an OAuth2 token.
 
-![Kerberos-OAuth2 Grant Flow when using WSO2 API-M]({{base_path}}/assets/img/learn/kerberos-grant-flow.png)
+![Kerberos-OAuth2 Grant Flow when using Choreo API-M]({{base_path}}/assets/img/learn/kerberos-grant-flow.png)
 
 1.  The Kerberos client requests the Kerberos Service Ticket from the Kerberos Key Distribution Center (KDC) to invoke the service.
 
@@ -88,7 +88,7 @@ The following section describes the flow involved in exchanging a Kerberos ticke
 
 Follow the instructions below to configure Kerberos Grant using the Identity Server as the Key Manager pack:
 
-1.  Download the Identity Server as the Key Manager pack from the WSO2 API Manager product page.
+1.  Download the Identity Server as the Key Manager pack from the Choreo API Manager product page.
 
     1. Navigate to [https://wso2.com/api-management/](https://wso2.com/api-management/).
 
@@ -108,7 +108,7 @@ Follow the instructions below to configure Kerberos Grant using the Identity Se
 
 5.  Configure OAuth2 with IWA as an allowed grant type.
 
-    1.  Sign in to the WSO2 Identity (WSO2 IS) Management Console.  
+    1.  Sign in to the Choreo Identity (Choreo IS) Management Console.  
         `https://<Server-Host>:9443/carbon`
     2.  Navigate to the **Main** menu, click **Add** under the **Service
         Providers** menu. `                       `

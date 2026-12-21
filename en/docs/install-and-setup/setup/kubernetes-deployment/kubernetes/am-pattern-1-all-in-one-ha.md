@@ -1,6 +1,6 @@
 # Pattern 1: All-in-One HA Setup
 
-This pattern deploys WSO2 API Manager as a highly available active-active cluster with two nodes, each running all components — Control Plane, Gateway, Traffic Manager, and Key Manager. It is suitable for production environments that require high availability and can handle moderate traffic.
+This pattern deploys Choreo API Manager as a highly available active-active cluster with two nodes, each running all components — Control Plane, Gateway, Traffic Manager, and Key Manager. It is suitable for production environments that require high availability and can handle moderate traffic.
 
 <a href="{{base_path}}/assets/img/setup-and-install/active-active-apim-deployment.png"><img src="{{base_path}}/assets/img/setup-and-install/active-active-apim-deployment.png" alt="active-active api-m deployment" width="60%"></a>
 
@@ -10,15 +10,15 @@ This pattern deploys WSO2 API Manager as a highly available active-active cluste
 |---|---|---|
 | Nodes | 1 | 2 (active-active) |
 | Database | Embedded H2 | External database required |
-| Docker image | Default WSO2 image | Custom image with JDBC driver required |
+| Docker image | Default image | Custom image with JDBC driver required |
 | High availability | No | Yes |
 
 !!! warning "Complete these before running helm install"
     Pattern 1 requires three things that Pattern 0 does not:
 
     1. **An external database** — H2 is not supported. Set up an external database before deploying.
-    2. **A custom Docker image** — the default WSO2 image does not include JDBC drivers. Build and push a custom image before deploying.
-    3. **Database schema initialised** — run the WSO2 schema scripts against both databases before the pods start.
+    2. **A custom Docker image** — the default image does not include JDBC drivers. Build and push a custom image before deploying.
+    3. **Database schema initialised** — run the schema scripts against both databases before the pods start.
 
 ## Minimum Node Requirements
 
@@ -42,8 +42,8 @@ The table below lists the minimum CPU and memory each of the two nodes must prov
     | Tool | Purpose | Install Guide |
     | ---- | ------- | ------------- |
     | `kubectl` | Kubernetes CLI for managing cluster resources | [Install](https://kubernetes.io/docs/tasks/tools/) |
-    | `helm` (v3) | Package manager for deploying WSO2 Helm charts | [Install](https://helm.sh/docs/intro/install/) |
-    | `docker` | Required to build and push custom WSO2 images | [Install](https://docs.docker.com/get-docker/) |
+    | `helm` (v3) | Package manager for deploying Helm charts | [Install](https://helm.sh/docs/intro/install/) |
+    | `docker` | Required to build and push custom images | [Install](https://docs.docker.com/get-docker/) |
 
 2. Verify all tools are installed and check their versions:
 
@@ -67,9 +67,9 @@ The table below lists the minimum CPU and memory each of the two nodes must prov
 
     All nodes should show a `Ready` status.
 
-### Step 3 — Add the WSO2 Helm Repository
+### Step 3 — Add the Helm Repository
 
-1. Add the WSO2 Helm repository and update it:
+1. Add the Helm repository and update it:
 
     ```bash
     helm repo add wso2 https://helm.wso2.com && helm repo update
@@ -77,7 +77,7 @@ The table below lists the minimum CPU and memory each of the two nodes must prov
 
 ### Step 4 — Install a Routing Controller
 
-WSO2 API Manager 4.7.0 uses Envoy Gateway by default for routing and it is the recommended option. NGINX Ingress Controller is also available for users who require it.
+Choreo API Manager 4.7.0 uses Envoy Gateway by default for routing and it is the recommended option. NGINX Ingress Controller is also available for users who require it.
 
 === "Envoy Gateway (Recommended)"
 
@@ -142,14 +142,14 @@ WSO2 API Manager 4.7.0 uses Envoy Gateway by default for routing and it is the r
 
 ### Step 5 — Build and Push a Custom Docker Image
 
-WSO2 API Manager needs to connect to an external database at runtime, but the default WSO2 Docker image does not include third-party JDBC drivers. You must build a custom image that adds the appropriate driver for your database.
+Choreo API Manager needs to connect to an external database at runtime, but the default Docker image does not include third-party JDBC drivers. You must build a custom image that adds the appropriate driver for your database.
 
 Any other customisations — additional JARs, patches, or environment-specific libraries — can also be baked into the image at this stage rather than mounted at deployment time.
 
 !!! note "Choosing a base image"
 
     - **DockerHub** (`wso2/wso2am:4.7.0`) — packages the GA release. Suitable for evaluation and development.
-    - **WSO2 Private Registry** (`registry.wso2.com/wso2-apim/am:4.7.0.0`) — includes WSO2 Updates and is recommended for production. Requires an active [WSO2 Subscription](https://wso2.com/subscription).
+    - **Private Registry** (`registry.wso2.com/wso2-apim/am:4.7.0.0`) — includes Choreo Labs Updates and is recommended for production. Requires an active [Choreo Labs Subscription](https://wso2.com/subscription).
 
 1. Create a directory for the custom image:
 
@@ -219,7 +219,7 @@ Once the scripts have been run, verify that both databases are set up correctly 
 
 The Helm chart mounts a Kubernetes secret named `apim-keystore-secret` as a volume into the pods. The pods will not start if this secret does not exist — you will see a `MountVolume.SetUp failed: secret "apim-keystore-secret" not found` error.
 
-1. WSO2 API Manager ships with default keystores inside the Docker image. Extract them:
+1. Choreo API Manager ships with default keystores inside the Docker image. Extract them:
 
     ```bash
     mkdir -p keystores
@@ -243,9 +243,9 @@ The Helm chart mounts a Kubernetes secret named `apim-keystore-secret` as a volu
     ```
 
 !!! note
-    The commands above use the default WSO2 keystores which are suitable for evaluation only. For production-level keystore setup, refer to [Configuring Keystores in WSO2 API Manager]({{base_path}}/install-and-setup/setup/security/configuring-keystores/configuring-keystores-in-wso2-api-manager/).
+    The commands above use the default keystores which are suitable for evaluation only. For production-level keystore setup, refer to [Configuring Keystores in Choreo API Manager]({{base_path}}/install-and-setup/setup/security/configuring-keystores/configuring-keystores-in-wso2-api-manager/).
 
-### Step 8 — Deploy WSO2 API Manager { #step-8 }
+### Step 8 — Deploy Choreo API Manager { #step-8 }
 
 Pattern 1 uses a single Helm chart release with two pod replicas forming the active-active cluster. Before deploying, you must configure your custom image and database connection in a `values.yaml` file.
 
@@ -290,7 +290,7 @@ Pattern 1 uses a single Helm chart release with two pod replicas forming the act
 
     Replace `<JDBC_URL_FOR_APIM_DB>` and `<JDBC_URL_FOR_SHARED_DB>` with the JDBC connection URL for your database. For URL formats per database type, see [Setting Up Databases]({{base_path}}/install-and-setup/setup/setting-up-databases/overview/#changing-the-default-databases).
 
-3. Deploy WSO2 API Manager:
+3. Deploy Choreo API Manager:
 
     ```bash
     helm install apim wso2/wso2am-all-in-one \
@@ -302,7 +302,7 @@ Pattern 1 uses a single Helm chart release with two pod replicas forming the act
     ```
 
     !!! warning "Encryption key is mandatory"
-        WSO2 API Manager 4.7.0 requires a 256-bit encryption key before first startup. In an HA deployment, **both nodes must use the same key** — generate it once, store it securely, and set it explicitly in your `values.yaml` under `wso2.apim.configurations.encryption.key` rather than relying on the auto-generated value above.
+        Choreo API Manager 4.7.0 requires a 256-bit encryption key before first startup. In an HA deployment, **both nodes must use the same key** — generate it once, store it securely, and set it explicitly in your `values.yaml` under `wso2.apim.configurations.encryption.key` rather than relying on the auto-generated value above.
 
         `openssl` is not available on Windows by default. Windows users can generate the key using PowerShell's `System.Security.Cryptography.RandomNumberGenerator` class.
 
@@ -442,7 +442,7 @@ All configurations in this section are made by editing your `values.yaml` file.
 !!! note
     Once all changes are in place, deploy using [Deploy with Custom Values](#6-deploy-with-custom-values).
 
-The Helm charts for WSO2 API Manager are available in the [WSO2 Helm Chart Repository](https://github.com/wso2/helm-apim/tree/4.7.x).
+The Helm charts for Choreo API Manager are available in the [Helm Chart Repository](https://github.com/wso2/helm-apim/tree/4.7.x).
 
 !!! note "Resource Naming Convention"
     Kubernetes resources created by the Helm charts follow this naming pattern:
@@ -504,7 +504,7 @@ wso2:
 ```
 
 !!! note
-    `keyPassword` must equal `password` for each keystore. WSO2 API Manager requires these to be identical due to a limitation in internal third-party components — setting them to different values will cause startup failures.
+    `keyPassword` must equal `password` for each keystore. Choreo API Manager requires these to be identical due to a limitation in internal third-party components — setting them to different values will cause startup failures.
 
 #### 2.3 Configure the Internal Encryption Key
 
@@ -543,9 +543,9 @@ In a distributed or HA deployment, all API Manager nodes must use the same inter
 
 #### 3.1 Mount Keystore and Truststore { #section-3-1 }
 
-In [Step 7](#step-7) of the Quick Start, you created `apim-keystore-secret` using the default WSO2 keystores extracted from the Docker image. Those are self-signed certificates suitable for evaluation only.
+In [Step 7](#step-7) of the Quick Start, you created `apim-keystore-secret` using the default keystores extracted from the Docker image. Those are self-signed certificates suitable for evaluation only.
 
-For production-level keystore setup, refer to [Configuring Keystores in WSO2 API Manager]({{base_path}}/install-and-setup/setup/security/configuring-keystores/configuring-keystores-in-wso2-api-manager/). Then recreate the secret with your own certificates:
+For production-level keystore setup, refer to [Configuring Keystores in Choreo API Manager]({{base_path}}/install-and-setup/setup/security/configuring-keystores/configuring-keystores-in-wso2-api-manager/). Then recreate the secret with your own certificates:
 
 ```bash
 kubectl create secret generic apim-keystore-secret \
@@ -561,7 +561,7 @@ Keep the following in mind:
 - If you are using different keystore filenames or aliases, update the helm chart configurations accordingly.
 - You can also include keystores for HTTPS transport.
 
-For more details on configuring keystores, see [Configuring Keystores in WSO2 API Manager](https://apim.docs.wso2.com/en/latest/install-and-setup/setup/security/configuring-keystores/configuring-keystores-in-wso2-api-manager/).
+For more details on configuring keystores, see [Configuring Keystores in Choreo API Manager](https://apim.docs.wso2.com/en/latest/install-and-setup/setup/security/configuring-keystores/configuring-keystores-in-wso2-api-manager/).
 
 #### 3.2 Encrypt Secrets
 
@@ -648,7 +648,7 @@ You can also use `apictl` to encrypt secrets. For further guidance, refer to [En
 
 #### 3.3 Configure SSL
 
-For WSO2 recommended SSL best practices when exposing services outside the cluster, refer to the [WSO2 container guide](https://github.com/wso2/container-guide/blob/master/route/Routing.md#configuring-ssl).
+For Choreo Labs recommended SSL best practices when exposing services outside the cluster, refer to the [container guide](https://github.com/wso2/container-guide/blob/master/route/Routing.md#configuring-ssl).
 
 #### 3.4 Configure JWKS URL
 
@@ -667,7 +667,7 @@ wso2:
 
 #### 4.1 Configure Envoy Gateway (Default in 4.7.x)
 
-Envoy Gateway is the default routing controller in WSO2 API Manager 4.7.0. It uses the Kubernetes Gateway API, which provides more flexibility than traditional Ingress resources.
+Envoy Gateway is the default routing controller in Choreo API Manager 4.7.0. It uses the Kubernetes Gateway API, which provides more flexibility than traditional Ingress resources.
 
 **Step 1: Create a TLS secret**
 

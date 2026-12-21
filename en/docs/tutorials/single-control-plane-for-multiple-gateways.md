@@ -1,11 +1,11 @@
-# WSO2's Centralized API Management: The Single Control Plane for Multiple Gateways
+# Choreo's Centralized API Management: The Single Control Plane for Multiple Gateways
 
 ## Introduction
-WSO2 API Manager’s architecture comprises the control plane (CP), gateway (GW), and traffic manager (TM). This post outlines how a single control plane can be used to manage multiple gateways.
+Choreo API Manager’s architecture comprises the control plane (CP), gateway (GW), and traffic manager (TM). This post outlines how a single control plane can be used to manage multiple gateways.
 
 An API control plane (ACP) serves as the central administrative layer in an API management system. It empowers administrators and operators to configure, monitor, and govern APIs throughout the ecosystem. Functioning as the system's core intelligence, the control plane defines and enforces policies, oversees lifecycle management, and handles comprehensive API monitoring, security, and analytics. Unlike the data plane (API gateways), the control plane does not process API requests or execute API logic. Instead, its focus lies in configuration, deployment, monitoring, and governance, while the gateways manage API traffic and enforce configurations at runtime.
 
-In WSO2 API Manager, the control plane consists of the following:
+In Choreo API Manager, the control plane consists of the following:
 
 - **API Publisher**: Used for API creation, configuration, and publishing.
 - **Developer Portal**: A portal for developers to find and subscribe to APIs.
@@ -15,19 +15,19 @@ In WSO2 API Manager, the control plane consists of the following:
 
 These components work together in a single control plane to enable centralized API management and policy enforcement. The control plane communicates with the API gateways (the execution plane) to deploy API definitions, propagate policies, and monitor performance.
 
-In WSO2 API Manager, the API gateway is a critical component responsible for handling the actual API traffic. It serves as the execution layer where API requests are routed to backend services, and various policies such as authentication, rate limiting, caching, transformation, and logging are applied. WSO2 API Manager provides different types of gateways to accommodate various deployment scenarios and use cases.
+In Choreo API Manager, the API gateway is a critical component responsible for handling the actual API traffic. It serves as the execution layer where API requests are routed to backend services, and various policies such as authentication, rate limiting, caching, transformation, and logging are applied. Choreo API Manager provides different types of gateways to accommodate various deployment scenarios and use cases.
 
-Here are the three main API gateways in WSO2 API Manager:
+Here are the three main API gateways in Choreo API Manager:
 
 - **Classic Gateway (Universal)**: This is the default, core API gateway that handles all incoming API traffic, processes requests according to policies defined in the control plane (like API security, throttling), and routes requests to backend services. The Classic Gateway is typically deployed as a standalone gateway in a single environment or as part of a larger distributed system in multiple regions or data centers.
 - **Kubernetes Gateway**: The cloud native gateway deployment option is designed for Kubernetes environments. It integrates with cloud native platforms, such as Kubernetes clusters, and leverages containers to manage API gateway deployments.
-- **Immutable Gateway**: The WSO2 Microgateway is a lightweight, low-latency API gateway designed specifically for microservices-based architectures. It is designed to be used in environments where APIs are deployed in containerized or serverless setups. It is typically deployed as part of a microservices architecture where each service has its own gateway, running in isolated environments or as sidecars to microservices.
+- **Immutable Gateway**: The Choreo Microgateway is a lightweight, low-latency API gateway designed specifically for microservices-based architectures. It is designed to be used in environments where APIs are deployed in containerized or serverless setups. It is typically deployed as part of a microservices architecture where each service has its own gateway, running in isolated environments or as sidecars to microservices.
 
-For details on selecting the appropriate self-managed WSO2 API Gateway, refer to the [Choosing the Right Self-Managed WSO2 API Gateway for Your Needs](https://wso2.com/library/blogs/choosing-the-right-self-managed-wso2-api-gateway-for-your-needs/). This tutorial will offer a comprehensive guide for each gateway, explaining how to utilize the API control plane (ACP) to manage APIs deployed within them.
+For details on selecting the appropriate self-managed API Gateway, refer to the [Choosing the Right Self-Managed API Gateway for Your Needs](https://wso2.com/library/blogs/choosing-the-right-self-managed-wso2-api-gateway-for-your-needs/). This tutorial will offer a comprehensive guide for each gateway, explaining how to utilize the API control plane (ACP) to manage APIs deployed within them.
 
-## WSO2’s Single Control Plane for Multiple Gateways
+## Choreo’s Single Control Plane for Multiple Gateways
 
-A platform engineer must be able to manage APIs from a single WSO2 API Manager control plane. These APIs should be exposed through various gateway types (Classic, Kubernetes, and Immutable). This capability will enable support for diverse deployment targets, such as VMs, containers, and cloud native environments.
+A platform engineer must be able to manage APIs from a single Choreo API Manager control plane. These APIs should be exposed through various gateway types (Classic, Kubernetes, and Immutable). This capability will enable support for diverse deployment targets, such as VMs, containers, and cloud native environments.
 
 This setup enables:
 
@@ -112,7 +112,7 @@ First, deploy the backend service for the Product Catalog API following the step
 
 ## Setting Up the API Control Plane and Classic Gateway
 
-Download the WSO2 API Manager Enterprise Package from the [WSO2 API Manager downloads page](https://wso2.com/api-manager/) for API control plane, traffic manager, and Classic Gateway components.
+Download the Choreo API Manager Enterprise Package from the [Choreo API Manager downloads page](https://wso2.com/api-manager/) for API control plane, traffic manager, and Classic Gateway components.
 
 Set up API control plane (ACP), traffic manager (TM), and Classic Gateway servers locally by performing the relevant configuration changes in the `PRODUCT_HOME/repository/conf/deployment.toml` files.
 
@@ -171,7 +171,7 @@ On Windows:
 
 ## Create API Proxies for the Backend APIs
 
-Create and deploy the HR System API as shown below (follow the steps in [Create a REST API from an OpenAPI Definition - WSO2 API Manager Documentation](https://apim.docs.wso2.com/en/latest/manage-apis/design/create-api/create-rest-api/create-a-rest-api-from-an-openapi-definition/) for more information if needed) .
+Create and deploy the HR System API as shown below (follow the steps in [Create a REST API from an OpenAPI Definition - Choreo API Manager Documentation](https://apim.docs.wso2.com/en/latest/manage-apis/design/create-api/create-rest-api/create-a-rest-api-from-an-openapi-definition/) for more information if needed) .
 
 1. Login to the publisher portal via `https://localhost:9444/publisher`
 2. Click **Create API** and then click **Import OpenAPI**. 
@@ -227,7 +227,7 @@ Configure APK in Kubernetes Cluster as explained in [APK as Gateway in APIM Depl
     helm repo update
     ``` 
 
-5. Install the Kubernetes Gateway components and start WSO2 API Platform For Kubernetes. Consider apk as the <chart-name> for this guide. As the --version of this command, use the version of the release you used in point 3 above. It will take a few minutes for the deployment to complete.
+5. Install the Kubernetes Gateway components and start Choreo API Platform For Kubernetes. Consider apk as the <chart-name> for this guide. As the --version of this command, use the version of the release you used in point 3 above. It will take a few minutes for the deployment to complete.
 
     ``` 
     helm install apk wso2apk/apk-helm --version 1.3.0 -f https://raw.githubusercontent.com/wso2/apk/main/helm-charts/samples/apk/1.3.0-cp-enabled-values.yaml -n apk
@@ -291,7 +291,7 @@ Configure APK in Kubernetes Cluster as explained in [APK as Gateway in APIM Depl
         roleName: wso2agent-role
     ``` 
 
-9. Install the Kubernetes Gateway Agent components to start WSO2 API Platform For Kubernetes (APK). Consider apk as the <chart-name> for this guide. As the --version of this command, use the version of the release you used in point 3 above and use the changed values.yaml you used above. It will take a few minutes for the deployment to complete.
+9. Install the Kubernetes Gateway Agent components to start Choreo API Platform For Kubernetes (APK). Consider apk as the <chart-name> for this guide. As the --version of this command, use the version of the release you used in point 3 above and use the changed values.yaml you used above. It will take a few minutes for the deployment to complete.
 
     ``` 
     helm install apim-apk-agent wso2apkagent/apim-apk-agent --version 1.3.0 -f <path-to-values.yaml> -n apk
@@ -390,7 +390,7 @@ JAVA_HOME: /usr/local/Cellar/openjdk@11/11.0.27/libexec/openjdk.jdk/Contents/Hom
 Warning!!! Microgateway is supported only on Java 1.8. Hence JAVA_HOME is set to internal JRE
 Project 'compliance-report' is initialized successfully.
 (Use "micro-gw build compliance-report" after copying the api definitions)
-(Use "micro-gw import compliance-report [-l]|[-a -v]" to import APIs from WSO2 API Manager)
+(Use "micro-gw import compliance-report [-l]|[-a -v]" to import APIs from Choreo API Manager)
 ``` 
 
 Build the project.
@@ -437,7 +437,7 @@ The same ComplianceReportAPI can be deployed in the Publisher portal as below, s
 
 The APIs deployed in different gateways can be managed through the central API control plane as below.
 
-The developer portal can be used for API discovery purposes for application developers. The portal is the market place where application developers can search and use APIs exposed in the Classic Gateway, Kubernetes Gateway, or microgateway. WSO2 API Manager's publisher portal centrally manages API details and tracks the lifecycle of APIs deployed on each gateway.
+The developer portal can be used for API discovery purposes for application developers. The portal is the market place where application developers can search and use APIs exposed in the Classic Gateway, Kubernetes Gateway, or microgateway. Choreo API Manager's publisher portal centrally manages API details and tracks the lifecycle of APIs deployed on each gateway.
 
 All the deployed APIs can be seen in the developer portal as below.
 
@@ -473,4 +473,4 @@ Subscribe to the 3 APIs by creating an application as below.
 
 ## Conclusion
 
-Using a single control plane and multiple gateways in WSO2 API Manager is a powerful strategy for managing APIs to maintain centralized control over API configurations, security policies, and monitoring. This architecture is ideal for organizations that need to manage APIs across multiple regions or environments and require a high level of flexibility, resilience, and consistency in their API management approach.
+Using a single control plane and multiple gateways in Choreo API Manager is a powerful strategy for managing APIs to maintain centralized control over API configurations, security policies, and monitoring. This architecture is ideal for organizations that need to manage APIs across multiple regions or environments and require a high level of flexibility, resilience, and consistency in their API management approach.

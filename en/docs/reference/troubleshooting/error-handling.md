@@ -4,7 +4,7 @@ When errors/exceptions occur in the system, the API Manager throws JSON-based er
 
 To change the format of these error responses, you change the relevant XML file in the `<API-M_HOME>/repository/deployment/server/synapse-configs/default/sequences` directory. The directory includes multiple XML files, named after the type of errors that occur. You must select the correct file.
 
-WSO2 API Manager has the following default fault sequences located in `<API-M_HOME> /repository/deployment/server/synapse-configs/default/sequences` directory.
+Choreo API Manager has the following default fault sequences located in `<API-M_HOME> /repository/deployment/server/synapse-configs/default/sequences` directory.
 
 | Fault Sequence                                            | Description                                                                                                                                                                                                                                                   |
 |-----------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -16,7 +16,7 @@ WSO2 API Manager has the following default fault sequences located in `<API-M_HO
 | `_throttle_out_handler_.xml`| This sequence is called when a given request to an API gets throttled out                                                                                                                                                                                     |
 | `_token_fault_.xml`| This sequence is called when there is an error in invoking the token API                                                                                                                                                                                      |
 | `_resource_mismatch_handler_.xml` | This sequence is called when a matching resource cannot be found by the gateway to the corresponding resource being invoked                                                                                                                                   |
-| `_cors_request_handler_.xml`| This sequence enables sending CORS specific headers when the CORS specific configuration ( `CORSConfiguration` ) is enabled in WSO2 API Manager in the `<API-M_HOME>/repository/conf/deployment.toml` file. |
+| `_cors_request_handler_.xml`| This sequence enables sending CORS specific headers when the CORS specific configuration ( `CORSConfiguration` ) is enabled in Choreo API Manager in the `<API-M_HOME>/repository/conf/deployment.toml` file. |
 | `_threat_fault_.xml`| This sequence is called to send error messages with regard to threat detection.                                                                                                                                                                               |
 | `dispatchSeq.xml`| This sequence is defined as a default handler for any inbound WebSocket calls.                                                                                                                                                                                |
 | `outDispatchSeq.xml`| This sequence is defined to handle any outbound WebSocket calls.                                                                                                                                                                                              |
@@ -207,8 +207,8 @@ In addition to the above error codes, we have engaged Synapse-level
 error codes to the default fault sequence and custom fault sequences
 (e.g., `_token_fault_.xml` ) of the API Manager. For
 information, see [Error
-Handling](https://ei.docs.wso2.com/en/latest/micro-integrator/references/error_handling/) in WSO2
-Enterprise Integrator (WSO2 EI) documentation.
+Handling](https://ei.docs.wso2.com/en/latest/micro-integrator/references/error_handling/) in Choreo
+Enterprise Integrator (Choreo EI) documentation.
 
 !!! info
 
@@ -335,7 +335,7 @@ override the message body, HTTP status code and other values.
 The following steps demonstrate how to override a throttled-out
 message's HTTP status code as a custom error message:
 
-1.  Start the WSO2 API Manager.
+1.  Start the Choreo API Manager.
 
 2.  Go to `<API-M_HOME>/repository/deployment/server/synapse-configs/default/sequences`
     directory and create the file `convert.xml` as follows.

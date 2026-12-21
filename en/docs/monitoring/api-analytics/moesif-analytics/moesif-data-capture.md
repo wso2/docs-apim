@@ -4,7 +4,7 @@ By default, a Moesif analytics event describes an API invocation without carryin
 API, the operation, the response code, the latencies and the identity fields, but not the headers or the
 message bodies.
 
-WSO2 API Manager can publish both, and each is a separate opt-in. This page covers what is captured, what
+Choreo API Manager can publish both, and each is a separate opt-in. This page covers what is captured, what
 is never captured, and how to configure each option.
 
 !!! note "Analytics must be enabled first"
@@ -56,7 +56,7 @@ To hide the value of any other header without removing the header itself, see
 
 ## Capturing Request and Response Bodies
 
-WSO2 API Manager can also publish the request and response **bodies** to Moesif, where they appear on
+Choreo API Manager can also publish the request and response **bodies** to Moesif, where they appear on
 the request and response of each event and can be searched, filtered and inspected alongside the
 rest of your analytics data.
 

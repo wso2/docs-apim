@@ -3,7 +3,7 @@
 Follow the instructions below to view the generated documentation to a REST API.
 This feature does not support other API types.
 
-1.  Sign in to the WSO2 API Publisher.
+1.  Sign in to the API Publisher.
      
      `https://<hostname>:9443/publisher`
 

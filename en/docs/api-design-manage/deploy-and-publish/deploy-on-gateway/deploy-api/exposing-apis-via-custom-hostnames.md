@@ -18,7 +18,7 @@ Each Gateway environment definition contains details related to a specific Gatew
 
     !!! note
 
-        - When the WSO2 API Manager server is running, the default Gateway environment and also the Gateway environments that you added via the `deployment.toml` file are displayed in the Gateway environments list page in the Admin Portal in read-only mode.
+        - When the Choreo API Manager server is running, the default Gateway environment and also the Gateway environments that you added via the `deployment.toml` file are displayed in the Gateway environments list page in the Admin Portal in read-only mode.
         - If a VHost is not defined, the default VHost details are assigned to the Gateway environment.
         - It is not mandatory to specify a context for the VHost.
 
@@ -57,9 +57,9 @@ Each Gateway environment definition contains details related to a specific Gatew
     websub_event_receiver_https_endpoint = "https://foods.com:8021"
     ```
 
-3. [Start WSO2 API Manager]({{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/#starting-the-server).
+3. [Start Choreo API Manager]({{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/#starting-the-server).
 
-      This will start WSO2 API Manager in the all-in-one mode, which includes the default Gateway as well.
+      This will start Choreo API Manager in the all-in-one mode, which includes the default Gateway as well.
 
 ### Step 2 - Assign the custom hostname to an API
 
@@ -85,9 +85,9 @@ Each Gateway environment definition contains details related to a specific Gatew
 
 #### Option 1: Create a Gateway environment via the Admin Portal
 
-1. [Start WSO2 API Manager]({{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/#starting-the-server).
+1. [Start Choreo API Manager]({{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/#starting-the-server).
 
-      This will start WSO2 API Manager in the all-in-one mode, which includes the default Gateway as well.
+      This will start Choreo API Manager in the all-in-one mode, which includes the default Gateway as well.
 
 2.  Sign in to the Admin Portal.
      
@@ -142,7 +142,7 @@ Follow the instructions below to use the `deployment.toml` file, which is the ce
 
     !!! note
 
-        - When the WSO2 API Manager server is running, the Gateway environments, which you added via the `deployment.toml` file, are displayed in the Gateway environments list page in the Admin Portal in read-only mode. 
+        - When the Choreo API Manager server is running, the Gateway environments, which you added via the `deployment.toml` file, are displayed in the Gateway environments list page in the Admin Portal in read-only mode. 
         - Therefore, ensure to add the VHosts that correspond to the Gateway at the time of adding the Gateway environment itself.
         - If a VHost is not defined, the default VHost details are assigned to the Gateway environment.
         - It is not mandatory to specify a context for the VHost.
@@ -183,13 +183,13 @@ Follow the instructions below to use the `deployment.toml` file, which is the ce
     websub_event_receiver_https_endpoint = "https://foods.com:8021"
     ```
 
-3. [Start WSO2 API Manager]({{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/#starting-the-server).
+3. [Start Choreo API Manager]({{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/#starting-the-server).
 
-      This will start WSO2 API Manager in the all-in-one mode, which includes the default Gateway as well.
+      This will start Choreo API Manager in the all-in-one mode, which includes the default Gateway as well.
 
 ### Step 2 - Start the second Gateway
 
-Extract WSO2 API Manager to a new directory. Let's refer to this directory as `APIM-HOME-2`.
+Extract Choreo API Manager to a new directory. Let's refer to this directory as `APIM-HOME-2`.
 
 1. Open the `<APIM-HOME-2>/repository/conf/deployment.toml` file.
 
@@ -225,7 +225,7 @@ Extract WSO2 API Manager to a new directory. Let's refer to this directory as `A
 
 4. Save and close the `<APIM-HOME-2>/repository/conf/deployment.toml` file. 
 
-5. [Start the second WSO2 API Manager server]({{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/#starting-the-api-m-server).
+5. [Start the second Choreo API Manager server]({{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/#starting-the-api-m-server).
 
 ### Step 3 - Assign the custom hostname to an API
 

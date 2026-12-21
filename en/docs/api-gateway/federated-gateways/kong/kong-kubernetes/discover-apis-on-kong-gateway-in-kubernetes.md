@@ -1,8 +1,8 @@
 # Discover APIs on Kong Gateway in Kubernetes
 
-From the 4.6.0 release onward, WSO2 API Manager introduces federated API discovery for APIs deployed on Kong Gateway in a Kubernetes cluster. WSO2 API Manager includes a built-in Kong Gateway connector and a separate Gateway Agent, which enables the discovery of APIs deployed on Kong Gateway in the cluster.
+From the 4.6.0 release onward, Choreo API Manager introduces federated API discovery for APIs deployed on Kong Gateway in a Kubernetes cluster. Choreo API Manager includes a built-in Kong Gateway connector and a separate Gateway Agent, which enables the discovery of APIs deployed on Kong Gateway in the cluster.
 
-API custom resources (CRs) created and managed in Kong Gateway on Kubernetes are automatically discovered and brought under the centralized control plane of WSO2 API Manager. The Gateway Agent detects `HTTPRoutes`, `Services`, and `KongPlugins` applied in the Kubernetes cluster and reconciles them into APIs in WSO2 API Manager.
+API custom resources (CRs) created and managed in Kong Gateway on Kubernetes are automatically discovered and brought under the centralized control plane of Choreo API Manager. The Gateway Agent detects `HTTPRoutes`, `Services`, and `KongPlugins` applied in the Kubernetes cluster and reconciles them into APIs in Choreo API Manager.
 
 Follow the steps below to configure Kong Gateway in a Kubernetes cluster as a Federated API Gateway for API discovery.
 
@@ -38,9 +38,9 @@ Before you start, ensure you have a Kong Gateway running in a Kubernetes cluster
     helm upgrade --install ingress-nginx ingress-nginx --repo https://kubernetes.github.io/ingress-nginx --namespace ingress-nginx --create-namespace
     ```
 
-## Step 1 : Register Kong Gateway on Kubernetes as a Federated Gateway in WSO2 API Manager
+## Step 1 : Register Kong Gateway on Kubernetes as a Federated Gateway in Choreo API Manager
 
-1. Start WSO2 API Manager.
+1. Start Choreo API Manager.
 
 2. Sign in to the Admin Portal.
 
@@ -75,7 +75,7 @@ Before you start, ensure you have a Kong Gateway running in a Kubernetes cluster
 
 Kong Gateway on Kubernetes requires PEM-format certificates. Therefore, you need to upload the PEM Certificate to the Resident Key Manager (or any other Key Manager you are using).
 
-1. In your WSO2 API Manager pack, navigate to the `<APIM-Home>/repository/resources/security` directory and run the following commands to generate a PEM certificate from the default keystore:
+1. In your Choreo API Manager pack, navigate to the `<APIM-Home>/repository/resources/security` directory and run the following commands to generate a PEM certificate from the default keystore:
 
     ```
     keytool -exportcert -alias wso2carbon -keystore ./wso2carbon.jks -file km-cert.crt
@@ -88,9 +88,9 @@ Kong Gateway on Kubernetes requires PEM-format certificates. Therefore, you need
 
     [![add pem to key manager for kong]({{base_path}}/assets/img/deploy/add-pem-to-key-manger-for-kong.png){: style="width:90%"}]({{base_path}}/assets/img/deploy/add-pem-to-key-manger-for-kong.png)
 
-## Step 3 : Set up WSO2 Kong Gateway Agent
+## Step 3 : Set up Choreo Kong Gateway Agent
 
-Use Helm to install the WSO2 Common Agent for Kong. You can use the [Helm chart](https://github.com/wso2-extensions/apim-gw-connectors/tree/main/common-agent/helm) provided in the repository to setup the agent.
+Use Helm to install the Choreo Common Agent for Kong. You can use the [Helm chart](https://github.com/wso2-extensions/apim-gw-connectors/tree/main/common-agent/helm) provided in the repository to setup the agent.
 
 When configuring the agent, update the following parameters in the `values.yaml` file:
 
@@ -119,7 +119,7 @@ When configuring the agent, update the following parameters in the `values.yaml`
     - HTTPRoute CRs (API resources) – Map API paths (e.g., /pets, /orders) to the backend service.
     - HTTPRoute CRs (OPTIONS) – Handle CORS preflight requests for browser-based clients.
     - ACL KongPlugin – Restricts access to specific consumers/applications.
-    - JWT KongPlugin – Enforces token validation against WSO2 APIM’s Key Manager.
+    - JWT KongPlugin – Enforces token validation against Choreo APIM’s Key Manager.
     - CORS KongPlugin - Enables cross-origin requests by configuring allowed origins, methods, and headers.
 
     !!!note

@@ -1,8 +1,8 @@
-# Configuring Keystores in WSO2 API Manager
+# Configuring Keystores in Choreo API Manager
 
 In asymmetric cryptography, keystores (with key pairs and certificates) are created and stored for the product. Keystore is a repository where private keys and certificates can be stored. It is possible to have multiple keystores so that the keys used for different use cases are kept unique. For more information about keystores and its concepts, see [About Keystores and Truststores]({{base_path}}/install-and-setup/setup/security/configuring-keystores/keystore-basics/about-keystores-and-truststores).
 
-In WSO2 API Manager, there are three different keystores in use.
+In Choreo API Manager, there are three different keystores in use.
 
 1. Primary Keystore
 2. Secondary Keystore (TLS Connections)
@@ -10,11 +10,11 @@ In WSO2 API Manager, there are three different keystores in use.
 
 Primary Keystore is used for signing the data which is externally exposed. Example use cases are signing SAML response, OAuth ID Token Signing and signing JWTs.
 
-Secondary Keystore is used for authenticating communication over SSL/TLS. This is used in various transports used by WSO2 API Manager including servlet transport (used for webapps), Synapse transport (used in gateway), thrift, binary and JMS.
+Secondary Keystore is used for authenticating communication over SSL/TLS. This is used in various transports used by Choreo API Manager including servlet transport (used for webapps), Synapse transport (used in gateway), thrift, binary and JMS.
 
 Internal Keystore is used for encrypting internal critical data including passwords and other confidential information in configuration files. Please note this is only supported in asymmetric cryptography.
 
-The `wso2carbon.jks` keystore file, which is shipped with all WSO2 products, is used as the default keystore for all functions. However, in a production environment, it is recommended to [create new keystores]({{base_path}}/install-and-setup/setup/security/configuring-keystores/keystore-basics/creating-new-keystores) with new keys and certificates. If you have created a new keystore and updated the `client-truststore.jks` file, you must update the `<API-M_HOME>/repository/conf/deployment.toml` file in order to make the keystore work.
+The `wso2carbon.jks` keystore file, which is shipped with all Choreo Labs products, is used as the default keystore for all functions. However, in a production environment, it is recommended to [create new keystores]({{base_path}}/install-and-setup/setup/security/configuring-keystores/keystore-basics/creating-new-keystores) with new keys and certificates. If you have created a new keystore and updated the `client-truststore.jks` file, you must update the `<API-M_HOME>/repository/conf/deployment.toml` file in order to make the keystore work.
 
 !!! info
     If you want to change the default truststore details, you can do it by adding the configurations under `[truststore]` field in the `<API-M_HOME>/repository/conf/deployment.toml`. Refer the below example which defines the `type` of the truststore as "JKS" (Java KeyStore), the `file_name` of the truststore as "modified-client-truststore.jks" and the `password` as "modified_password".
@@ -75,7 +75,7 @@ The elements in the above configuration are described below:
 | **key_password**  | Private key password                                             |
 
 !!! Important
-    Your private key password (**key_password**) and keystore password (**password**) must be the same. This is due to a limitation of some of the internal 3rd party components used by WSO2 API Manager.
+    Your private key password (**key_password**) and keystore password (**password**) must be the same. This is due to a limitation of some of the internal 3rd party components used by Choreo API Manager.
 
 By default, the primary keystore configured as above is used for signing messages that are communicated with external parties. In other words, if we define the primary keystore only, it will be used as both Secondary Keystore (TLS) and Internal Keystore. However, it is sometimes a common requirement to have separate keystores for SSL/TSL connections, communicating messages with external parties (such as JWT, SAML, OIDC id\_token signing) and for encrypting information in internal data stores. This is because, for signing messages and external communications, the keystore certificates need to be frequently renewed. However, when using asymmetric cryptography, for encrypting information in internal data stores, the keystore certificates should not be changed frequently because the data that is already encrypted will become unusable every time the certificate changes.
 

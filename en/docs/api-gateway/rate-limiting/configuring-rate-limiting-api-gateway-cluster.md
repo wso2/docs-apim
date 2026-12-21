@@ -1,11 +1,11 @@
 # Configure Distributed Burst Control, Backend Rate Limiting for an API Gateway Cluster
 
-Typically, you need to have more than one Gateway node in your WSO2 API Manager (WSO2 API-M) deployment when either
+Typically, you need to have more than one Gateway node in your Choreo API Manager (Choreo API-M) deployment when either
 having an all-in-one setup in a high availability (HA) deployment (i.e., 2 nodes) or when having a distributed setup
 with multiple Gateways. In such scenarios, for [Burst Control]({{base_path}}/api-design-manage/design/rate-limiting/assign-business-plans/#burst-control-spike-arrest) and [Backend Rate Limiting]({{base_path}}/api-design-manage/design/rate-limiting/protect-backend-services) to work properly, it requires maintaining
 distributed request counters across all gateway nodes.
 
-WSO2 API-M supports the facility to maintain these counters in a distributed Redis cluster. You can simply connect
+Choreo API-M supports the facility to maintain these counters in a distributed Redis cluster. You can simply connect
 API-M to a Redis cluster, and then the API-M Gateway nodes will take care of keeping distributed counters in it.
 
 !!! note
@@ -37,9 +37,9 @@ Follow the instructions below to configure a Redis cluster with API Manager:
 
 Refer to the [official Redis documentation](https://redis.com/) to set up and start the Redis server.
 
-#### Step 2 - Configure the Redis server with WSO2 API-M
+#### Step 2 - Configure the Redis server with Choreo API-M
 
-Follow the instructions below to configure the Redis server with WSO2 API Manager.
+Follow the instructions below to configure the Redis server with Choreo API Manager.
 
 1.  Open the `<API-M_HOME>/repository/conf/deployment.toml` file of the Gateway node.
 
@@ -56,7 +56,7 @@ Follow the instructions below to configure the Redis server with WSO2 API Manage
     'throttling.distributed.counter.type' = "redis"
     ```
 
-#### Step 3 - Start the WSO2 API-M server
+#### Step 3 - Start the Choreo API-M server
 
 For more information, see [Running the API Manager Runtime]({{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/).
 
@@ -101,9 +101,9 @@ Follow the instructions below to configure a Redis cluster with API Manager:
 
 Refer to the [official Redis documentation](https://redis.com/) to set up and start the Redis server.
 
-#### Step 2 - Configure the Redis server with WSO2 API-M
+#### Step 2 - Configure the Redis server with Choreo API-M
 
-Follow the instructions below to configure the Redis server with WSO2 API Manager.
+Follow the instructions below to configure the Redis server with Choreo API Manager.
 
 1. Open the `<API-M_HOME>/repository/conf/deployment.toml` file of the Gateway node.
 
@@ -149,7 +149,7 @@ Please note that the above set of configurations are the minimum required config
 | port                       | Port of the Redis server.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Mandatory              | 6379              | N/A               |
 | user                       | Username of the Redis server. <br/>If the Redis server is configured in NOAUTH mode, this is not required. This depends on the Redis server. In Azure Cache for Redis by default 'user' is not required and only the password (access key) is required.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Optional               | root              | N/A               |
 | password                   | Password of the Redis server. If the Redis server is configured in NOAUTH mode, this is not required.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Optional               | root              | N/A               |
-| gateway_id                 | ID of the gateway node. This is used to identify the gateway node, hence should be a unique  value for each gateway node.<br/> **TIP:** In [WSO2 APIM K8s Helm charts]({{base_path}}/install-and-setup/install/installation-options/#1-kubernetes-helm), you can use the {NODE_IP} environment variable which is derived from podIP variable, hence it differs from node to node. i.e. `gateway_id = "$env{NODE_IP}"`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Mandatory              | gw1               | N/A               |
+| gateway_id                 | ID of the gateway node. This is used to identify the gateway node, hence should be a unique  value for each gateway node.<br/> **TIP:** In [Choreo APIM K8s Helm charts]({{base_path}}/install-and-setup/install/installation-options/#1-kubernetes-helm), you can use the {NODE_IP} environment variable which is derived from podIP variable, hence it differs from node to node. i.e. `gateway_id = "$env{NODE_IP}"`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Mandatory              | gw1               | N/A               |
 | min_gateway_count          | This is used to define the minimum number of gateway nodes in the cluster if required. <br/><br/> Gateway count of the cluster is calculated by each of the gateway nodes using the redis server and this gateway count is used to calculate the local quota of API requests in the throttling calculations. Local quota is inversely proportional to the gateway count determined. So, at certain point of time, when the gateway count is much low, the local quota value calculated will be much higher. Local quota value has some impact on the api request processing latency and throttling accuracy too, hence it is important to have control over it. <br/> This minimum gateway count definition will ensure, the considered gateway count will not be less than this value. So if this minimum gateway count is defined, the local quota of API requests will be always less than a particular value. | Optional               | 3                 | 1                 |
 | key_lock_retrieval_timeout | This timeout value defines the timeout value (in ms) that the gateway will wait to acquire the required lock in Redis. <br/>This lock is required for gateways to perform syncing of throttle parameters in-between gateway nodes and the Redis server. Optimal default value observed for this is 50ms, and this can be tuned based on the deployment. Higher this value, higher the throttling accuracy, but lower the latency.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Optional               | 50                | 50                |
 
@@ -163,7 +163,7 @@ Please note that the above set of configurations are the minimum required config
 | 'throttling.local_quota_buffer_percentage' | Buffer percentage allocated from the policy limit so that rest of the quota only will be allocated to all the gateway nodes evenly.                                                                                      | Optional               | 30                | 20                |
 
 
-#### Step 3 - Start the WSO2 API-M server
+#### Step 3 - Start the Choreo API-M server
 
 For more information, see [Running the API Manager Runtime]({{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/).
 If there is a cluster of gateway nodes, start all of them.

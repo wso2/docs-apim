@@ -1,12 +1,12 @@
 # Configure a Custom Key Manager for Out-of-Band Provisioning
 
-WSO2 API Manager supports integrating with external OAuth Authorization Servers as Key Managers in **Out-of-Band (OOB) Provisioning** mode. This approach allows organizations to leverage their existing identity infrastructure (such as Amazon Cognito, Auth0, Azure AD, or any OAuth 2.0-compliant authorization server) for token management while using WSO2 API Manager for API gateway capabilities.
+Choreo API Manager supports integrating with external OAuth Authorization Servers as Key Managers in **Out-of-Band (OOB) Provisioning** mode. This approach allows organizations to leverage their existing identity infrastructure (such as Amazon Cognito, Auth0, Azure AD, or any OAuth 2.0-compliant authorization server) for token management while using Choreo API Manager for API gateway capabilities.
 
 In Out-of-Band provisioning mode:
 
 - OAuth applications and credentials are created and managed directly in the external authorization server.
 - Tokens are generated externally using the authorization server's token endpoint.
-- WSO2 API Manager validates the externally issued tokens during API invocation.
+- Choreo API Manager validates the externally issued tokens during API invocation.
 - No dynamic client registration (DCR) is performed through API Manager.
 
 This guide provides generic instructions for onboarding any external Key Manager in Out-of-Band mode.
@@ -19,7 +19,7 @@ This guide provides generic instructions for onboarding any external Key Manager
 
 ## Step 1 - Configure the external authorization server
 
-Before integrating with WSO2 API Manager, you need to configure your external authorization server with the necessary OAuth 2.0 settings and create an OAuth client application.
+Before integrating with Choreo API Manager, you need to configure your external authorization server with the necessary OAuth 2.0 settings and create an OAuth client application.
 
 ### General configuration requirements
 
@@ -42,9 +42,9 @@ Regardless of the authorization server you use, ensure the following are configu
     - JWKS Endpoint URL
     - Issuer URL
 
-## Step 2 - Configure WSO2 API Manager
+## Step 2 - Configure Choreo API Manager
 
-Follow the instructions below to register your external authorization server as a Key Manager in WSO2 API Manager.
+Follow the instructions below to register your external authorization server as a Key Manager in Choreo API Manager.
 
 1. Sign in to the Admin Portal.
 
@@ -80,7 +80,7 @@ Configure the OAuth 2.0 endpoints from your external authorization server:
 
 ### Claim URIs
 
-Configure how WSO2 API Manager maps JWT claims from the external authorization server:
+Configure how Choreo API Manager maps JWT claims from the external authorization server:
 
 | Configuration | Description | Common Values |
 |---------------|-------------|---------------|
@@ -101,7 +101,7 @@ Configure the certificate settings for JWT token validation:
 | Configuration | Description |
 |---------------|-------------|
 | PEM | Upload or paste the public certificate in PEM format for token signature validation. |
-| JWKS | Provide the JWKS endpoint URL. WSO2 API Manager will automatically fetch the public keys for signature validation. |
+| JWKS | Provide the JWKS endpoint URL. Choreo API Manager will automatically fetch the public keys for signature validation. |
 
 ### Token Validation Method
 
@@ -169,4 +169,4 @@ Use the token endpoint of your external authorization server to generate an acce
 
 ### Invoke the API
 
-Use the obtained access token to invoke the API through the WSO2 API Gateway.
+Use the obtained access token to invoke the API through the API Gateway.

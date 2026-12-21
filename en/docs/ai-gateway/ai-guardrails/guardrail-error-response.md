@@ -1,6 +1,6 @@
 # Guardrail Error Response
 
-When a **guardrail policy intervenes** due to violations of organizational safety, security, or compliance standards downstream systems must be notified **clearly and reliably**. To enable this, **AI Guardrails in WSO2 AI Gateway emit structured error responses**, allowing applications to observe, react, and recover appropriately.
+When a **guardrail policy intervenes** due to violations of organizational safety, security, or compliance standards downstream systems must be notified **clearly and reliably**. To enable this, **AI Guardrails in AI Gateway emit structured error responses**, allowing applications to observe, react, and recover appropriately.
 
 ## Why Guardrail Error Responses Matter
 
@@ -14,7 +14,7 @@ By **standardizing** how interventions are communicated, API developers can buil
 
 ## Default Guardrail Error Response
 
-When a policy is violated, WSO2 AI Gateway returns an `HTTP 446` response with the following JSON structure:
+When a policy is violated, AI Gateway returns an `HTTP 446` response with the following JSON structure:
 
 ```json
 {

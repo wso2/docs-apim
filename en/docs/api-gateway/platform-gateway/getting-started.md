@@ -22,7 +22,7 @@ Before you begin, ensure that you have the following:
 
 1. Sign in to the **Admin Portal**.
 2. Go to the **Gateways** section from the left navigation panel.
-3. In the **WSO2 Gateways** section, click **Add WSO2 Gateways**.
+3. In the **Gateways** section, click **Add Gateways**.
 
     ![Gateway List Empty](../../assets/img/api-gateway/platform-gateway/gateway-list-empty.png)
 

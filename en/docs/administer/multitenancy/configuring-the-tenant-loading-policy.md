@@ -1,9 +1,9 @@
 # Configuring the Tenant Loading Policy
 
-In WSO2 products based on Carbon 4.4.0 or later versions, you have the option of setting the required tenant loading policy by enabling either **Lazy Loading** or **Eager Loading** of tenants.
+In Choreo Labs products based on Carbon 4.4.0 or later versions, you have the option of setting the required tenant loading policy by enabling either **Lazy Loading** or **Eager Loading** of tenants.
 
 !!! note
-    By default, **Lazy Loading** is enabled for tenants in all WSO2 products.
+    By default, **Lazy Loading** is enabled for tenants in all Choreo Labs products.
 
 
 First, read the following descriptions to understand how Lazy loading and Eager loading work:
@@ -23,7 +23,7 @@ Now, see the instructions given below to configure the required tenant loading p
 
 ### Configuring Lazy Loading
 
-As explained above, Lazy Loading (for tenants) is enabled as the loading policy in WSO2 products, by default. 
+As explained above, Lazy Loading (for tenants) is enabled as the loading policy in Choreo Labs products, by default. 
 
 #### Configuring the tenant unloading time (for Lazy Loading)
 

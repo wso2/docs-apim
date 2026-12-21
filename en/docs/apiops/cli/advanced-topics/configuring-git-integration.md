@@ -1,6 +1,6 @@
 #  Configuring Git Integration
 
-**WSO2 API Controller (apictl)** natively supports identifying APIs or any other types of projects in a Git repository and seamlessly deploying the changes of the projects to a given WSO2 API Manager (WSO2 API-M) environment. This topic is regarding some of the configurations that you can use to optimize the Git integration functionality.
+The **API Controller command-line tool (`apictl`)** natively supports identifying APIs or any other types of projects in a Git repository and seamlessly deploying the changes of the projects to a given Choreo API Manager (Choreo API-M) environment. This topic is regarding some of the configurations that you can use to optimize the Git integration functionality.
 
 ## Enabling project deletion via Git integration
 
@@ -95,4 +95,4 @@ apictl set --vcs-config-path <full-path-to-store-vcs_config.yaml>
 By setting the above, `apictl vcs deploy` command will create the `vcs_config.yaml` if it is not available in the specified path and reuse it for the succeeding commands.
 
 !!! info
-    - To learn about using apictl to deploy API Projects using a Git repository to different environments, refer the section [CI/CD with WSO2 API Manager]({{base_path}}/install-and-setup/setup/api-controller/ci-cd-with-wso2-api-management/).
+    - To learn about using apictl to deploy API Projects using a Git repository to different environments, refer the section [CI/CD with Choreo API Manager]({{base_path}}/install-and-setup/setup/api-controller/ci-cd-with-wso2-api-management/).

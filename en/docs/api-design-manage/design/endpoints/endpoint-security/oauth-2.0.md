@@ -1,6 +1,6 @@
 # Secure Endpoint with OAuth 2.0
 
-A secured endpoint is when you have access-protected resources. WSO2 API Manager supports Basic Authentication, Digest Authentication, and OAuth 2.0. They differ on how the credentials are communicated and how access is granted by the backend server.
+A secured endpoint is when you have access-protected resources. Choreo API Manager supports Basic Authentication, Digest Authentication, and OAuth 2.0. They differ on how the credentials are communicated and how access is granted by the backend server.
 
 OAuth 2.0 is the industry-standard delegation protocol for authorization and focuses on client developer simplicity while providing specific authorization flows for applications. In other words, OAuth 2.0 enables an application to obtain limited access to an HTTP service, without actually revealing a resource owner's long-term credentials or identity.
 
@@ -14,11 +14,11 @@ The OAuth 2.0 Authorization Framework specification declares 4 grant-types to ob
 
 2. Resource Owner Password
 
-## Securing an endpoint with OAuth 2.0 in WSO2 API Manager
+## Securing an endpoint with OAuth 2.0 in Choreo API Manager
 
 When you [create an API]({{base_path}}/api-design-manage/design/create-api/create-rest-api/create-a-rest-api) using the API Publisher, you can specify the production and sandbox endpoints of the API backend implementation via the **Endpoints** page.
 
-Follow the instructions below to use OAuth 2.0 as the endpoint authorization type when using a secured endpoint and allow WSO2 API Manager to communicate with the backend to retrieve access tokens on behalf of the API.
+Follow the instructions below to use OAuth 2.0 as the endpoint authorization type when using a secured endpoint and allow Choreo API Manager to communicate with the backend to retrieve access tokens on behalf of the API.
 
 1. Click **Endpoints** in API Publisher.
 
@@ -80,9 +80,9 @@ Follow the instructions below to use OAuth 2.0 as the endpoint authorization typ
 
 ## Using a Redis Server to handle access token caching instead of the default in-memory cache
 
-OAuth 2.0 Endpoint Security in WSO2 API Manager allows you to use a remote Redis Server as a cache to store access tokens and other relevant properties instead of the default in-memory cache. This step is **highly-recommended** when your WSO2 API Manager deployment includes multiple API Gateways, in order to allow the sharing of access tokens and other relevant properties between API Gateways and prevent the irregular syncing of access tokens.
+OAuth 2.0 Endpoint Security in Choreo API Manager allows you to use a remote Redis Server as a cache to store access tokens and other relevant properties instead of the default in-memory cache. This step is **highly-recommended** when your Choreo API Manager deployment includes multiple API Gateways, in order to allow the sharing of access tokens and other relevant properties between API Gateways and prevent the irregular syncing of access tokens.
 
-Follow the instructions below to point WSO2 API Manager to a remote Redis Server that you can use as a Cache for OAuth 2.0 Endpoint Security token management:
+Follow the instructions below to point Choreo API Manager to a remote Redis Server that you can use as a Cache for OAuth 2.0 Endpoint Security token management:
 
 ### Unauthenticated Redis Server
 
@@ -132,7 +132,7 @@ If you are using an authenticated Redis server, you should add the following con
 
 ## Configuring OAuth token management behavior
 
-By default, WSO2 API Manager handles OAuth access token management at the Gateway (Synapse) level. The Gateway is configured to automatically retry requests when the backend responds with an Unauthorized HTTP status code (401). Upon receiving such a response, the Gateway obtains a new access token from the OAuth authorization server and retries the backend request with the refreshed token.
+By default, Choreo API Manager handles OAuth access token management at the Gateway (Synapse) level. The Gateway is configured to automatically retry requests when the backend responds with an Unauthorized HTTP status code (401). Upon receiving such a response, the Gateway obtains a new access token from the OAuth authorization server and retries the backend request with the refreshed token.
 
 If you want to change this behavior and manage access tokens at the Control Plane instead, you can configure the following settings in the `<API-M_HOME>/repository/conf/deployment.toml` file:
 

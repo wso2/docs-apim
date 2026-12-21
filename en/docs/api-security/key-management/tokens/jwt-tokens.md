@@ -2,7 +2,7 @@
 
 JSON Web Token (JWT) is an open standard of transmitting information securely between two parties. As the tokens are digitally signed, the information is secured. The authentication and authorization process uses JWT access tokens. It is ideal to use JWT access tokens as API credentials because JWT access tokens can carry claims (data) that are used in order to authenticate and authorize requests.
 
-WSO2 API Manager supports the use of self-contained and signed JWT formatted OAuth2.0 access tokens as API credentials. Therefore, you can use JWT formatted OAuth2.0 access tokens to authenticate any API that is secured using the OAuth2 security scheme. The App Developer can create an application via the Developer Portal, in WSO2 API Manager, in order to subscribe to an API. The applications in WSO2 API Manager use self-contained signed JWT formatted access tokens.
+Choreo API Manager supports the use of self-contained and signed JWT formatted OAuth2.0 access tokens as API credentials. Therefore, you can use JWT formatted OAuth2.0 access tokens to authenticate any API that is secured using the OAuth2 security scheme. The App Developer can create an application via the Developer Portal, in Choreo API Manager, in order to subscribe to an API. The applications in Choreo API Manager use self-contained signed JWT formatted access tokens.
 
 The gateway itself validates the API requests that are authenticated using the JWT access tokens.
 
@@ -70,7 +70,7 @@ The following are the mandatory attributes that are required for a JWT access to
 
 ## Using JWT access tokens
 
-Follow the instructions below to work with JWT Authentication in WSO2 API Manager.
+Follow the instructions below to work with JWT Authentication in Choreo API Manager.
 
 ### Step 1 - Access the Developer Portal
 
@@ -206,7 +206,7 @@ Follow the instructions below to import the public certificate into the client t
 
 1. Navigate to the `<API-M_HOME>/repository/resources/security/` directory.
 
-2. Run the following command to export the public certificate from WSO2 API Manager's key store (`wso2carbon.jks`). 
+2. Run the following command to export the public certificate from Choreo API Manager's key store (`wso2carbon.jks`). 
 
     `keytool -export -alias wso2carbon -file wso2.crt -keystore wso2carbon.jks`
 
@@ -289,11 +289,11 @@ By default, the claim mapping is done in a one-to-one manner. But, if the mappin
 
 ### Scope validation
 
-By default, the WSO2 API Manager validates the scopes coming in the `scope` claim of the JWT. If the JWT contains the scopes in a different claim, users can map that claim into the `scope` claim as per [JWT claim transformation](#jwt-claim-transformation) section.
+By default, the Choreo API Manager validates the scopes coming in the `scope` claim of the JWT. If the JWT contains the scopes in a different claim, users can map that claim into the `scope` claim as per [JWT claim transformation](#jwt-claim-transformation) section.
 
 ### Audience validation
 
-APIs published on WSO2 API Gateway can also be secured using the audience (`aud`) claim in JWT access tokens. This method is particularly useful when APIs are shared across multiple clients or services, and you want to ensure that each token is issued for a specific intended audience. 
+APIs published on API Gateway can also be secured using the audience (`aud`) claim in JWT access tokens. This method is particularly useful when APIs are shared across multiple clients or services, and you want to ensure that each token is issued for a specific intended audience. 
 
 When a client application invokes an API that is secured with audience validation, it must include a valid JWT access token with the correct audience. If the audience claim in the JWT does not match the expected audience of the API, the request will be denied.
 

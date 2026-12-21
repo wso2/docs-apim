@@ -1,10 +1,10 @@
-# Setup WSO2 Identity Server as a Federated Authenticator
+# Setup Choreo Identity Server as a Federated Authenticator
 
-WSO2 Identity Server 7.1.0 includes B2B organization support. The following instructions detail how to configure it as a federated authenticator for WSO2 API Manager.
+Choreo Identity Server 7.1.0 includes B2B organization support. The following instructions detail how to configure it as a federated authenticator for Choreo API Manager.
 
-## Configure WSO2 Identity Server
+## Configure Choreo Identity Server
 
-1. Download [WSO2 Identity Server 7.1.0](https://wso2.com/identity-server/).
+1. Download [Choreo Identity Server 7.1.0](https://wso2.com/identity-server/).
 2. Add the following configuration to the `<IS7_HOME>/repository/conf/deployment.toml` file.
     ```toml
     [oauth]
@@ -24,7 +24,7 @@ WSO2 Identity Server 7.1.0 includes B2B organization support. The following inst
     [role_mgt]
     allow_system_prefix_for_role = true
     ```
-3. Start WSO2 Identity Server with a port offset. Port offset is required only if you are running both API-M and IS 7.x in the same JVM.
+3. Start Choreo Identity Server with a port offset. Port offset is required only if you are running both API-M and IS 7.x in the same JVM.
 
     `sh wso2server.sh -DportOffset=1`
 

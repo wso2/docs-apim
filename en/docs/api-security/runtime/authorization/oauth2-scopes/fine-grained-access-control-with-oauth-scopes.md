@@ -6,7 +6,7 @@ For example, there can be requirements such as restricting the access to a given
 
 ## Shared Scopes
 
-In WSO2 API-M, an OAuth scope can be created before the API is created and shared across multiple APIs of the same tenant. The API-M Publisher portal provides a scope management UI to view, create, edit and delete these shared scopes. 
+In Choreo API-M, an OAuth scope can be created before the API is created and shared across multiple APIs of the same tenant. The API-M Publisher portal provides a scope management UI to view, create, edit and delete these shared scopes. 
 
 !!! info
      Shared scopes can be viewed by any Publisher portal user with a role associated with `apim:api_view` Publisher 
@@ -86,7 +86,7 @@ A shared scope has to be applied to a resource, in order to restrict the access 
 
 ## Local Scopes 
 
-In WSO2 API-M, API developers can also create OAuth scopes during the API creation time and attach them locally to the API. These scopes are local and unique to the relevant API. 
+In Choreo API-M, API developers can also create OAuth scopes during the API creation time and attach them locally to the API. These scopes are local and unique to the relevant API. 
 
 ### Creating a Local Scope
 
@@ -232,7 +232,7 @@ When a scope is attached to an API resource, access to it gets restricted based 
 5. If the user has the roles specified in the scope, the access token will be issued with the requested scope. Otherwise, only the default scopes will be returned with the access token.            
 
     ??? info
-        By default in WSO2 API-M, if no scopes are requested or if none of requested scopes are allowed, the token will be issued with `default` scope.    
+        By default in Choreo API-M, if no scopes are requested or if none of requested scopes are allowed, the token will be issued with `default` scope.    
 
      <a href="{{base_path}}/assets/img/learn/api-security/oauth2/oauth2-scopes/token-scopes-output.png" ><img src="{{base_path}}/assets/img/learn/api-security/oauth2/oauth2-scopes/token-scopes-output.png" alt="Token Scopes" 
           title="Token Scopes" width="60%" /></a>

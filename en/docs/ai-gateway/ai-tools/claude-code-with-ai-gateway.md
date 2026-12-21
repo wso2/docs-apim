@@ -1,10 +1,10 @@
 # Configuring Claude Code with AI Gateway
 
-It is possible to proxy Anthropic AI API calls through WSO2 API Manager using the AI Gateway, enabling tools such as Claude Code to access Anthropic services through the AI Gateway.
+It is possible to proxy Anthropic AI API calls through Choreo API Manager using the AI Gateway, enabling tools such as Claude Code to access Anthropic services through the AI Gateway.
 
 By routing requests through the AI Gateway instead of invoking Anthropic directly, you can apply security, traffic control, and governance policies such as guardrails, rate limiting, and monitoring. The Gateway acts as an intermediary, forwarding requests from Claude Code to Anthropic while enforcing these controls.
 
-This document provides step-by-step instructions for proxying Anthropic AI API calls through WSO2 API Manager.
+This document provides step-by-step instructions for proxying Anthropic AI API calls through Choreo API Manager.
 
 ## Prerequisites
 
@@ -15,10 +15,10 @@ Before continuing with the setup, make sure you have the following:
 
 ---
 
-## Step 1: Deploy the Anthropic AI API in WSO2 API Manager
+## Step 1: Deploy the Anthropic AI API in Choreo API Manager
 
 1. **Log in to the Publisher Portal.**  
-    Navigate to the WSO2 API Manager Publisher portal:  
+    Navigate to the Choreo API Manager Publisher portal:  
     `https://<APIM-HOST>:<APIM-PORT>/publisher`
 
 2. **Create a New AI API.**  
@@ -36,10 +36,10 @@ Before continuing with the setup, make sure you have the following:
 
 ---
 
-## Step 2: Obtain an API Key from WSO2 API Manager
+## Step 2: Obtain an API Key from Choreo API Manager
 
 1. **Log in to the Developer Portal.** 
-    Navigate to the WSO2 API Manager Developer portal:  
+    Navigate to the Choreo API Manager Developer portal:  
     `https://<APIM-HOST>:<APIM-PORT>/devportal`
 
 2. Select the Anthropic AI API you just published.
@@ -96,7 +96,7 @@ If the Gateway uses a self-signed certificate, Claude Code may fail to connect d
 For more information, visit the [Claude Code Official Documentation](https://code.claude.com/docs/en/troubleshoot-install#tls-or-ssl-connection-errors)
 
 !!! note
-    This is commonly required when testing with a locally running WSO2 API Manager Gateway.
+    This is commonly required when testing with a locally running Choreo API Manager Gateway.
 
 To bypass SSL certificate validation during testing, run:
 
@@ -114,7 +114,7 @@ Start Claude Code:
 claude
 ```
 
-Requests will now be routed through the WSO2 API Manager AI Gateway.
+Requests will now be routed through the Choreo API Manager AI Gateway.
 
 ---
 
@@ -122,21 +122,21 @@ Requests will now be routed through the WSO2 API Manager AI Gateway.
 
 ### View API Analytics and Insights
 
-By routing Claude Code requests through the WSO2 API Manager AI Gateway, you automatically gain access to built-in analytics and reporting capabilities.
+By routing Claude Code requests through the Choreo API Manager AI Gateway, you automatically gain access to built-in analytics and reporting capabilities.
 
-WSO2 provides integrated analytics, powered by Moesif, and also supports integration with external tools such as the ELK stack (**Elasticsearch**, **Logstash**, **Kibana**) and Choreo Analytics.
+Choreo API Manager provides integrated analytics, powered by Moesif, and also supports integration with external tools such as the ELK stack (**Elasticsearch**, **Logstash**, **Kibana**) and Choreo Analytics.
 
 For example, an admin could view the token usage by users and applications to identify overuse of the AI Agents.
 
 [![analytics token usage example]({{base_path}}/assets/img/llm-gateway/analytics-token-usage-example.png)]({{base_path}}/assets/img/llm-gateway/analytics-token-usage-example.png)
 
-For more information on Analytics, refer to the official [WSO2 API Manager Documentation](https://apim.docs.wso2.com/en/latest/monitoring/api-analytics/analytics-overview/)
+For more information on Analytics, refer to the official [Choreo API Manager Documentation](https://apim.docs.wso2.com/en/latest/monitoring/api-analytics/analytics-overview/)
 
 ---
 
-### Implement WSO2 AI Gateway Guardrails for Enhanced Control
+### Implement AI Gateway Guardrails for Enhanced Control
 
-WSO2 API Manager AI Gateway guardrails enable granular control over the data exchanged between Claude Code and the Anthropic API.
+Choreo API Manager AI Gateway guardrails enable granular control over the data exchanged between Claude Code and the Anthropic API.
 
 By applying guardrails, you can enforce security and compliance policies such as:
 
@@ -148,13 +148,13 @@ For example, a **PII Masking Regex Guardrail** can be configured in the request 
 
 [![claude code guardrail example]({{base_path}}/assets/img/llm-gateway/claude-code-guardrail-redacted-example.png)]({{base_path}}/assets/img/llm-gateway/claude-code-guardrail-redacted-example.png)
 
-For more information on AI Guardrails, refer to the official [WSO2 API Manager Documentation](https://apim.docs.wso2.com/en/latest/ai-gateway/ai-guardrails/overview/)
+For more information on AI Guardrails, refer to the official [Choreo API Manager Documentation](https://apim.docs.wso2.com/en/latest/ai-gateway/ai-guardrails/overview/)
 
 ---
 
 ### Rate limiting at AI Gateway
 
-WSO2 API Manager AI Gateway supports request-based and token-based rate limiting for AI APIs. This allows you to control Claude Code usage when requests are routed through the Gateway.
+Choreo API Manager AI Gateway supports request-based and token-based rate limiting for AI APIs. This allows you to control Claude Code usage when requests are routed through the Gateway.
 
 For example, you can create an AI subscription policy with a limited request count or total token count, and apply it when subscribing to the Anthropic AI API. Once Claude Code invokes the API through that subscription, the Gateway enforces the selected quota automatically. If the configured limit is exceeded, subsequent requests are throttled until the quota resets.
 
@@ -162,11 +162,11 @@ This helps control token consumption and avoid unexpected costs.
 
 [![claude code rate limit example]({{base_path}}/assets/img/llm-gateway/claude-code-rate-limit-example.png)]({{base_path}}/assets/img/llm-gateway/claude-code-rate-limit.png)
 
-For more information on Rate Limiting, refer to the official [WSO2 API Manager documentation](https://apim.docs.wso2.com/en/latest/ai-gateway/rate-limiting/)
+For more information on Rate Limiting, refer to the official [Choreo API Manager documentation](https://apim.docs.wso2.com/en/latest/ai-gateway/rate-limiting/)
 
 ### Prompt Decorator
 
-WSO2 API Manager AI Gateway supports Prompt Decorators, which allow you to modify or enrich prompts before they are sent to the backend AI provider. This is useful for enforcing consistent instructions, adding system-level context, or guiding model behavior without requiring changes in the client application.
+Choreo API Manager AI Gateway supports Prompt Decorators, which allow you to modify or enrich prompts before they are sent to the backend AI provider. This is useful for enforcing consistent instructions, adding system-level context, or guiding model behavior without requiring changes in the client application.
 
 As a simple example, you can configure a Prompt Decorator in the request flow to prepend a system instruction to all incoming prompts.
 
@@ -179,4 +179,4 @@ The following screenshot shows Claude Code responding to that same prompt with a
 [![claude code prompt decorator example]({{base_path}}/assets/img/llm-gateway/claude-code-prompt-decorator-example-2.png)]({{base_path}}/assets/img/llm-gateway/claude-code-prompt-decorator-example-2.png)
 
 
-For more information on Prompt Management, refer to the official [WSO2 API Manager documentation](https://apim.docs.wso2.com/en/latest/ai-gateway/prompt-management/overview/)
+For more information on Prompt Management, refer to the official [Choreo API Manager documentation](https://apim.docs.wso2.com/en/latest/ai-gateway/prompt-management/overview/)

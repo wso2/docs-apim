@@ -68,7 +68,7 @@ Let's see how to add a comment and how to reply to a comment:
 ## Share API link on social media
 
 !!! note
-    WSO2 API Manager generates sharable links for Facebook, Twitter, and Reddit out-of-the-box. However, the API sharing options for Facebook, Twitter, and Reddit will appear in the Developer Portal only if the administrator has [enabled this sharing feature.]({{base_path}}/manage-apis/design/api-collaborations/enable-social-media-interaction/#enable-sharing-api-links-on-social-media)
+    Choreo API Manager generates sharable links for Facebook, Twitter, and Reddit out-of-the-box. However, the API sharing options for Facebook, Twitter, and Reddit will appear in the Developer Portal only if the administrator has [enabled this sharing feature.]({{base_path}}/manage-apis/design/api-collaborations/enable-social-media-interaction/#enable-sharing-api-links-on-social-media)
 
 1.  Sign in to the Developer Portal.
 

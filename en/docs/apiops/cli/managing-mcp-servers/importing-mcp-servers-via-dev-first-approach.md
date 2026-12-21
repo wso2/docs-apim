@@ -1,13 +1,13 @@
 # Importing MCP Servers Via Dev First Approach
 
-**WSO2 API Controller (apictl)** allows you to create and deploy MCP (Model Context Protocol) Servers without using the Publisher Portal of the WSO2 API Manager (WSO2 API-M). You can use this feature to create an MCP Server **using an existing MCP specification** and then deploy it to the desired WSO2 API-M environment.
+The **API Controller command-line tool (`apictl`)** allows you to create and deploy MCP (Model Context Protocol) Servers without using the Publisher Portal of the Choreo API Manager (Choreo API-M). You can use this feature to create an MCP Server **using an existing MCP specification** and then deploy it to the desired Choreo API-M environment.
 
 !!! info
     **Before you begin** 
 
     -   Make sure that the apictl is downloaded and initialized, if not, follow the steps in [Download and Initialize the apictl]({{base_path}}/install-and-setup/setup/api-controller/getting-started-with-wso2-api-controller/#download-and-initialize-the-apictl).
 
-    -   Make sure you already have added an environment using the apictl for the WSO2 API-M environment you plan to import the MCP Server to. 
+    -   Make sure you already have added an environment using the apictl for the Choreo API-M environment you plan to import the MCP Server to. 
 
         If not, follow the steps in [Add an Environment]({{base_path}}/install-and-setup/setup//api-controller/getting-started-with-wso2-api-controller#add-an-environment).
 
@@ -76,7 +76,7 @@ You can import the MCP Server to an environment using any of the following comma
     !!! note
         **Changes to the import command with the revision support for MCP Servers**  
         
-        - From WSO2 API-M 4.0.0 onwards, you have to create a new revision in order to deploy an MCP Server in a Gateway environment and 
+        - From Choreo API-M 4.0.0 onwards, you have to create a new revision in order to deploy an MCP Server in a Gateway environment and 
             **only a revision can be deployed in a Gateway environment**. 
         - With the import command of the apictl, if the MCP Server project has specified the deployment environments, the import 
             will first **update the current MCP Server**.

@@ -1,6 +1,6 @@
 # Configuring Transport Level Security
 
-Given below are the various transport-level security configurations that are required for WSO2 API Manager. See the following topics for instructions.
+Given below are the various transport-level security configurations that are required for Choreo API Manager. See the following topics for instructions.
 
 -   [Disabling weak ciphers](#disabling-weak-ciphers)
 -   [Changing the server name in HTTP response headers](#changing-the-server-name-in-http-response-headers)
@@ -80,7 +80,7 @@ To prevent these types of security attacks, it is encouraged to disable the weak
 
 ## Changing the server name in HTTP response headers
 
-By default, all WSO2 products pass "WSO2 Carbon Server" as the server value in HTTP headers when sending HTTP responses. This means that information about the WSO2 product stack will be exposed through HTTP responses. It is recommended to change this by configuring the server name in the `deployment.toml` file.
+By default, all Choreo Labs products pass "WSO2 Carbon Server" as the server value in HTTP headers when sending HTTP responses. This means that information about the product stack will be exposed through HTTP responses. It is recommended to change this by configuring the server name in the `deployment.toml` file.
 
 1.  Open the `<PRODUCT_HOME>/repository/conf/deployment.toml` file.
 2.  Add a new server name using the `server` property (under the relevant Tomcat connector configuration):
@@ -164,4 +164,4 @@ ResponseHeaderFilter com.sample.tomcat.filter.ResponseHeaderFilter Content-Secur
 
 ## What's Next?
 
-See the [Security Guidelines for Production Deployment]({{base_path}}/install-and-setup/setup/deployment-best-practices/security-guidelines-for-production-deployment) for the full list of security-related recommendations for WSO2 API Manager.
+See the [Security Guidelines for Production Deployment]({{base_path}}/install-and-setup/setup/deployment-best-practices/security-guidelines-for-production-deployment) for the full list of security-related recommendations for Choreo API Manager.

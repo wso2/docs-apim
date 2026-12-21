@@ -153,7 +153,7 @@ Create measures for the following attributes to enable numerical analysis and ag
 | `requestMediationLatency` | Integer | Milliseconds | Time taken by API Manager to process the request | Measured during request flow mediation (authentication, rate limiting, transformations, etc.) |
 | `targetResponseCode` | Integer | None | HTTP response code returned by the backend service | Raw HTTP status code from backend (200, 404, 500, etc.) |
 | `proxyResponseCode` | Integer | None | HTTP response code returned by API Manager to client | Final HTTP status code sent to client (may differ from backend if transformed) |
-| `errorCode` | Integer | None | Internal error code for faults | WSO2-specific error codes for different types of failures |
+| `errorCode` | Integer | None | Internal error code for faults | Choreo API Manager-specific error codes for different types of failures |
 
 #### Step 2.4 - Import Dashboards
 

@@ -139,7 +139,7 @@ When requests to an API should be permitted from only a set of known/trusted IPs
 
 ### Creating the Advanced Rate Limit Policy for Allowed IPs
 
-1.  Login to the Admin Portal of WSO2 API Manager (https://&lt;ip\_address&gt;:9443/admin).
+1.  Login to the Admin Portal of Choreo API Manager (https://&lt;ip\_address&gt;:9443/admin).
 2.  Under the **Rate Limiting Policies** tab, navigate to **Advanced Policies.**
 3.  Click **Add New Policy** to add a new Rate Limit tier.
 

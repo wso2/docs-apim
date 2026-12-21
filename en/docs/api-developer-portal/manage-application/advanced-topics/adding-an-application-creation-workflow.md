@@ -13,7 +13,7 @@ Example usecase:
 
 First enable the approve workflow executor for application creation.
 
-1.  Sign in to WSO2 API-M Management Console (`https://<Server-Host>:9443/carbon`).
+1.  Sign in to Choreo API-M Management Console (`https://<Server-Host>:9443/carbon`).
 
 2. Click **Main** --> **Registry** --> **Browse**.
 
@@ -59,6 +59,6 @@ First enable the approve workflow executor for application creation.
      
     ![Approve tasks]({{base_path}}/assets/img/learn/application-creation-pending-request.png)
 
-6.  Go back to the **Applications** page in the WSO2 Developer Portal and see the created application.
+6.  Go back to the **Applications** page in the Developer Portal and see the created application.
 
     Check whether the status is updated to **ACTIVE** or **REJECTED**.

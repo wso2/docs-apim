@@ -8,7 +8,7 @@ This is a tutorial that is part of a series and can be used as a standalone tuto
 
 Quantis allows random users to access their APIs. Since they have now enabled the Developer Portal for external users to register to their system, they now expect the developer community to interact with them on building their own applications using their services. Quantis wants to provide a place where application developers can communicate with the Quantis API developers with their API related queries. This way application developers and external users can understand more about Quantis APIs and they could have a better developer experience.
 
-WSO2 API Manager Developer Portal provides many features to assist developers to use the APIs published. For example:
+Choreo API Manager Developer Portal provides many features to assist developers to use the APIs published. For example:
 
 - SDK generation for APIs
 - Documentation for APIs

@@ -1,19 +1,19 @@
 # Configure ForgeRock as a Key Manager
 
-WSO2 API Manager has the capability to support multiple Key Managers at the same time. So with the use of connectors, it is capable of supporting any authorization server as a Key Manager. Additionally, WSO2 API Manager is prepacked with an inbuilt resident Key Manager.
+Choreo API Manager has the capability to support multiple Key Managers at the same time. So with the use of connectors, it is capable of supporting any authorization server as a Key Manager. Additionally, Choreo API Manager is prepacked with an inbuilt resident Key Manager.
 
-WSO2 API Manager can connect to ForgeRock out-of-the-box using the [WSO2 API-M ForgeRock Connector](https://github.com/wso2-extensions/apim-km-forgerock).
+Choreo API Manager can connect to ForgeRock out-of-the-box using the [Choreo API-M ForgeRock Connector](https://github.com/wso2-extensions/apim-km-forgerock).
 
 Follow the instructions given below to configure ForgeRock as a third-party Key Manager:
 
 ## Before you begin
 
 - Install ForgeRock.
-- [Download and install WSO2 API Manager]({{base_path}}/install-and-setup/install/installing-the-product/installing-api-m-runtime/).
+- [Download and install Choreo API Manager]({{base_path}}/install-and-setup/install/installing-the-product/installing-api-m-runtime/).
 
 ## Step 1 - Configure ForgeRock
 
-Follow the instructions given below to configure the ForgeRock Authorization Server to work with WSO2 API Manager.
+Follow the instructions given below to configure the ForgeRock Authorization Server to work with Choreo API Manager.
 
 ### Step 1.1 - Configure OAuth 2.0 Provider
 
@@ -166,13 +166,13 @@ Create a static OAuth client as follows so that you can use the OAuth client key
 
 If you want to work with scopes, then you need to assign the relevant scopes to the relevant OAuth clients beforehand.    
 
-## Step 2 - Configure WSO2 API Manager
+## Step 2 - Configure Choreo API Manager
 
-Follow the instructions given below to configure WSO2 API Manager to work with the ForgeRock Authorization Server.
+Follow the instructions given below to configure Choreo API Manager to work with the ForgeRock Authorization Server.
 
-1. [Start WSO2 API Manager]({{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/#starting-the-server).
+1. [Start Choreo API Manager]({{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/#starting-the-server).
 
-     `<API-M_HOME>` refers to the root folder of the extracted WSO2 API-M distribution.
+     `<API-M_HOME>` refers to the root folder of the extracted Choreo API-M distribution.
 
 2. Add a Key Manager.
 

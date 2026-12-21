@@ -12,7 +12,7 @@ Quantis allows external users to access their APIs. To take the full benefit out
 
 ## Step 1: Set up the self-signup workflow
 
-WSO2 API Manager provides extension points to trigger workflow tasks for many operations such as Application creation, subscription creation, user signup, etc. By default, WSO2 API Manager comes with a simple approval workflow. 
+Choreo API Manager provides extension points to trigger workflow tasks for many operations such as Application creation, subscription creation, user signup, etc. By default, Choreo API Manager comes with a simple approval workflow. 
 
 This demo setup already comes with self-signup and signup workflow enabled for the Qantis tenant domain. If you need to check how to configure this check [enabling self-signup]({{base_path}}/reference/customize-product/customizations/customizing-the-developer-portal/enabling-or-disabling-self-signup) and [enabling signup workflow]({{base_path}}/reference/customize-product/customizations/adding-a-user-signup-workflow) documentation. 
 

@@ -23,7 +23,7 @@ When the API subscription update workflow is enabled, when the subscription tier
     The subscription update approval workflow executor is now engaged.
 
 
-3.  Sign in to the WSO2 API Developer Portal (`https://<hostname>:<port>/devportal`) and click **Applications**. Select the application which has the subscriptions you wish to modify.
+3.  Sign in to the API Developer Portal (`https://<hostname>:<port>/devportal`) and click **Applications**. Select the application which has the subscriptions you wish to modify.
 
     [![Applications Overview Tab]({{base_path}}/assets/img/learn/application-overview.png)]({{base_path}}/assets/img/learn/application-overview.png)
 

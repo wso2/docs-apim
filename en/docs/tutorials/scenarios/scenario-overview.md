@@ -1,10 +1,10 @@
 # Scenario Overview
 
-**Union Station** is a major multimodal railway transportation hub. It is one of the busiest stations in the country and serves thousands of passengers a day. The train shed, platforms, and tracks are owned by **GOGO transit**, and they operate the station. Trains are owned by the companies named **Quantis**, **ColTrain**, and **RailCo**. To provide a digital ecosystem, all four companies are planning to develop their day to day business operations with WSO2 technology. These development ranges from providing different kinds of APIs to external/internal users, providing real time notifications, stream data processing, integrating with partners/external systems etc.
+**Union Station** is a major multimodal railway transportation hub. It is one of the busiest stations in the country and serves thousands of passengers a day. The train shed, platforms, and tracks are owned by **GOGO transit**, and they operate the station. Trains are owned by the companies named **Quantis**, **ColTrain**, and **RailCo**. To provide a digital ecosystem, all four companies are planning to develop their day to day business operations with Choreo Labs technology. These development ranges from providing different kinds of APIs to external/internal users, providing real time notifications, stream data processing, integrating with partners/external systems etc.
 
 <img src="{{base_path}}/assets/img/tutorials/scenario-tutorials/scenario-overview.png" alt="Scenario Overview" title="Scenario Overview" width="65%" />
 
-These tutorials will demonstrate how WSO2 technology can be used to cater to their different requirements.
+These tutorials will demonstrate how Choreo Labs technology can be used to cater to their different requirements.
 
 ## Prerequisites
 
@@ -12,11 +12,11 @@ Docker and Docker compose need to be installed. Please refer [https://docs.docke
 
 ## Requirements
 
-- WSO2 Experience : Intermediate
+- Choreo Labs Experience : Intermediate
 - Technologies used : 
-    - WSO2 API Manager 4.1.0 or higher
-    - WSO2 Micro Integrator
-    - WSO2 Streaming Integrator
+    - Choreo API Manager 4.1.0 or higher
+    - Choreo Micro Integrator
+    - Choreo Streaming Integrator
     - Sample backends and clients written in Spring boot and hosted in Tomcat
     - MySQL
 

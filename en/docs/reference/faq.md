@@ -1,26 +1,26 @@
 # FAQ
 
-## About WSO2 API Manager
+## About Choreo API Manager
 
-### What is WSO2 API Manager?
+### What is Choreo API Manager?
 
-WSO2 API Manager is a complete solution for creating, publishing and managing all aspects of an API and its life cycle. For more information, see the [introduction]({{base_path}}/getting-started/overview/).
+Choreo API Manager is a complete solution for creating, publishing and managing all aspects of an API and its life cycle. For more information, see the [introduction]({{base_path}}/getting-started/overview/).
 
 ### What is the open source license of the API Manager?
 
 [Apache Software License Version 2.0](http://www.apache.org/licenses/LICENSE-2.0)
 
-### Is there commercial support available for WSO2 API Manager?
+### Is there commercial support available for Choreo API Manager?
 
-It is completely supported from evaluation to production. For more details, see [WSO2 Support](https://wso2.com/subscription/).
+It is completely supported from evaluation to production. For more details, see [Choreo Labs Support](https://wso2.com/subscription/).
 
 ### What are the default ports opened in the API Manager?
 
-For a list of all default ports available, see [Default Ports of WSO2 Products]({{base_path}}/install-and-setup/setup/reference/default-product-ports/#api-manager).
+For a list of all default ports available, see [Default Product Ports]({{base_path}}/install-and-setup/setup/reference/default-product-ports/#api-manager).
 
-### What are the technologies used underneath WSO2 API Manager?
+### What are the technologies used underneath Choreo API Manager?
 
-The API Manager is built on top of [WSO2 Carbon](https://wso2.com/products/carbon/), an OSGi based components framework for SOA. For more details, see [API Manager components]({{base_path}}/getting-started/key-concepts/).
+The API Manager is built on top of [Choreo Carbon](https://wso2.com/products/carbon/), an OSGi based components framework for SOA. For more details, see [API Manager components]({{base_path}}/getting-started/key-concepts/).
 
 ### Can I get involved in API-M development activities?
 
@@ -30,15 +30,15 @@ Not only are you allowed, but also encouraged. You can start by subscribing to t
 
 The default communication protocol is [Thrift](http://thrift.apache.org/static/files/thrift-20070401.pdf).
 
-### Does WSO2 API-M support HTTP pipelining?
+### Does Choreo API-M support HTTP pipelining?
 
-No, currently WSO2 API-M does not support [HTTP pipelining](https://en.wikipedia.org/wiki/HTTP_pipelining).
+No, currently Choreo API-M does not support [HTTP pipelining](https://en.wikipedia.org/wiki/HTTP_pipelining).
 
 ------------------------------------------------------------------------
 
 ## Installation and start up
 
-### What are the minimum requirements needed to run WSO2 API Manager?
+### What are the minimum requirements needed to run Choreo API Manager?
 
 For a list of system requirements, environment compatibility and required applications, see [Installation Prerequisites]({{base_path}}/install-and-setup/install/installation-prerequisites).
 
@@ -54,7 +54,7 @@ Yes, you can configure the API Manager with multiple user stores. For more detai
 
 Yes, you can extend the management console (default URL is <https://localhost:9443/carbon>) easily by writing a custom UI component and simply deploying the OSGi bundle.
 
-### I don't want some of the features that come with WSO2 API Manager. Can I remove them?
+### I don't want some of the features that come with Choreo API Manager. Can I remove them?
 
 Yes, you can do this using the **Features** menu under the **Configure** menu of the management console (default URL is <https://localhost:9443/carbon>).
 
@@ -68,23 +68,23 @@ The memory allocation settings are stored in the `<API-M_HOME>/bin/api-manager.s
 
 ### What are the different deployment patterns and clustering configurations of the API Manager?
 
-See [Deploying WSO2 API Manager]({{base_path}}/install-and-setup/setup/deployment-patterns/).
+See [Deploying Choreo API Manager]({{base_path}}/install-and-setup/setup/deployment-patterns/).
 
 ### What are the container technologies that are supported in API Manager?
 
 Docker, and Kubernetes are supported.
 
-### Is it recommended to run multiple WSO2 products on a single server?
+### Is it recommended to run multiple Choreo Labs products on a single server?
 
-This is not recommended in a production environment involving multiple transactions. If you want to start several WSO2 products on a single server, you must change their default ports to avoid port conflicts. See [Changing the Default Ports with Offset]({{base_path}}/install-and-setup/setup/deployment-best-practices/changing-the-default-ports-with-offset).
+This is not recommended in a production environment involving multiple transactions. If you want to start several Choreo Labs products on a single server, you must change their default ports to avoid port conflicts. See [Changing the Default Ports with Offset]({{base_path}}/install-and-setup/setup/deployment-best-practices/changing-the-default-ports-with-offset).
 
-### Can I install features of other WSO2 products to the API Manager?
+### Can I install features of other Choreo Labs products to the API Manager?
 
-Yes, you can do this using the management console. The API Manager already has features of WSO2 Identity Server, WSO2 Governance Registry, WSO2 ESB etc. embedded in it. However, if you require more features of a certain product, it is recommended to use a separate instance of it rather than install its features to the API Manager.
+Yes, you can do this using the management console. The API Manager already has features of Choreo Identity Server, Choreo Governance Registry, Choreo ESB etc. embedded in it. However, if you require more features of a certain product, it is recommended to use a separate instance of it rather than install its features to the API Manager.
 
 ### How can I continue to use my email address as the username in a distributed API-M deployment?
 
-To enable using your email (e.g., `admin@wso2.com`) as your username when deploying WSO2 API-M and WSO2 Identity Server (WSO2 IS), while doing master configurations, do the following in the `<API-M_HOME>/repository/conf/deployment toml` file. 
+To enable using your email (e.g., `admin@wso2.com`) as your username when deploying Choreo API-M and Choreo Identity Server (Choreo IS), while doing master configurations, do the following in the `<API-M_HOME>/repository/conf/deployment toml` file. 
 
 ```
 [apim.throttling.jms]
@@ -134,7 +134,7 @@ HttpsProtocols = "TLSv1.2,TLSv1.3"
 
 ### How can I extend the default API Manager server by installing new features?
 
-See [Working with Features](https://docs.wso2.com/display/ADMIN44x/Working+with+Features) in the WSO2 Admin Guide.
+See [Working with Features](https://docs.wso2.com/display/ADMIN44x/Working+with+Features) in the Admin Guide.
 
 ### How can I preserve the CDATA element tag in API responses?
 
@@ -169,7 +169,7 @@ Example:
 
 ### How can I manage authentication centrally in a clustered environment?
 
-You can enable centralized authentication using a WSO2 Identity Server based [security and identity gateway solution](https://wso2.com/whitepapers/wso2-security-and-identity-gateway-solution/), which [enables SSO](https://is.docs.wso2.com/en/latest/learn/configuring-saml2-single-sign-on-across-different-wso2-products/) (Single Sign On) across all the servers.
+You can enable centralized authentication using a Choreo Identity Server based [security and identity gateway solution](https://wso2.com/whitepapers/wso2-security-and-identity-gateway-solution/), which [enables SSO](https://is.docs.wso2.com/en/latest/learn/configuring-saml2-single-sign-on-across-different-wso2-products/) (Single Sign On) across all the servers.
 
 ### How can I manage the API permissions/visibility?
 
@@ -177,7 +177,7 @@ To set visibility of the API only to selected user roles in the server, see [API
 
 ### How can I add security policies (UT, XACML, etc.) for the services?
 
-This should be done in the backend services in the Application Server or WSO2 ESB.
+This should be done in the backend services in the Application Server or Choreo ESB.
 
 ### How can I enable self signup to the Developer Portal ?
 
@@ -189,7 +189,7 @@ To disable the self signup capability, open the API-M management console and cli
 
 ### Is there a way to lock a user's account after a certain number of failed login attempts to the Developer Portal ?
 
-If your identity provider is WSO2 Identity Server, this facility comes out of the box. If not, install the **Account Recovery and Credentials Management** feature (available under the User Management category) to the API Manager and configure it. For more information, see [User Account Locking and Account Disabling](https://is.docs.wso2.com/en/5.10.0/learn/user-account-locking-and-account-disabling/) in the Identity Server documentation. For more information on installing features, see [Working with features](https://docs.wso2.com/display/ADMIN44x/Installing+Features+using+pom+Files) in the Admin Guide.
+If your identity provider is Choreo Identity Server, this facility comes out of the box. If not, install the **Account Recovery and Credentials Management** feature (available under the User Management category) to the API Manager and configure it. For more information, see [User Account Locking and Account Disabling](https://is.docs.wso2.com/en/5.10.0/learn/user-account-locking-and-account-disabling/) in the Identity Server documentation. For more information on installing features, see [Working with features](https://docs.wso2.com/display/ADMIN44x/Installing+Features+using+pom+Files) in the Admin Guide.
 
 ### How do I change the default admin password?
 
@@ -250,7 +250,7 @@ password = "<![CDATA[your-password]]>"
 
 ### How can I protect my product server from security attacks caused by weak ciphers?
 
-You can protect your server from attacks such as the Logjam attack (Man-in-the-Middle attack) by disabling weak ciphers. For more details, see [Disable weak ciphers]({{base}}/install-and-setup/setup/security/configuring-transport-level-security/#disabling-weak-ciphers) in the WSO2 Admin Guide.
+You can protect your server from attacks such as the Logjam attack (Man-in-the-Middle attack) by disabling weak ciphers. For more details, see [Disable weak ciphers]({{base}}/install-and-setup/setup/security/configuring-transport-level-security/#disabling-weak-ciphers) in the Admin Guide.
 
 ### How can I distinguish between expired and invalid tokens in an authentication failure scenario?
 
@@ -292,9 +292,9 @@ If you get the following error: `org.wso2.carbon.server.admin.module.handler.Aut
 
 **Reason for occurrence**
 
-The *`javax.net.ssl.SSLException: hostname in certificate didn't match: <ip address> != <localhost>         `* exception is a very common exception that occurs whenever the WSO2 product server is accessed using a different IP address (e.g., `https://10.100.0.77:9443/publisher`) except localhost (e.g., `https://localhost:9443/publisher`).
+The *`javax.net.ssl.SSLException: hostname in certificate didn't match: <ip address> != <localhost>         `* exception is a very common exception that occurs whenever the server is accessed using a different IP address (e.g., `https://10.100.0.77:9443/publisher`) except localhost (e.g., `https://localhost:9443/publisher`).
 
-The reason that the exception occurs is because the self-signed certificate that is shipped with WSO2 products is configured using the hostname as `localhost`, and as a result Apache Shindig does not allow any other HTTP requests that originate from other hostnames/IP addresses other than localhost.
+The reason that the exception occurs is because the self-signed certificate that is shipped with Choreo Labs products is configured using the hostname as `localhost`, and as a result Apache Shindig does not allow any other HTTP requests that originate from other hostnames/IP addresses other than localhost.
 
 **Overcoming the issue**
 
@@ -354,7 +354,7 @@ You have to create and add a certificate for the IP/domain name in order to over
 
 **Step 2 - Configure the SSL KeyStore**
 
-Follow the instructions to configure the WSO2 product with the generated KeyStore:
+Follow the instructions to configure the product with the generated KeyStore:
 
 1.  Copy the generated self-signed keystore, `foo.jks`, which was created in [step 1](#FAQ-Step1-CreateaselfsignedJavaKeyStorefileandincludeyourdomainastheCN), into the `<API-M_HOME>/repository/resources/security` directory.
 2.  Export the public certificate from the keystore and import that certificate to the `client­-truststore.jks` file.
@@ -432,7 +432,7 @@ The Gateway Failures UI error occurs when the `service_url`, `username`, `passwo
 
 ### How can I capture the state of a system?
 
-At the time of an error, you can use a tool called Carbon Dump (`carbondump.sh`) to collect all the necessary data (i.e., heap and thread dumps) from a running WSO2 API Manager instance in order to carryout a head dump and thread stack analysis. For more information on using this tool, see [Capturing the state of the system]({{base_path}}/reference/troubleshooting/admin-troubleshooting-in-production-environments/#capturing-the-state-of-the-system) in the Administration guide.
+At the time of an error, you can use a tool called Carbon Dump (`carbondump.sh`) to collect all the necessary data (i.e., heap and thread dumps) from a running Choreo API Manager instance in order to carryout a head dump and thread stack analysis. For more information on using this tool, see [Capturing the state of the system]({{base_path}}/reference/troubleshooting/admin-troubleshooting-in-production-environments/#capturing-the-state-of-the-system) in the Administration guide.
 
 ### How can I clean up the REG\_LOG table?
 

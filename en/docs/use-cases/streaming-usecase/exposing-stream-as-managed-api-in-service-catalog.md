@@ -1,20 +1,20 @@
 # Exposing a Stream as a Managed API
 
-Managed APIs refer to the APIs that are managed using WSO2 API Manager, namely REST APIs, GraphQL APIs, SOAP APIs, and Streaming APIs. This guide explains how to create a Streaming backend for a [Streaming API]({{base_path}}/manage-apis/design/create-api/create-streaming-api/streaming-api-overview), generate an AsyncAPI definition for the corresponding Streaming API, and then publish the AsyncAPI definition in the WSO2 API Manager Service Catalog. 
+Managed APIs refer to the APIs that are managed using Choreo API Manager, namely REST APIs, GraphQL APIs, SOAP APIs, and Streaming APIs. This guide explains how to create a Streaming backend for a [Streaming API]({{base_path}}/manage-apis/design/create-api/create-streaming-api/streaming-api-overview), generate an AsyncAPI definition for the corresponding Streaming API, and then publish the AsyncAPI definition in the Choreo API Manager Service Catalog. 
 
-This involves enabling the AsyncAPI functionality in the Streaming Integrator component. As a result, when you deploy a Siddhi application with an AsyncAPI definition in the Streaming Integrator server, the Streaming Integrator exposes it as an API in WSO2 API Manager's service catalog.
+This involves enabling the AsyncAPI functionality in the Streaming Integrator component. As a result, when you deploy a Siddhi application with an AsyncAPI definition in the Streaming Integrator server, the Streaming Integrator exposes it as an API in Choreo API Manager's service catalog.
 
 ## Step 1 - Enable publishing to the service catalog
 
 {!includes/streaming/enable-publishing.md!}
    
-## Step 2 - Start Streaming Integrator and WSO2 API Manager
+## Step 2 - Start Streaming Integrator and Choreo API Manager
 
 [Start the Streaming Integrator server](https://apim.docs.wso2.com/en/4.3.0/install-and-setup/install/installing-the-product/running-the-si/#starting-the-si-server) and the [API Manager server]({{base_path}}/install-and-setup/install/installing-the-product/running-the-api-m/) based on the instructions in the install and setup section.
 
 ## Step 3 - Create a Streaming Backend
 
-The Streaming Integrator component in WSO2 API Manager is powered by [Siddhi](https://siddhi.io/). Therefore, you need to create a Siddhi application that has one or more sources, namely of the types `websocket-server`, `webhooks`, or `sse`, as the streaming backend.
+The Streaming Integrator component in Choreo API Manager is powered by [Siddhi](https://siddhi.io/). Therefore, you need to create a Siddhi application that has one or more sources, namely of the types `websocket-server`, `webhooks`, or `sse`, as the streaming backend.
 
 [Create a Siddhi application](https://apim.docs.wso2.com/en/4.3.0/develop/streaming-apps/creating-a-siddhi-application/) with the following Siddhi application configurations.
 
@@ -102,7 +102,7 @@ components:
 
 ## Step 5 - Publish the AsyncAPI definition 
 
-You need to deploy your Streaming backend, which contains the AsycAPI definition, to the Streaming Integrator server in order to export the AsyncAPI definition that you generated to the service catalog in WSO2 API Manager.
+You need to deploy your Streaming backend, which contains the AsycAPI definition, to the Streaming Integrator server in order to export the AsyncAPI definition that you generated to the service catalog in Choreo API Manager.
 
 Follow the instructions below to publish the AsyncAPI definition to the service catalog:
 
@@ -135,7 +135,7 @@ Let's deploy the `AsyncAPIDef` Siddhi application, which is the Streaming backen
   
 ## Step 6 - View the service catalog entry in API Manager
 
-Follow the instructions below to view the service catalog entry in WSO2 API Manager:
+Follow the instructions below to view the service catalog entry in Choreo API Manager:
 
 1. Sign in to the Publisher.
 
@@ -155,4 +155,4 @@ Follow the instructions below to view the service catalog entry in WSO2 API Mana
 
 - [Learn more on the available Streaming APIs]({{base_path}}/manage-apis/design/create-api/create-streaming-api/streaming-api-overview). 
 
-- [Learn how you can use a **third-party Streaming Provider** together with the Streaming Integrator in WSO2 API-M to create a Streaming API](https://apim.docs.wso2.com/en/4.3.0/get-started/streaming-quick-start-guide/).
+- [Learn how you can use a **third-party Streaming Provider** together with the Streaming Integrator in Choreo API-M to create a Streaming API](https://apim.docs.wso2.com/en/4.3.0/get-started/streaming-quick-start-guide/).

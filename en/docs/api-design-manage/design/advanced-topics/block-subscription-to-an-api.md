@@ -31,9 +31,9 @@ Blocking can be done at two levels:
   </html>
 
 1.  Create two APIs.
-     1.  Sign in to WSO2 API Publisher.
+     1.  Sign in to API Publisher.
 
-     2.  Create two APIs and publish them to WSO2 API Developer Portal.
+     2.  Create two APIs and publish them to the API Developer Portal.
 
          `https://<hostname>:9443/devportal` 
 
@@ -49,7 +49,7 @@ Blocking can be done at two levels:
          [![Block subscription for two APIs]({{base_path}}/assets/img/learn/two-apis-for-block-subscription.png)]({{base_path}}/assets/img/learn/two-apis-for-block-subscription.png)
 
 2.  Subscribe to both the APIs.
-     1.  Sign in to WSO2 API Developer Portal and click **APIs**.
+     1.  Sign in to the API Developer Portal and click **APIs**.
 
          Note that the two APIs are visible in the APIs page.
 

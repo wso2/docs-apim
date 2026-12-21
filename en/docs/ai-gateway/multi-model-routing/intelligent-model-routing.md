@@ -1,6 +1,6 @@
 # Intelligent Model Routing
 
-Intelligent Model Routing is an LLM-powered routing policy for WSO2 API Manager that directs AI requests to specific models based on the meaning and intent of the user's input, as determined by a configured LLM classifier. Unlike [Semantic Routing](semantic-model-routing.md), which uses vector embeddings and utterance similarity, Intelligent Model Routing asks an LLM to read each incoming request and classify it into one of your predefined routing rules — making it effective even for short, keyword-style queries.
+Intelligent Model Routing is an LLM-powered routing policy for Choreo API Manager that directs AI requests to specific models based on the meaning and intent of the user's input, as determined by a configured LLM classifier. Unlike [Semantic Routing](semantic-model-routing.md), which uses vector embeddings and utterance similarity, Intelligent Model Routing asks an LLM to read each incoming request and classify it into one of your predefined routing rules — making it effective even for short, keyword-style queries.
 
 You define each rule with a **name** (which can be any label you choose, such as `Weather Information`, `Coding Questions`, or `test123`) and a **context description** that tells the LLM what kinds of requests belong to that rule. The LLM then classifies each incoming request against those descriptions and routes to the matching model.
 

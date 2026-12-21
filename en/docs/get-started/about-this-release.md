@@ -1,21 +1,21 @@
 # About this Release
 
-WSO2 API Manager is a complete platform for building, integrating, and exposing your digital services as managed APIs in the cloud, on-premise, and hybrid architectures to drive your digital transformation strategy. It comes with a cloud-native, standards-based messaging engine, and an integration framework for integrating APIs, services, data, SaaS, proprietary, and legacy systems and it can also serve streaming-based integrations. The product comes with command-line and developer tools that enable easy design, development, and testing.
+Choreo API Manager is a complete platform for building, integrating, and exposing your digital services as managed APIs in the cloud, on-premise, and hybrid architectures to drive your digital transformation strategy. It comes with a cloud-native, standards-based messaging engine, and an integration framework for integrating APIs, services, data, SaaS, proprietary, and legacy systems and it can also serve streaming-based integrations. The product comes with command-line and developer tools that enable easy design, development, and testing.
 
-**WSO2 API Manager 4.7.0** is the latest **WSO2 API Manager release** and is the successor of **WSO2 API Manager 4.6.0**.
+**Choreo API Manager 4.7.0** is the latest **Choreo API Manager release** and is the successor of **Choreo API Manager 4.6.0**.
 
-For more information on WSO2 API Manager, see the [overview]({{base_path}}/get-started/overview/).
+For more information on Choreo API Manager, see the [overview]({{base_path}}/get-started/overview/).
 
 ## Downloads
 
-<a href="https://wso2.com/api-manager/#"><img src="{{base_path}}/assets/img/get_started/download-apim.png" title="Download WSO2 API Manager" width="25%" alt="Download WSO2 API Manager"/></a>
+<a href="https://wso2.com/api-manager/#"><img src="{{base_path}}/assets/img/get_started/download-apim.png" title="Download Choreo API Manager" width="25%" alt="Download Choreo API Manager"/></a>
 
 ## New Features
 
 
 ??? note "Platform Gateway Integration"
 
-    WSO2 API Manager introduces integration with the Platform Gateway, enabling modern gateway capabilities while allowing APIM to act as the centralized control plane.
+    Choreo API Manager introduces integration with the Platform Gateway, enabling modern gateway capabilities while allowing APIM to act as the centralized control plane.
 
     - **Envoy-based gateway support**: Leverage modern gateway features such as HTTP/2 and HTTP/3 in on-prem deployments.
     - **APIM as control plane**: Manage gateway registration, configuration, API deployments, and policies directly from API Manager.
@@ -25,7 +25,7 @@ For more information on WSO2 API Manager, see the [overview]({{base_path}}/get-s
 
 ??? note "API-Bound API Keys with Enhanced Security and Access Control"
 
-    WSO2 API Manager introduces enhanced API key capabilities with improved visibility, security, and lifecycle control, enabling more fine-grained and secure API access management.
+    Choreo API Manager introduces enhanced API key capabilities with improved visibility, security, and lifecycle control, enabling more fine-grained and secure API access management.
 
     - **API-bound API keys**: Generate API keys scoped to a specific API, preventing misuse across multiple APIs.
     - **Improved access control**: Enforce subscription validation, ensuring API keys are used only with valid subscriptions.
@@ -36,7 +36,7 @@ For more information on WSO2 API Manager, see the [overview]({{base_path}}/get-s
 
 ??? note "Symmetric Encryption Support"
 
-    WSO2 API Manager adopts symmetric key encryption as the default mechanism for securing sensitive data, improving security, performance, and operational simplicity.
+    Choreo API Manager adopts symmetric key encryption as the default mechanism for securing sensitive data, improving security, performance, and operational simplicity.
 
     - **Default symmetric encryption**: Uses AES-256 (GCM mode) for encrypting sensitive data across the platform.
     - **Enhanced security posture**: Provides strong protection for credentials, tokens, and configuration secrets.
@@ -48,7 +48,7 @@ For more information on WSO2 API Manager, see the [overview]({{base_path}}/get-s
 
 ??? note "Support for Multiple Client Secrets in OAuth Applications"
 
-    WSO2 API Manager now supports multiple client secrets per application, enabling improved credential management and enhanced security for OAuth applications.
+    Choreo API Manager now supports multiple client secrets per application, enabling improved credential management and enhanced security for OAuth applications.
 
     - **Multiple client secrets**: Generate and manage multiple consumer secrets for a single application.
     - **Secure handling**: Secrets are displayed only at creation time and masked thereafter for security.
@@ -59,7 +59,7 @@ For more information on WSO2 API Manager, see the [overview]({{base_path}}/get-s
 
 ??? note "AsyncAPI 3.0.x Specification Support"
 
-    WSO2 API Manager introduces support for the AsyncAPI 3.0.x specification, enabling improved modeling and management of event-driven APIs while maintaining backward compatibility with existing definitions.
+    Choreo API Manager introduces support for the AsyncAPI 3.0.x specification, enabling improved modeling and management of event-driven APIs while maintaining backward compatibility with existing definitions.
 
     - **AsyncAPI 3.0.x support**: Create and manage event-driven APIs using the latest AsyncAPI 3.0.x specification.
     - **Backward compatibility**: Import and work with existing AsyncAPI 2.x definitions without disruption.
@@ -69,7 +69,7 @@ For more information on WSO2 API Manager, see the [overview]({{base_path}}/get-s
 
 ??? note "MCP Governance"
 
-    WSO2 APIM introduces governance support for MCP Servers, enabling users to define rulesets for MCP artifacts in addition to REST APIs and Async APIs.
+    Choreo APIM introduces governance support for MCP Servers, enabling users to define rulesets for MCP artifacts in addition to REST APIs and Async APIs.
     
     - Enforce ruleset-attached policies on MCP Servers in either synchronous or asynchronous mode.
 
@@ -77,7 +77,7 @@ For more information on WSO2 API Manager, see the [overview]({{base_path}}/get-s
 
 ??? note "MCP Analytics"
 
-    WSO2 API Manager introduces MCP-aware analytics, enabling deeper visibility into Model Context Protocol (MCP) interactions with structured, protocol-specific insights.
+    Choreo API Manager introduces MCP-aware analytics, enabling deeper visibility into Model Context Protocol (MCP) interactions with structured, protocol-specific insights.
 
     - **Protocol-aware analytics**: Capture MCP-specific data such as JSON-RPC methods, tool usage, and session information.
     - **Tool-level visibility**: Analyze usage patterns, latency, and failure rates of individual MCP tools.
@@ -89,7 +89,7 @@ For more information on WSO2 API Manager, see the [overview]({{base_path}}/get-s
 
 ??? note "Asgardeo Key Manager Support"
 
-    WSO2 API Manager introduces support for integrating Asgardeo as a third-party Key Manager using a dedicated connector.
+    Choreo API Manager introduces support for integrating Asgardeo as a third-party Key Manager using a dedicated connector.
 
     - **Out-of-the-box integration**: Easily connect to Asgardeo using the provided connector.
     - **Scope and role management**: Supports managing scopes and roles through Asgardeo integration.
@@ -98,7 +98,7 @@ For more information on WSO2 API Manager, see the [overview]({{base_path}}/get-s
 
 ??? note "Semantic Tool Filtering Guardrail"
 
-    WSO2 API Manager introduces semantic tool filtering as a guardrail to ensure that only contextually relevant tools are available during AI-driven interactions.
+    Choreo API Manager introduces semantic tool filtering as a guardrail to ensure that only contextually relevant tools are available during AI-driven interactions.
 
     - **Context-aware filtering**: Filters tools based on the semantic relevance of the user request.
     - **Flexible selection modes**: Supports selection by rank (top-N) or by threshold (similarity score).
@@ -108,7 +108,7 @@ For more information on WSO2 API Manager, see the [overview]({{base_path}}/get-s
 
 ??? note "Multi-Model Routing Policies"
 
-    WSO2 API Manager introduces new policies to support multi-model routing, enabling dynamic selection of models based on request context and defined strategies.
+    Choreo API Manager introduces new policies to support multi-model routing, enabling dynamic selection of models based on request context and defined strategies.
 
     - **Intelligent Model Routing**: Selects the most suitable model based on predefined criteria and runtime conditions. **[Learn more]({{base_path}}/ai-gateway/multi-model-routing/intelligent-model-routing/)**
     - **Semantic Model Routing**: Routes requests to models based on semantic relevance. **[Learn more]({{base_path}}/ai-gateway/multi-model-routing/semantic-model-routing/)**
@@ -117,7 +117,7 @@ For more information on WSO2 API Manager, see the [overview]({{base_path}}/get-s
 
 ??? note "Build and Runtime Compatibility with JDK 21"
 
-    WSO2 API Manager now supports JDK 21 for both build and runtime environments, enabling improved performance, long-term support (LTS), and enhanced security. This ensures compatibility with modern Java ecosystems while maintaining stability for enterprise deployments.
+    Choreo API Manager now supports JDK 21 for both build and runtime environments, enabling improved performance, long-term support (LTS), and enhanced security. This ensures compatibility with modern Java ecosystems while maintaining stability for enterprise deployments.
 
     Key Capabilities:
 
@@ -128,7 +128,7 @@ For more information on WSO2 API Manager, see the [overview]({{base_path}}/get-s
 
 ??? note "Optimized Token Generation by Disabling JWT Persistence by Default"
 
-    WSO2 API Manager optimizes OAuth2 token handling by disabling JWT token persistence by default, improving performance and scalability in high-throughput environments.
+    Choreo API Manager optimizes OAuth2 token handling by disabling JWT token persistence by default, improving performance and scalability in high-throughput environments.
 
     - **No JWT persistence by default**: JWT access and refresh tokens are not stored in the database, reducing storage overhead.
     - **Improved performance**: Eliminates database interactions during token generation, increasing throughput and reducing latency.
@@ -139,24 +139,24 @@ For more information on WSO2 API Manager, see the [overview]({{base_path}}/get-s
 
 ??? note "Enhanced SOAP API Experience in the Developer Portal"
 
-    WSO2 API Manager enhances the developer experience for SOAP APIs by improving accessibility and visibility of service definitions.
+    Choreo API Manager enhances the developer experience for SOAP APIs by improving accessibility and visibility of service definitions.
 
     - **WSDL access via URL**: Access WSDL of a SOAP API through a direct URL without needing to manually download them, enabling seamless integration with tools like SOAPUI.
     - **SOAP operations visibility**: View available SOAP operations directly in the Developer Portal Documents section without inspecting the WSDL manually.
 
     **[Learn more]({{base_path}}/api-developer-portal/invoke-apis/invoke-apis-using-tools/invoke-an-api-using-a-soap-client)**
 
-## Compatible WSO2 product versions
+## Compatible Choreo Labs product versions
 
 {!includes/compatibility-matrix.md!}
 
 ## **Key Changes**
 
-Before upgrading to WSO2 API Manager 4.7.0, review the following architectural and behavioral changes that may impact your deployment, integrations, and runtime behavior:
+Before upgrading to Choreo API Manager 4.7.0, review the following architectural and behavioral changes that may impact your deployment, integrations, and runtime behavior:
 
 ### JDK 21 and 25 Are the Only Supported Versions
 
-WSO2 API Manager 4.7.0 requires **JDK 21 or JDK 25** to run. Older JDK versions are no longer supported.
+Choreo API Manager 4.7.0 requires **JDK 21 or JDK 25** to run. Older JDK versions are no longer supported.
 
 * JDK versions prior to 21 are **not supported** and will not work with this release.
 * Ensure your environment is running **JDK 21** or **JDK 25** before upgrading.
@@ -404,7 +404,7 @@ Starting from 4.7.0, request bodies are **no longer sent for HTTP GET and HEAD m
 
 ### Removal of Java Security Manager support
 
-The Java Security Manager has been removed as it was deprecated in Java 17 and fully removed in Java 21. WSO2 API Manager no longer supports or relies on the Java Security Manager for defining security policies. If your deployment previously used the `-Djava.security.manager` JVM flag or a `sec.policy` file, these configurations should be removed.
+The Java Security Manager has been removed as it was deprecated in Java 17 and fully removed in Java 21. Choreo API Manager no longer supports or relies on the Java Security Manager for defining security policies. If your deployment previously used the `-Djava.security.manager` JVM flag or a `sec.policy` file, these configurations should be removed.
 
 ## Deprecations
 

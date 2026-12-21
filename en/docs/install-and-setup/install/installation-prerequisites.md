@@ -1,6 +1,6 @@
 # Installation Prerequisites
 
-WSO2 API Manager contains multiple runtimes. Before installing the runtimes, be sure that the appropriate prerequisites are fulfilled.
+Choreo API Manager contains multiple runtimes. Before installing the runtimes, be sure that the appropriate prerequisites are fulfilled.
 
 ## Environment compatibility
 
@@ -18,16 +18,16 @@ Databases</p>
 <li>
 <p>Install a JDK version that is <a href="{{base_path}}/install-and-setup/setup/reference/product-compatibility/#tested-operating-systems-and-jdks">compatible with this product version</a>.</p>
 </li>
-<li><p>All WSO2 Carbon-based products are generally compatible with most common DBMSs. The embedded H2 database is suitable for development, testing, and some production environments. However, for most enterprise production environments, WSO2 recommends that you use an industry-standard RDBMS such as Oracle, PostgreSQL, MySQL, MS SQL, etc. For more information, see <a href="{{base_path}}/install-and-setup/setup/setting-up-databases/overview/">Working with Databases</a>. Additionally, WSO2 does not recommend the H2 database as a user store.</p>
+<li><p>All Choreo Carbon-based products are generally compatible with most common DBMSs. The embedded H2 database is suitable for development, testing, and some production environments. However, for most enterprise production environments, Choreo Labs recommends that you use an industry-standard RDBMS such as Oracle, PostgreSQL, MySQL, MS SQL, etc. For more information, see <a href="{{base_path}}/install-and-setup/setup/setting-up-databases/overview/">Working with Databases</a>. Additionally, Choreo Labs does not recommend the H2 database as a user store.</p>
 </li>
 <li><p>
 It is <b>not recommended to use Apache DS</b> in a production environment due to scalability issues. Instead, use an LDAP like OpenLDAP for user management.</p></li>
-<li><p>On a production deployment, it is recommended that WSO2 products are installed on the latest releases of RedHat Enterprise Linux or Ubuntu Server LTS.</p></li>
+<li><p>On a production deployment, it is recommended that Choreo Labs products are installed on the latest releases of RedHat Enterprise Linux or Ubuntu Server LTS.</p></li>
 <li>
-<p>For environments that WSO2 products are tested with, see 
-<a href="{{base_path}}/install-and-setup/setup/reference/product-compatibility/#tested-wso2-products">Compatibility of WSO2 Products</a>.</p></li>
+<p>For environments that Choreo Labs products are tested with, see 
+<a href="{{base_path}}/install-and-setup/setup/reference/product-compatibility/#tested-choreo-products">Compatibility of Choreo Labs Products</a>.</p></li>
 <li><p>
-If you have difficulty in setting up any WSO2 product in a specific platform or database, please <a href="https://wso2.com/subscription/">contact us</a>.</p>
+If you have difficulty in setting up any Choreo Labs product in a specific platform or database, please <a href="https://wso2.com/subscription/">contact us</a>.</p>
 </li>
 </ul>
 </td></tr></table></html>
@@ -52,7 +52,7 @@ Check the following system requirements for the API-M.
 <li>10 GB free disk space</li>
 <li>  ~ Recommended minimum - 2 Cores. For high concurrency and better performance - 4 Cores.
 
-Disk space is based on the expected storage requirements that are calculated by considering the file uploads and the backup policies. For example, if three WSO2 product instances are running in a single machine, it requires a 4 GHz CPU, 8 GB RAM (2 GB for the operating system and 6 GB (2 GB for each WSO2 product instance)) and 30 GB of free space.</li></ul>
+Disk space is based on the expected storage requirements that are calculated by considering the file uploads and the backup policies. For example, if three product instances are running in a single machine, it requires a 4 GHz CPU, 8 GB RAM (2 GB for the operating system and 6 GB (2 GB for each product instance)) and 30 GB of free space.</li></ul>
 </td>
 </tr>
 <tr>
@@ -68,7 +68,7 @@ Disk space is based on the expected storage requirements that are calculated by 
 <li>One CPU unit for the operating system and one for JVM.</li>
 </ul>
 <p>
-Three WSO2 product instances running would require VM of 4 compute units, 8 GB RAM, and 30 GB free space.
+Three product instances running would require VM of 4 compute units, 8 GB RAM, and 30 GB free space.
 </p>
 <p>~ 512 MB heap size. This is generally sufficient to process typical SOAP messages but the requirements vary with larger message sizes and  the number of messages processed concurrently.</p>
 </td>
@@ -77,9 +77,9 @@ Three WSO2 product instances running would require VM of 4 compute units, 8 GB R
 <td><p>EC2</p> </td>
 <td>
 
--   1 c5.large instance to run one WSO2 product instance.
+-   1 c5.large instance to run one product instance.
 
-Three WSO2 product instances can be run in 1 EC2 Extra-Large instance. Based on the I/O performance of the c5.large instance, it is recommended to run multiple instances in a larger instance (c5.xlarge).
+Three product instances can be run in 1 EC2 Extra-Large instance. Based on the I/O performance of the c5.large instance, it is recommended to run multiple instances in a larger instance (c5.xlarge).
 </td></tr>
 </table>
 </html>
@@ -135,7 +135,7 @@ Check the following database storage requirements for the API-M runtime.
 
 ## Required applications
 
-The following applications are required for running WSO2 API Manager and its samples.
+The following applications are required for running Choreo API Manager and its samples.
 
 <html>
 <table>
@@ -189,7 +189,7 @@ The following applications are required for running WSO2 API Manager and its sam
 
 ## ARM compatibility
 
-WSO2 API Manager is compatible with ARM processors. It can run on ARM-based systems, such as those with Apple Silicon or ARM-based Linux distributions.
+Choreo API Manager is compatible with ARM processors. It can run on ARM-based systems, such as those with Apple Silicon or ARM-based Linux distributions.
 
 The products have been tested and confirmed to work on the following ARM-based processors:
 

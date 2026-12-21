@@ -1,17 +1,17 @@
-# Deploying WSO2 API Manager on Google Cloud GKE
+# Deploying Choreo API Manager on Google Cloud GKE
 
-This guide provides a step-by-step approach to deploying WSO2 API Manager on Google Kubernetes Engine (GKE). This deployment follows the standard WSO2 Kubernetes architecture, extended to use Google Cloud-specific services such as Cloud SQL for databases and Artifact Registry for container image storage.
+This guide provides a step-by-step approach to deploying Choreo API Manager on Google Kubernetes Engine (GKE). This deployment follows the standard Choreo Kubernetes architecture, extended to use Google Cloud-specific services such as Cloud SQL for databases and Artifact Registry for container image storage.
 
 !!! info
-    This deployment aligns with the standard deployment models described in [WSO2 API Manager Deployment Patterns]({{base_path}}/install-and-setup/setup/kubernetes-deployment/kubernetes/kubernetes-overview/#deployment-patterns) and [API-M Deployment with All-in-One HA Setup]({{base_path}}/install-and-setup/setup/kubernetes-deployment/kubernetes/am-pattern-1-all-in-one-ha/).
+    This deployment aligns with the standard deployment models described in [Choreo API Manager Deployment Patterns]({{base_path}}/install-and-setup/setup/kubernetes-deployment/kubernetes/kubernetes-overview/#deployment-patterns) and [API-M Deployment with All-in-One HA Setup]({{base_path}}/install-and-setup/setup/kubernetes-deployment/kubernetes/am-pattern-1-all-in-one-ha/).
 
 ## Contents
 
-- [Deploying WSO2 API Manager on Google Cloud GKE](#deploying-wso2-api-manager-on-google-cloud-gke)
+- [Deploying Choreo API Manager on Google Cloud GKE](#deploying-choreo-api-manager-on-google-cloud-gke)
   - [Contents](#contents)
   - [Prerequisites](#prerequisites)
     - [Google Cloud Requirements](#google-cloud-requirements)
-    - [WSO2 Requirements](#wso2-requirements)
+    - [Choreo API Manager Requirements](#choreo-api-manager-requirements)
   - [Architecture Overview](#architecture-overview)
   - [Step 1: Create and Prepare the GKE Cluster](#step-1-create-and-prepare-the-gke-cluster)
   - [Step 2: Install Envoy Gateway API Controller](#step-2-install-envoy-gateway-api-controller)
@@ -25,7 +25,7 @@ This guide provides a step-by-step approach to deploying WSO2 API Manager on Goo
   - [Step 5: Generate Keystore and Truststore](#step-5-generate-keystore-and-truststore)
   - [Step 6: Deploy Helm Charts](#step-6-deploy-helm-charts)
     - [Connect to GKE Cluster](#connect-to-gke-cluster)
-    - [Add WSO2 Helm Repository](#add-wso2-helm-repository)
+    - [Add Helm Repository](#add-helm-repository)
     - [Create Kubernetes Secret for Keystores](#create-kubernetes-secret-for-keystores)
     - [Configure values.yaml](#configure-valuesyaml)
     - [Deploy the Helm Chart](#deploy-the-helm-chart)
@@ -38,7 +38,7 @@ This guide provides a step-by-step approach to deploying WSO2 API Manager on Goo
 
 ## Prerequisites
 
-Before deploying WSO2 API Manager on Google Cloud GKE, ensure you have the following prerequisites in place:
+Before deploying Choreo API Manager on Google Cloud GKE, ensure you have the following prerequisites in place:
 
 ### Google Cloud Requirements
 
@@ -49,10 +49,10 @@ Before deploying WSO2 API Manager on Google Cloud GKE, ensure you have the follo
 - [gke-gcloud-auth-plugin](https://cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl#install_plugin) installed for `kubectl` authentication with GKE
 - Cloud SQL for PostgreSQL/MySQL provisioned
 
-### WSO2 Requirements
+### Choreo API Manager Requirements
 
-- Access to WSO2 API Manager (APIM) Docker images
-- Kubernetes deployment artifacts (Helm charts or YAML manifests from the WSO2 docs repository)
+- Access to Choreo API Manager (APIM) Docker images
+- Kubernetes deployment artifacts (Helm charts or YAML manifests from the docs repository)
 - Knowledge of:
     - API-M database schemas
     - Deployment patterns
@@ -61,7 +61,7 @@ Before deploying WSO2 API Manager on Google Cloud GKE, ensure you have the follo
 
 ## Architecture Overview
 
-This deployment follows the standard WSO2 Kubernetes architecture, extended to use Google Cloud-specific services:
+This deployment follows the standard Choreo Kubernetes architecture, extended to use Google Cloud-specific services:
 
 - Envoy Gateway (Gateway API) exposes the APIs and portals
 - Cloud SQL for PostgreSQL/MySQL hosts API Manager databases
@@ -93,18 +93,18 @@ gcloud container clusters create apim-cluster \
 
 ## Step 2: Install Envoy Gateway API Controller
 
-WSO2 API Manager uses the Gateway API to route traffic to the cluster. You can install it and configure additional settings as needed via the `values.yaml` file by following the instructions in the [API-M Deployment with All-in-One HA Routing Controller Setup]({{base_path}}/install-and-setup/setup/kubernetes-deployment/kubernetes/am-pattern-1-all-in-one-ha/#step-4-install-a-routing-controller) guide.
+Choreo API Manager uses the Gateway API to route traffic to the cluster. You can install it and configure additional settings as needed via the `values.yaml` file by following the instructions in the [API-M Deployment with All-in-One HA Routing Controller Setup]({{base_path}}/install-and-setup/setup/kubernetes-deployment/kubernetes/am-pattern-1-all-in-one-ha/#step-4-install-a-routing-controller) guide.
 
 ## Step 3: Configure the Databases
 
-WSO2 API Manager requires external databases to store API metadata, user data, and other configurations. Navigate to Google Cloud SQL to create your preferred database instance.
+Choreo API Manager requires external databases to store API metadata, user data, and other configurations. Navigate to Google Cloud SQL to create your preferred database instance.
 
 !!! note
-    WSO2 APIM supports MySQL, Microsoft SQL Server, PostgreSQL, Oracle, and DB2. This guide uses MySQL for simplicity.
+    Choreo APIM supports MySQL, Microsoft SQL Server, PostgreSQL, Oracle, and DB2. This guide uses MySQL for simplicity.
 
 ### Create Database Instances
 
-WSO2 APIM requires two databases:
+Choreo APIM requires two databases:
 
 - **apim_db** – Main API-M database
 - **shared_db** – Common user and permission data
@@ -118,7 +118,7 @@ CREATE DATABASE shared_db;
 
 ### Initialize Database Schemas
 
-Download the WSO2 APIM distribution from the [official website](https://wso2.com/api-manager/). Once unzipped, you can find all the necessary SQL scripts within the `dbscripts` directory.
+Download the Choreo APIM distribution from the [official website](https://wso2.com/api-manager/). Once unzipped, you can find all the necessary SQL scripts within the `dbscripts` directory.
 
 Execute the database scripts using the following commands:
 
@@ -134,7 +134,7 @@ Replace `<DB_HOST>` with your Cloud SQL for MySQL/PostgreSQL private endpoint (r
 
 ## Step 4: Set Up Docker Images
 
-The official WSO2 APIM Docker image does not include JDBC drivers. You need to build a custom image containing the necessary driver and push it to Google Artifact Registry.
+The official Choreo APIM Docker image does not include JDBC drivers. You need to build a custom image containing the necessary driver and push it to Google Artifact Registry.
 
 ### Create a Custom Dockerfile
 
@@ -198,11 +198,11 @@ With this IAM binding, you can leave `imagePullSecrets.enabled: false` in `value
 
 ## Step 5: Generate Keystore and Truststore
 
-WSO2 APIM uses Java keystores for internal communication. While self-signed certificates are sufficient for internal traffic, you should use publicly trusted certificates for external communication.
+Choreo APIM uses Java keystores for internal communication. While self-signed certificates are sufficient for internal traffic, you should use publicly trusted certificates for external communication.
 
 ### Locate Default Keystores
 
-You can find the existing keystore and truststore in the WSO2 APIM distribution under the `/repository/resources/security/` directory.
+You can find the existing keystore and truststore in the Choreo APIM distribution under the `/repository/resources/security/` directory.
 
 ### Create a New Keystore
 
@@ -217,7 +217,7 @@ keytool -genkey -alias wso2carbon -keyalg RSA -keysize 2048 -validity 3650 \
 ```
 
 !!! important
-    WSO2 APIM currently only supports JKS keystores. Newer JDK versions default to PKCS12 format, so ensure you specify JKS explicitly when creating keystores.
+    Choreo APIM currently only supports JKS keystores. Newer JDK versions default to PKCS12 format, so ensure you specify JKS explicitly when creating keystores.
 
 ### Import Certificate to Truststore
 
@@ -247,9 +247,9 @@ gcloud container clusters get-credentials apim-cluster --region us-central1 --pr
     gcloud components install gke-gcloud-auth-plugin
     ```
 
-### Add WSO2 Helm Repository
+### Add Helm Repository
 
-Add the WSO2 Helm chart repository:
+Add the Helm chart repository:
 
 ```bash
 helm repo add wso2 https://helm.wso2.com && helm repo update
@@ -334,7 +334,7 @@ wso2:
 ```
 
 !!! tip "Advanced Configuration"
-    WSO2 APIM offers extensive configuration options. You can review the full `values.yaml` file in the [WSO2 Helm APIM repository](https://github.com/wso2/helm-apim). For example:
+    Choreo APIM offers extensive configuration options. You can review the full `values.yaml` file in the [Helm APIM repository](https://github.com/wso2/helm-apim). For example:
 
       - The chart uses Gateway API by default. To switch to a different routing controller such as the native GKE Gateway Controller, the templated Gateway API resources can be disabled under `kubernetes.gatewayAPI`
       - Setting `gcp.enabled: true` in the helm-chart enables GCP-specific Helm resources. It activates two optional sub-features:
@@ -344,7 +344,7 @@ wso2:
 
 ### Deploy the Helm Chart
 
-Deploy WSO2 API Manager using Helm:
+Deploy Choreo API Manager using Helm:
 
 ```bash
 helm install apim wso2/wso2am-all-in-one \

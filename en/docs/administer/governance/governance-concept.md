@@ -1,6 +1,6 @@
 # Governance Concepts
 
-The governance capabilities in WSO2 API Manager builds upon the following core concepts:
+The governance capabilities in Choreo API Manager builds upon the following core concepts:
 
 ## Artifact
 
@@ -14,7 +14,7 @@ In the context of governance, these rules cover various aspects of API managemen
 Each ruleset must have a **unique name** and may include a description for additional context. It is **bound to a specific Artifact type (REST, Async, MCP)** and is used to **validate specific aspects of an Artifact**, including:
 
 - **Artifact Definition** – The OpenAPI or AsyncAPI definition that establishes the Artifact contract.
-- **Artifact Metadata** – WSO2 API Manager's interpretation of an Artifact, encompassing general information such as name and 
+- **Artifact Metadata** – Choreo API Manager's interpretation of an Artifact, encompassing general information such as name and 
   version, along with API management-specific details such as security configurations, 
   business plans, etc.
 - **Artifact Documentation** – Documentation that provides usage guidelines and other relevant information about the artifact.

@@ -12,11 +12,11 @@ The parameters required to invoke the following API are as follows:
 
 -   `token` - The token to be revoked
 
--   `<base64 encoded (clientId:clientSecret)>` - Use a base64 encoder to encode your client ID and client secret using the following format. WSO2 does not recommend the use of online base64 encoders for this purpose.
+-   `<base64 encoded (clientId:clientSecret)>` - Use a base64 encoder to encode your client ID and client secret using the following format. Choreo Labs does not recommend the use of online base64 encoders for this purpose.
 
      `<clientId>:<clientSecret>` Thereafter, enter the encoded value for this parameter.
 
--   `token_type_hint` = This parameter is **optional**. If you do not specify this parameter, then WSO2 Identity Server (WSO2 IS) will search in both key spaces (access and refresh) and if it finds a matching token then it will be revoked. Therefore, if this parameter it not specified the token revocation process takes longer. However, if you specify this parameter then WSO2 IS only searches in the respective token key space, hence the token revocation process is much faster.
+-   `token_type_hint` = This parameter is **optional**. If you do not specify this parameter, then Choreo Identity Server (Choreo IS) will search in both key spaces (access and refresh) and if it finds a matching token then it will be revoked. Therefore, if this parameter it not specified the token revocation process takes longer. However, if you specify this parameter then Choreo IS only searches in the respective token key space, hence the token revocation process is much faster.
 
     === "Format"
         ```bash
@@ -64,9 +64,9 @@ The parameters required to invoke the following API are as follows:
 
 ## Revoking tokens with third party Key Managers
 
-There may be situations where immediate token revocation is needed in each Gateway node's token cache when a user logs out, credentials change, etc. Immediate token revocation is supported in WSO2 API-M when using the in-built resident Key Manager or WSO2 Identity Server as Key Manager.
+There may be situations where immediate token revocation is needed in each Gateway node's token cache when a user logs out, credentials change, etc. Immediate token revocation is supported in Choreo API-M when using the in-built resident Key Manager or Choreo Identity Server as Key Manager.
 
-If you are using any other third party Key Manager with WSO2 API-M, follow the instructions below to configure immediate token revocation:
+If you are using any other third party Key Manager with Choreo API-M, follow the instructions below to configure immediate token revocation:
 
 !!! info
     For more information on configuring third party key managers, see [Third-Party Key Manager Integration]({{base_path}}/api-security/key-management/third-party-key-managers/overview/).

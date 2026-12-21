@@ -1,6 +1,6 @@
 # Publish an API to Developer Portal
 
-This guide provides step-by-step instructions for publishing APIs, AI APIs, MCP Servers, and API Products to the WSO2 API Manager Developer Portal, making them available for application developers to discover, subscribe, and consume.
+This guide provides step-by-step instructions for publishing APIs, AI APIs, MCP Servers, and API Products to the Choreo API Manager Developer Portal, making them available for application developers to discover, subscribe, and consume.
 
 !!! info
     You can publish the following to the Developer Portal:
@@ -115,7 +115,7 @@ Before publishing, ensure the following requirements are met:
 
 ## Publishing Third-party APIs
 
-WSO2 API Manager supports publishing APIs that are deployed on external gateways. These APIs are listed in the Developer Portal for discovery but are not proxied through WSO2 Gateway.
+Choreo API Manager supports publishing APIs that are deployed on external gateways. These APIs are listed in the Developer Portal for discovery but are not proxied through the Gateway.
 
 For detailed instructions on adding and configuring third-party APIs, see [Add a Third-party API]({{base_path}}/api-design-manage/deploy-and-publish/publish-on-dev-portal/third-party-api-support/).
 

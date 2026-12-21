@@ -4,15 +4,15 @@
 
 ### Analytics Data flow
 
-The OpenSearch Based Analytics solution for WSO2 API Manager will publish analytics data into a log file and that file will be used as the source for the analytics solution.
+The OpenSearch Based Analytics solution for Choreo API Manager will publish analytics data into a log file and that file will be used as the source for the analytics solution.
 
-OpenSearch based WSO2 API Manager On-Premise Analytics deployment architecture has 3 main components.
+OpenSearch based Choreo API Manager On-Premise Analytics deployment architecture has 3 main components.
 
 1. Fluent Bit
 2. OpenSearch
 3. OpenSearch Dashboards
 
-This section will cover the steps required to configure the WSO2 API-M and then publish it to an external OpenSearch cluster. 
+This section will cover the steps required to configure the Choreo API-M and then publish it to an external OpenSearch cluster. 
 
 ### Step 1 - Configuring API Manager
 
@@ -202,7 +202,7 @@ Open the `wso2am-4.x.x/repository/conf` directory. To enable logging for a repor
     - If you are a Linux user, follow this [guide](https://docs.fluentbit.io/manual/installation/downloads/linux).
     - If you are a MacOS user, follow this [guide](https://docs.fluentbit.io/manual/installation/downloads/macos).
 
-2. After installing Fluent Bit and OpenSearch, create a Fluent Bit configuration file (fluent-bit.conf) with the following attributes to direct WSO2 APIM metrics logs in the `repository/logs` folder to the OpenSearch cluster.
+2. After installing Fluent Bit and OpenSearch, create a Fluent Bit configuration file (fluent-bit.conf) with the following attributes to direct Choreo APIM metrics logs in the `repository/logs` folder to the OpenSearch cluster.
 
 !!! note
     In the below configuration, update `<APIM_HOME>`, `<TAIL_FILE_PATH>`, `<PATH_TO_PARSER_CONFIG>`, and, `<PASSWORD>` to match your setup.

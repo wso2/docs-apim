@@ -1,6 +1,6 @@
 # Adding an API State Change Workflow
 
-This section let's see how to add a simple approval workflow to control the API state changes in WSO2 API Manager.
+This section let's see how to add a simple approval workflow to control the API state changes in Choreo API Manager.
 
 ## Engaging the Approval Workflow Executor in API Manager
 

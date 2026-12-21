@@ -68,7 +68,7 @@ Follow the steps below to test your API with API Chat:
 
 Now we can begin testing APIs. Note that this guide covers the API Chat capabilities using the `PizzaShack` REST API, which was created in [Create a REST API]({{base_path}}/manage-apis/design/create-api/create-rest-api/create-a-rest-api/).
 
-1.  Sign in to the WSO2 Developer Portal (`https://<hostname>:9443/devportal`) and click on the API that you need to test (e.g., `PizzaShack`).
+1.  Sign in to the Developer Portal (`https://<hostname>:9443/devportal`) and click on the API that you need to test (e.g., `PizzaShack`).
 
 2.  Subscribe to the API (e.g., `PizzaShackAPI` 1.0.0) using an application and an available throttling policy.
 
