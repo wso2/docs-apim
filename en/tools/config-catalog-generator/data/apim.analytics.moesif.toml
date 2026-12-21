@@ -1,9 +1,9 @@
 [apim.analytics.properties]
-moesifKey = "<moesif_key>"
+moesifKey = "estY2FtcGxlLW1vZXNpZi1rZXk="
 moesif_proxy_enable = true
-proxy_config_host = "<proxy_host>"
-proxy_config_port = "<proxy_port>"
+proxy_config_host = "proxy.corp.internal"
+proxy_config_port = "3128"
 proxy_config_protocol = "http"
 # Optional, if the proxy requires authentication
-proxy_config_username = "<username>"
-proxy_config_password = "<password>"
+proxy_config_username = "proxy_user"
+proxy_config_password = "proxy_password"
