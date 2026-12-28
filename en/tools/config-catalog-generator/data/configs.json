@@ -1315,6 +1315,14 @@
                             "default": "http://wso2.org/claims/organization",
                             "possible": "",
                             "description": "The user claim used to group the applications."
+                        },
+                        {
+                            "name": "validate_application_owner_in_user_store",
+                            "type": "boolean",
+                            "required": false,
+                            "default": "false",
+                            "possible": "true, false",
+                            "description": "When the owner of an application is changed through the Admin Portal or the Admin REST API, only allow the change if the new owner exists in the user store. If this is disabled, users who do not exist in the user store can be set as the owner if they had logged in to the Developer Portal before. When enabled, users who are not provisioned to the user store (federated users - JIT provisioning disabled) cannot be set as application owners."
                         }
                     ]
                 }
